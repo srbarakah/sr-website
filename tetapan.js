@@ -5,26 +5,47 @@ const NO_WA='601156263643';
 /* Database. Kosong = tempahan masuk melalui WhatsApp sahaja. */
 const DB_URL='',DB_KEY='';
 
-/* Katalog: tambah satu blok setiap kali satu website siap.
-   link boleh alamat penuh (https://...) atau folder dalam laman ini. */
+/* Gambar sebenar dari Pexels (lesen percuma untuk kegunaan komersial).
+   Boleh ganti dengan fail sendiri, contoh 'g/kafe.webp'. */
+const px=(id,w)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const GAMBAR={
+ kafe:w=>`https://images.pexels.com/videos/39681347/pexels-photo-39681347.jpeg?auto=compress&cs=tinysrgb&w=${w}`,
+ tutup:w=>px(20605749,w),
+};
+/* Video latar: letak fail dalam v/ dan tulis di sini, contoh 'v/kafe.mp4' */
+const VIDEO='';
+
+/* Cara kami bina ikut jenis bisnes */
+const BISNES=[
+ {nama:'Makan dan minum',ayat:'Menu dengan gambar, pilihan lauk dan waktu ambil. Pesanan sampai lengkap, tak perlu tanya dua kali.',gambar:34117379,fokus:'50% 20%'},
+ {nama:'Kereta dan bengkel',ayat:'Pelanggan pilih servis, tarikh dan jenis kereta. Harga anggaran keluar sebelum mereka datang.',gambar:37809582,fokus:'50% 30%'},
+ {nama:'Gunting dan salun',ayat:'Pilih orang, pilih masa, siap. Slot yang dah penuh tak boleh ditempah lagi.',gambar:14011984,fokus:'50% 60%'},
+ {nama:'Butik dan jahitan',ayat:'Koleksi, ukuran dan tarikh siap dalam satu tempat. Sesuai untuk musim raya yang sibuk.',gambar:41215262,fokus:'36% 60%'},
+];
+
+/* Katalog: tambah satu blok setiap kali satu website siap. */
 const KATALOG=[
- {nama:'Pandu',jenis:'Kereta sewa',ayat:'Kereta 3D berpusing di pentas. Pelanggan pilih kereta, tarikh dan tempat ambil, harga terus keluar.',
-  ada:['Pentas 3D','Kira harga ikut tarikh','Tempahan WhatsApp','Sistem pengurusan'],
-  komputer:'g/kereta-d.webp',telefon:'g/kereta-m.webp',warna:'#1c7b87',tulisan:'#ffffff',link:'kereta/index.html',urus:'kereta/index.html#urus'},
+ {nama:'Pandu',jenis:'Sewa kereta',ayat:'Pelanggan memusingkan kereta di atas pentas, memilih tarikh dan terus nampak jumlah sewa. Pemilik mengurus semuanya dari kalendar.',
+  ada:['Pentas kereta 3D','Harga ikut tarikh dan tempat ambil','Semakan kereta kosong','Kalendar, bayaran dan belanja'],
+  komputer:'g/kerja-desktop.webp',telefon:'g/kerja-telefon.webp',link:'kereta/index.html',urus:'kereta/index.html#urus',urusGambar:'g/urus-desktop.webp'},
 ];
 
-/* Harga: ubah angka dan isi di sini. Laman, borang dan pengurusan ikut sama. */
 const HARGA=[
- {nama:'Asas',rm:690,untuk:'Nak bisnes nampak kemas di internet',isi:['Satu laman, direka khas','Sehingga 12 produk atau servis','Butang dan borang WhatsApp','Peta, waktu operasi dan media sosial']},
- {nama:'Interaktif',rm:1490,untuk:'Nak pelanggan pilih dan tempah sendiri',isi:['Semua dalam Asas','Animasi atau 3D khas untuk bisnes','Kira harga automatik','Kalendar atau slot tempahan']},
- {nama:'Lengkap',rm:2900,untuk:'Nak urus bisnes dari satu tempat',isi:['Semua dalam Interaktif','Sistem pengurusan sendiri','Tempahan masuk terus ke sistem','Rekod bayaran, belanja dan resit']},
+ {nama:'Asas',rm:690,untuk:'Supaya bisnes mudah dijumpai dan nampak kemas.',isi:['Satu laman, direka khas','Sehingga 12 produk atau servis','Butang dan borang WhatsApp','Peta, waktu operasi dan media sosial']},
+ {nama:'Interaktif',rm:1490,untuk:'Supaya pelanggan boleh pilih dan tempah sendiri.',isi:['Semua dalam Asas','Animasi atau 3D khas','Kira harga automatik','Kalendar atau slot tempahan']},
+ {nama:'Lengkap',rm:2900,untuk:'Supaya bisnes diurus dari satu tempat.',isi:['Semua dalam Interaktif','Sistem pengurusan sendiri','Tempahan masuk terus ke sistem','Rekod bayaran, belanja dan resit']},
 ];
-const JAGA={rm:89,isi:['Tukar harga, gambar dan ayat bila perlu','Pastikan website sentiasa hidup','Salinan simpanan setiap bulan','Jawapan terus di WhatsApp']};
+const JAGA={rm:89,isi:'Tukar harga, gambar dan ayat bila perlu, semakan berkala, salinan simpanan setiap bulan dan jawapan terus di WhatsApp.'};
 
-/* Tentang saya. gambar: letak fail dalam g/ dan tulis di sini, contoh 'g/saya.webp' */
-const TENTANG={gambar:'',ayat:['Saya bina alat digital sendiri, dari app perancang kahwin sampai alat untuk pencipta video. Saya guna cara yang sama untuk website anda: cuba dulu di telefon, buang yang susah, kekalkan yang orang betul-betul guna.','Anda berurusan terus dengan orang yang membina website anda.'],
- karya:[['KawinPlan','App perancang majlis kahwin'],['SR RekaHD','App templat video'],['SR RekaScene','Alat storyboard untuk pencipta video']]};
+const TENTANG={ayat:['SR Creative.ai membina alat digital sendiri sebelum membina untuk orang lain. Cara kerja yang sama dipakai untuk website anda: cuba di telefon, buang yang menyusahkan, kekalkan yang orang betul-betul guna.','Anda berurusan terus dengan orang yang membina website anda, dari perbincangan pertama sampai laman dibuka.'],
+ karya:[['KawinPlan','Perancang majlis kahwin'],['SR RekaHD','Templat video'],['SR RekaScene','Storyboard untuk pencipta video']]};
 
-/* Ulasan: bahagian ini tersembunyi sampai ada ulasan sebenar.
-   Contoh: {nama:'...',bisnes:'...',ayat:'...'} */
+/* Tersembunyi sampai ada ulasan sebenar: {nama:'...',bisnes:'...',ayat:'...'} */
 const ULASAN=[];
+
+const SOALAN=[
+ ['Boleh lain daripada yang ada dalam katalog?','Boleh, dan memang sepatutnya. Katalog menunjukkan mutu kerja. Website anda direka ikut bisnes anda sendiri.'],
+ ['Ada bayaran lain selepas siap?','Nama domain dibayar setiap tahun kepada syarikat domain. Database untuk pakej Lengkap boleh mula percuma, dan ada pelan berbayar bila bisnes makin sibuk. Penjagaan bulanan ialah pilihan.'],
+ ['Boleh guna domain sendiri?','Boleh. Kalau belum ada, beritahu nama yang anda mahu dan kami semak sama ada masih kosong.'],
+ ['Apa yang perlu saya sediakan?','Nama bisnes, logo kalau ada, senarai produk atau servis dengan harga, gambar dan nombor WhatsApp.'],
+];
