@@ -35,8 +35,6 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';'),rm=n=>
 const BLN=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'],HR=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
 const tarikh=(s,p)=>{const d=DB.tk(s);return `${p?HR[d.getDay()]+', ':''}${d.getDate()} ${BLN[d.getMonth()].slice(0,p?9:3)}`};
 const NJ={biasa:'malam biasa',hujung:'malam hujung minggu',cuti:'malam musim cuti'};
-/* Petak: bucu dikongsi antara petak bersebelahan supaya batasnya bersambung */
-function petak(th,bl,isi){const mula=new Date(th,bl,1,12).getDay(),n=new Date(th,bl+1,0,12).getDate(),br=Math.ceil((mula+n)/7),g=(x,y,k)=>{if(x===0||x===7){if(!k)return 0}if(y===0||y===br){if(k)return 0}const v=Math.sin((x*12.9+y*78.2+k*37.7+bl*9.1)*1.7)*43758.5;return((v-Math.floor(v))-.5)*.2};
- let h='';for(let i=0;i<br*7;i++){const x=i%7,y=i/7|0,t=i-mula+1;if(t<1||t>n){h+='<span></span>';continue}
- const T=[[0,0],[1,0],[1,1],[0,1]].map(([a,b])=>[a+g(x+a,y+b,0),b+g(x+a,y+b,1)]),cx=T.reduce((s,p)=>s+p[0],0)/4,cy=T.reduce((s,p)=>s+p[1],0)/4,c=T.map(p=>p.map((v,k)=>((v+([cx,cy][k]-v)*.065+.12)/1.24*100).toFixed(1)+'%').join(' ')).join(',');
- h+=isi(`${th}-${String(bl+1).padStart(2,'0')}-${String(t).padStart(2,'0')}`,t,`--c:polygon(${c});--s:${[8,96,172,84,20,100][(x*3+y*5+bl)%6]}deg`)}return h}
+/* Minggu yang sudah habis tidak dipaparkan */
+function petak(th,bl,isi){const t=i=>`${th}-${String(bl+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`,n=new Date(th,bl+1,0,12).getDate(),k=DB.hari(0);let d=1;if(t(1)<=k&&k<=t(n))d=Math.max(1,+k.slice(8)-DB.tk(k).getDay());
+ return'<span></span>'.repeat(new Date(th,bl,d,12).getDay())+Array.from({length:n-d+1},(_,i)=>isi(t(d+i),d+i)).join('')}

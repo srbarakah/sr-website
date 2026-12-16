@@ -3,12 +3,10 @@ const $=i=>document.getElementById(i),$$=(s,r=document)=>[...r.querySelectorAll(
 const pasang=(e,id,s)=>{e.srcset=[700,1200,1900].map(w=>`${px(id,w)} ${w}w`).join(', ');e.sizes=s;e.src=px(id,1200)};
 /* ---------- satu hari ---------- */
 $$('img[data-g]').forEach(e=>pasang(e,e.dataset.g,e.closest('.lp')?'(max-width:900px) 160vh, 110vw':'(max-width:900px) 100vw, 50vw'));
-const lp=$$('#pentas .lp'),bb=$$('#babak>div'),WK=[[0,400],[.12,400],[.36,750],[.62,1130],[.86,1275],[1,1290]],KT=['Kabus belum naik','Matahari tegak','Nak masuk Maghrib','Lampu dah pasang'];let dah=-1;
-const gulung=()=>{const h=$('hari'),p=Math.min(1,Math.max(0,(scrollY-h.offsetTop)/(h.offsetHeight-innerHeight)));
- [0,.18,.44,.7].forEach((m,i)=>{if(i){let o=Math.min(1,Math.max(0,(p-m)/.13));if(kurang)o=o>.5?1:0;lp[i].style.opacity=o;lp[i].style.visibility=o?'visible':'hidden'}});
- const k=p<.245?0:p<.505?1:p<.765?2:3;if(k!==dah){dah=k;bb.forEach((b,i)=>b.classList.toggle('on',i===k));$('jam').lastElementChild.textContent=KT[k]}
- let i=1;while(i<WK.length-1&&p>WK[i][0])i++;const[a,x]=WK[i-1],[b,y]=WK[i],m=Math.round((x+(y-x)*Math.min(1,(p-a)/(b-a)))/5)*5;$('jam').firstElementChild.textContent=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
- $('kepala').classList.toggle('p',scrollY>h.offsetTop+h.offsetHeight-90)};
+const lp=$$('#pentas .lp'),bb=$$('#babak>div'),MS=[400,765,1145,1280],KT=['Kabus belum naik','Matahari tegak','Nak masuk Maghrib','Lampu dah pasang'],jt=$('jam').firstElementChild,js=$('jam').lastElementChild;let dah=0,mj=MS[0],rj;
+const tulis=m=>{mj=m;const r=Math.round(m/5)*5;jt.textContent=String(r/60|0).padStart(2,'0')+':'+String(r%60).padStart(2,'0')};
+const tukarBabak=k=>{dah=k;lp.forEach((x,i)=>x.classList.toggle('on',i<=k));bb.forEach((x,i)=>x.classList.toggle('on',i===k));js.textContent=KT[k];cancelAnimationFrame(rj);const a=mj,b=MS[k],m=performance.now();if(kurang)return tulis(b);const f=n=>{const p=Math.min(1,(n-m)/800);tulis(a+(b-a)*(1-(1-p)**3));if(p<1)rj=requestAnimationFrame(f)};rj=requestAnimationFrame(f)};
+const gulung=()=>{const h=$('hari'),L=h.offsetHeight-innerHeight,y=scrollY-h.offsetTop,k=Math.min(3,Math.max(0,Math.floor(y/L*4)));if(k!==dah)tukarBabak(k);$('kepala').classList.toggle('p',y>L)};
 addEventListener('scroll',gulung,{passive:true});addEventListener('resize',gulung);gulung();
 const main=()=>{if(kurang||navigator.connection?.saveData)return;const v=document.createElement('video'),kecil=matchMedia('(max-width:900px)').matches,u='https://videos.pexels.com/video-files/4280450/4280450-';Object.assign(v,{muted:true,defaultMuted:true,loop:true,playsInline:true,preload:'auto',src:u+(kecil?'sd_960_540':'hd_1920_1080')+'_30fps.mp4'});v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
  v.addEventListener('playing',()=>v.classList.add('hidup'),{once:true});v.onerror=()=>v.remove();$('pagi').after(v);let n=true;const j=()=>n&&scrollY<innerHeight*1.5?v.paused&&v.play().catch(()=>{}):v.pause();new IntersectionObserver(e=>{n=e[0].isIntersecting;j()}).observe($('pentas'));addEventListener('scroll',j,{passive:true})};
@@ -18,10 +16,11 @@ let r='ibu',ru=0;
 $('dua').innerHTML=Object.entries(RUMAH).map(([k,x])=>`<button role="tab" data-r="${k}">${x.nama}</button>`).join('');
 function rumah(){const x=RUMAH[r],s=x.ruang[ru];$$('#dua button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r===r));
  const im=new Image;im.alt=`${s.n}, ${x.nama}`;im.style.objectPosition=s.f;pasang(im,s.g,'(max-width:900px) 130vw, 64vw');const g=$('gmb');g.append(im);const b=()=>{while(g.children.length>1&&g.lastChild===im)g.firstChild.remove()};im.decode?im.decode().then(b,b):im.onload=b;
- $('ruang').innerHTML=x.ruang.map((q,i)=>`<button data-i="${i}" aria-pressed="${i===ru}"><b>${q.n}</b><span>${q.t}</span></button>`).join('');
+ $('ruang').innerHTML=x.ruang.map((q,i)=>`<button data-i="${i}" aria-pressed="${i===ru}">${q.n}</button>`).join('');$('cerita').innerHTML=`<b>${s.n}</b>${s.t}`;
  $('fakta').textContent=`${x.fakta} Dari ${rm(DB.muat().harga[r].biasa)} semalam.`;$('pilihini').textContent=`Tengok malam kosong ${x.nama}`}
 $('dua').onclick=e=>{const b=e.target.closest('button');if(b){r=b.dataset.r;ru=0;rumah();tukar()}};
 $('ruang').onclick=e=>{const b=e.target.closest('button');if(b){ru=+b.dataset.i;rumah();$$('#ruang button')[ru].focus({preventScroll:true})}};
+let sx=null;$('gmb').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});$('gmb').addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx,n=RUMAH[r].ruang.length;sx=null;if(Math.abs(d)>45){ru=(ru+(d<0?1:n-1))%n;rumah()}});
 $('pilihini').onclick=()=>$('kalendar').scrollIntoView();
 /* ---------- kalendar ---------- */
 const kini=DB.hari(0);let th=+kini.slice(0,4),bl=+kini.slice(5,7)-1,a=null,z=null,org=2,sar=true,siap=null,isi={nama:'',tel:''},ralat='';const asal=th*12+bl;
@@ -29,7 +28,7 @@ $('pr').innerHTML=Object.entries(RUMAH).map(([k,x])=>`<button data-r="${k}">${x.
 $('pr').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.r!==r){r=b.dataset.r;ru=0;rumah();tukar()}};
 const tukar=()=>{a=z=siap=null;ralat='';org=Math.min(org,RUMAH[r].maks);lukis()};
 function kal(){$$('#pr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));$('bl').textContent=`${BLN[bl]} ${th}`;$('bk').disabled=th*12+bl<=asal;$('bd').disabled=th*12+bl>=asal+11;
- $('ptk').innerHTML=petak(th,bl,(t,n,s)=>{const lalu=t<kini,p=DB.kena(r,t),x=a&&t>=a&&t<z,h=DB.malam(r,t);return`<button class="petak${lalu?' l':p?' p':''}${x?' x':''}" style="${s}" data-t="${t}" ${lalu||p?'disabled':''} aria-pressed="${!!x}" aria-label="${tarikh(t,1)}, ${lalu?'sudah lepas':p?'sudah ditempah':rm(h)}"><i></i><span><b>${n}</b>${lalu||p?'':`<small>${h}</small>`}</span></button>`})}
+ $('ptk').innerHTML=petak(th,bl,(t,n)=>{const lalu=t<kini,p=DB.kena(r,t),x=a&&t>=a&&t<z,h=DB.malam(r,t);return`<button class="petak${lalu?' l':p?' p':''}${x?' x':''}" data-t="${t}" ${lalu||p?'disabled':''} aria-pressed="${!!x}" aria-label="${tarikh(t,1)}, ${lalu?'sudah lepas':p?'sudah ditempah':rm(h)}"><b>${n}</b>${lalu||p?'':`<small>${h}</small>`}</button>`})}
 $('ptk').onclick=e=>{const t=e.target.closest('.petak')?.dataset.t;if(!t)return;siap=null;ralat='';const besok=DB.hari(1,t);
  if(!a||t<a||DB.beza(a,z)>1||(DB.beza(a,z)===1&&t===a)){if(a===t&&DB.beza(a,z)===1)a=z=null;else{a=t;z=besok}}
  else if(DB.bertindih(r,a,besok)){a=t;z=besok;ralat='Ada malam yang sudah ditempah di tengah. Pilihan dimulakan semula dari sini.'}else z=besok;
