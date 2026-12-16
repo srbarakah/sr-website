@@ -31,3 +31,5 @@ footer{padding:60px 26px 110px;color:var(--kl);font-size:18px}#bar{display:none!
 @media(max-width:350px){body{font-size:19px}#at li{gap:26px}}
 @media(prefers-reduced-motion:reduce){.w,#at img,.tx1{opacity:1;filter:none}.lk2 .w,.spl .kd1,.ank,#kaut button,#trn svg{animation:none!important}#at::before{transform:none}}
 #tk{padding-top:calc(9*var(--u))}
+#trn{display:none!important}:root{--nb:#fbf1dc;--nf:#3b3a22;--na:#5f6b2c;--nk:#46512c;--nkf:#fbeacb;--ntk:#c8862e}
+.gl{bottom:calc(64px + env(safe-area-inset-bottom));transform:translateY(230%)}.bar.hujung .gl,body:has(dialog[open]) .gl,body:has(#hadir :is(input,textarea,select):focus) .gl{transform:translateY(230%)}
