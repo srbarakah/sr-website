@@ -27,7 +27,7 @@ const BISNES=[
 const KATALOG=[
  {nama:'Periuk Besar',jenis:'Katering',ayat:'Pelanggan beritahu berapa orang, pilih lauk dan terus nampak jumlahnya. Tarikh tutup sendiri bila dapur dah penuh.',
   ada:['Campur lauk, jumlah terus dikira','Had masakan untuk setiap hari','Senarai masak dan senarai beli automatik','Deposit, baki dan untung'],
-  komputer:'g/periuk-desktop.webp',telefon:'g/periuk-telefon.webp',link:'katering/',urus:'katering/urus.html'},
+  komputer:'g/periuk-desktop.webp?v=2',telefon:'g/periuk-telefon.webp?v=2',link:'katering/',urus:'katering/urus.html'},
  {nama:'Kerusi Tiga',jenis:'Barber',ayat:'Pelanggan terus nampak kerusi mana kosong paling awal, kemudian memilih servis, barber dan masa. Slot yang sudah diambil tak boleh ditempah lagi.',
   ada:['Papan kerusi kosong, sentiasa terkini','Masa ikut lama servis dan cuti barber','Jadual tiga kerusi dan walk-in','Komisen barber dan nota potongan pelanggan'],
   komputer:'g/kerusi-desktop.webp',telefon:'g/kerusi-telefon.webp?v=2',link:'barber/',urus:'barber/urus.html'},

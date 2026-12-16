@@ -4,16 +4,16 @@ const HR=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],BLN=['Jan','
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';'),rm=n=>{n=Math.round((+n||0)*100)/100;return(n<0?'-':'')+'RM'+Math.abs(n).toLocaleString('en-MY',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
 const jam=h=>`${h%12||12} ${h<12?'pagi':h<14?'tengah hari':h<19?'petang':'malam'}`;
 const DB=(()=>{
-const K='periuk-demo-1',iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,tk=s=>new Date(s+'T12:00'),hari=(n,a)=>{const d=a?tk(a):new Date;d.setHours(12);d.setDate(d.getDate()+n);return iso(d)},beza=(a,b)=>Math.round((tk(b)-tk(a))/864e5),id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const K='periuk-demo-2',iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,tk=s=>new Date(s+'T12:00'),hari=(n,a)=>{const d=a?tk(a):new Date;d.setHours(12);d.setDate(d.getDate()+n);return iso(d)},beza=(a,b)=>Math.round((tk(b)-tk(a))/864e5),id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 /* b = bahan untuk satu orang */
 const ASAL={had:300,min:20,tutupJam:18,cuti:1,diskaun:{dari:100,pct:8},tutup:[],
  menu:[
- {id:'lemak',n:'Nasi lemak ayam goreng',rm:9.5,k:'Telur mata, sambal, kacang, ikan bilis dan timun.',a:'kacang, telur, ikan, santan',g:11912788,p:'60% 100%',b:{Beras:.11,Ayam:1,Telur:1,Santan:.04,'Ikan bilis':.012,Kacang:.015,'Cili kering':.01,Timun:.05}},
- {id:'bakar',n:'Nasi ayam bakar',rm:9,k:'Kerabu taugeh kelapa, ulam dan sambal.',a:'udang kering',g:14098784,p:'58% 50%',b:{Beras:.11,Ayam:1,Taugeh:.06,'Kelapa parut':.03,'Cili kering':.008,Timun:.04}},
- {id:'rendang',n:'Nasi daging rendang',rm:12.5,k:'Daging dimasak perlahan sampai kering, dengan nasi putih dan timun.',a:'santan',g:37249196,p:'50% 61%',z:1.4,b:{Beras:.11,Daging:.13,Santan:.06,'Cili kering':.012,Timun:.04}},
- {id:'sambal',n:'Nasi ayam sambal cili api',rm:9.5,k:'Ayam rangup, sambal cili api ditumbuk kasar. Pedas.',a:'gluten',g:14272918,p:'50% 55%',b:{Beras:.11,Ayam:1,'Cili api':.03,Tepung:.03}},
- {id:'kampung',n:'Nasi goreng kampung',rm:11,k:'Ayam kunyit, ikan masin, tempe dan sambal belacan.',a:'ikan, udang, soya',g:36887470,p:'50% 58%',b:{Beras:.11,Ayam:1,'Ikan masin':.04,Tempe:.05,'Cili api':.015}},
- {id:'lontong',n:'Lontong kari ayam',rm:9,k:'Nasi himpit dalam kuah kari pekat dengan seketul ayam.',a:'santan',g:32056777,p:'50% 56%',b:{Beras:.1,Ayam:1,Santan:.08,'Rempah kari':.012}}],
+ {id:'dulang',n:'Nasi dulang kampung',rm:13,k:'Ayam suwir kunyit, mi goreng, sambal, sayur dan keropok.',a:'telur, gluten, udang',g:38406057,p:'50% 92%',b:{Beras:.11,Ayam:.6,Mi:.06,Telur:.5,'Kacang panjang':.05,'Cili kering':.01,Keropok:.015}},
+ {id:'kunyit',n:'Nasi kunyit berlauk',rm:12.5,k:'Daging masak manis, telur, kerabu dan acar.',a:'telur, santan, soya',g:37205601,p:'50% 62%',z:1.85,o:'56% 60%',b:{'Beras pulut':.1,Daging:.09,Telur:.5,Santan:.04,Kunyit:.004}},
+ {id:'rendang',n:'Nasi daging rendang',rm:13.5,k:'Daging dimasak perlahan sampai pekat, dengan nasi putih.',a:'santan',g:37339493,p:'50% 88%',b:{Beras:.11,Daging:.14,Santan:.06,'Cili kering':.012,Kelapa:.03}},
+ {id:'bakar',n:'Nasi ayam bakar',rm:10,k:'Ayam berempah dari bara, ulam dan sambal.',a:'udang kering',g:36853608,p:'50% 100%',b:{Beras:.11,Ayam:1,Timun:.04,'Cili merah':.02,Ulam:.02}},
+ {id:'cili',n:'Nasi ayam cili api',rm:10.5,k:'Ayam rangup, sambal cili api ditumbuk kasar. Pedas.',a:'gluten',g:14272918,p:'50% 50%',z:1.12,o:'50% 50%',b:{Beras:.11,Ayam:1,'Cili api':.03,Tepung:.03}},
+ {id:'kampung',n:'Nasi goreng kampung',rm:11.5,k:'Ayam kunyit, ikan masin, tempe dan sambal belacan.',a:'ikan, udang, soya',g:36887470,p:'50% 62%',z:1.12,o:'50% 55%',b:{Beras:.11,Ayam:1,'Ikan masin':.04,Tempe:.05,'Cili api':.015}}],
  tambah:[{id:'kuih',n:'Kuih dua jenis',rm:2},{id:'air',n:'Air botol',rm:1},{id:'buah',n:'Potongan buah',rm:1.8}],
  hidang:[{id:'bungkus',n:'Bungkus',k:'Satu bungkus seorang, dengan sudu',rm:0},{id:'buffet',n:'Hidang buffet',k:'Dulang, pinggan dan pemanas',rm:4}],
  hantar:[{n:'Ambil di dapur',rm:0},{n:'Hantar, dalam 10 km',rm:20},{n:'Hantar, 10 hingga 25 km',rm:45}],jam:[7,8,9,11,12,13,16,17,18]};
@@ -34,4 +34,4 @@ function simpan(){let ok=true;try{localStorage.setItem(K,JSON.stringify(d))}catc
 addEventListener('storage',e=>{if(e.key===K){d=null;ls.forEach(f=>f())}});
 return{hari,beza,tk,id,muat,simpan,S,hidup,bil,guna,buka,baki,awal,harga,bahan,ubah:f=>ls.push(f),semula(){benih();simpan()},no:()=>Math.max(1200,...muat().pesan.map(p=>p.no))+1}})();
 const tarikh=(s,p)=>{const d=DB.tk(s);return`${p?HR[d.getDay()]+', ':''}${d.getDate()} ${BLN[d.getMonth()]}`},bila=t=>{const n=DB.beza(DB.hari(0),t);return n===0?'Hari ini':n===1?'Esok':HR[DB.tk(t).getDay()]};
-const gambar=(m,w=900)=>`<span class="ft"><img src="${px(m.g,w)}" alt="" loading="lazy" style="object-position:${m.p}${m.z?`;transform:scale(${m.z})`:''}"></span>`;
+const gambar=(m,w=900)=>`<span class="ft"><img src="${px(m.g,Math.round(w*(m.z||1)))}" alt="" loading="lazy" style="object-position:${m.p}${m.z?`;transform:scale(${m.z});transform-origin:${m.o||'50% 50%'}`:''}"></span>`;
