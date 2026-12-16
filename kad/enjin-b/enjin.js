@@ -6,7 +6,7 @@ if(ASAS&&$('jp'))$('jp').textContent=', Kad';document.querySelectorAll('[data-ur
 /* dalam telefon di laman pakej */
 if(top!==self){document.documentElement.classList.add('rangka');document.querySelectorAll('a[href]:not([href^="#"]):not([target])').forEach(a=>a.target='_top')}
 /* ---- lagu latar: lagu.mp3 dalam folder kad; kalau tiada, lagu asal ---- */
-const lagu=new Audio();lagu.loop=true;lagu.preload='none';lagu.volume=.75;lagu.src='../enjin-b/lagu.mp3';fetch('lagu.mp3',{method:'HEAD'}).then(r=>{if(r.ok){const y=!lagu.paused;lagu.src='lagu.mp3?'+(r.headers.get('etag')||'').replace(/\W/g,'');if(y)lagu.play().catch(()=>{})}}).catch(()=>{});
+const lagu=window.LAGU=new Audio();lagu.loop=true;lagu.preload='none';lagu.volume=.75;lagu.src='../enjin-b/lagu.mp3';fetch('lagu.mp3',{method:'HEAD'}).then(r=>{if(r.ok){const y=!lagu.paused;lagu.src='lagu.mp3?'+(r.headers.get('etag')||'').replace(/\W/g,'');if(y)lagu.play().catch(()=>{})}}).catch(()=>{});
 const mz=$('mz'),main=y=>{if(y)lagu.play().catch(()=>{});else lagu.pause()},ik=()=>{mz.setAttribute('aria-pressed',!lagu.paused);mz.querySelector('span').textContent=lagu.paused?'Lagu':'Senyap'};lagu.onplay=lagu.onpause=ik;mz.onclick=()=>main(lagu.paused);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!lagu.paused){lagu.pause();lagu._s=1}else if(!document.hidden&&lagu._s){lagu._s=0;main(1)}});
 /* ---- pembuka ---- */
