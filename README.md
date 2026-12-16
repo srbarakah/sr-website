@@ -52,4 +52,9 @@ Di website guna versi satu warna. Versi berwarna untuk profil, ikon dan video.
 Gambar kongsi link: `g/kongsi-sr.jpg` dan `g/kongsi-kad.jpg`. Alamat `og:image` dan `og:url` ditulis penuh dalam `index.html` dan `kad/index.html`; tukar bila domain bertukar.
 
 ## Kad siri bergambar (taman, sutera, porselin)
-Bahan dijana di ElevenLabs, flow "SR Creative.ai - bahan kad kahwin". Fail semasa ialah versi pratonton (separuh saiz); ganti dengan fail penuh, nama sama, dalam folder rekaan. Rekaan dalam `UJI` (`kad/bina.py`) hanya dibuka melalui link dan tak keluar dalam galeri. Buang dari `UJI` dan sediakan `g/kad/{slug}-a.webp` serta `-b.webp` bila sedia dijual.
+Bahan dijana di ElevenLabs, flow "SR Creative.ai - bahan kad kahwin", kemudian ditajamkan (Real-ESRGAN) dan dipotong latarnya. Rekaan dalam `UJI` (`kad/bina.py`) hanya dibuka melalui link dan tak keluar dalam galeri. Buang dari `UJI` dan sediakan `g/kad/{slug}-a.webp` serta `-b.webp` bila sedia dijual.
+
+`taman` ialah kad filem: `enjin/filem.js` dan `enjin/filem.css`. Kamera ikut skrol, dan filem bermain sendiri 27 saat selepas pintu dibuka sehingga tetamu menyentuh skrin. Gambar atur cara `a0` hingga `a3` ikut susunan `atur`; tukar susunan dengan `ikon`.
+
+## Lagu pilihan pengantin
+Jalankan `kad/lagu.sql` sekali dalam SQL Editor. Pengantin menampal pautan YouTube di halaman pengantin. Untuk fail lagu sendiri, letak dalam folder kad dan tetapkan `lagu` serta `laguNama` dalam `window.KAD`. Video YouTube mesti kekal kelihatan dalam bahagian Lagu.
