@@ -31,3 +31,4 @@ footer{padding:20px 30px 50px;background:#fbf4e8}dialog{border-radius:2px}#dk{ba
 @media(max-width:350px){#tab{gap:15px}#tab button{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.t1{opacity:1;translate:0 0}.dl,.ht{animation:none}}
 #tk{text-align:center}
+:root{--nb:#fbf4e8;--nf:#191d17;--na:#4d5a33;--nk:#16251c;--nkf:#fbf4e8;--ntk:#8ea35a}
