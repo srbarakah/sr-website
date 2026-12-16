@@ -2,8 +2,9 @@
 const NAMA='SR Creative.ai';
 const NO_WA='601156263643';
 
-/* Database. Kosong = tempahan masuk melalui WhatsApp sahaja. */
-const DB_URL='',DB_KEY='';
+/* Database (Supabase). Publishable key memang untuk laman awam. Jangan letak secret key di sini.
+   Kosongkan kedua-duanya = tempahan masuk melalui WhatsApp sahaja. */
+const DB_URL='https://wdaqyceyfhiacjbbugfl.supabase.co',DB_KEY='sb_publishable_CiNDOuXbGMvypjuhegeaPA_Bsr3fl5M';
 
 /* Gambar sebenar dari Pexels (lesen percuma untuk kegunaan komersial).
    Boleh ganti dengan fail sendiri, contoh 'g/kafe.webp'. */
