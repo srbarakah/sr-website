@@ -15,8 +15,9 @@ if(untuk)$('utk').innerHTML=`Untuk <b>${esc(untuk)}</b>`;
 $('tr').innerHTML=`<span>${HR[W.getDay()]}</span><b>${W.getDate()} ${BLN[W.getMonth()]}</b><span>${W.getFullYear()}</span><span>11 pagi hingga 4 petang</span>`;
 const bz=Math.ceil((new Date(W).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5);$('kira').textContent=`${bz} hari lagi`;
 $('at').innerHTML=M.atur.map(([j,a])=>`<li><time>${j}</time><span>${a}</span></li>`).join('');
-const z=d=>d.toISOString().replace(/[-:]|\.\d+/g,''),T=new Date(+W+5*36e5);
-$('kal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(`Majlis perkahwinan ${M.p} dan ${M.l}`)+`&dates=${z(W)}/${z(T)}&location=${encodeURIComponent(M.alamat)}`;
+/* waktu Malaysia, walaupun tetamu membuka dari luar negara */
+const hb=`${W.getFullYear()}${String(W.getMonth()+1).padStart(2,'0')}${String(W.getDate()).padStart(2,'0')}`;
+$('kal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(`Majlis perkahwinan ${M.p} dan ${M.l}`)+`&dates=${hb}T110000/${hb}T160000&ctz=Asia/Kuala_Lumpur&location=${encodeURIComponent(M.alamat)}`;
 $('gm').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(M.peta);$('wz').href='https://waze.com/ul?navigate=yes&q='+encodeURIComponent(M.peta);
 /* ---- RSVP ---- */
 let R={n:untuk,hadir:null,d:1,k:0,s:1,u:''},ralat='',hantar=null;

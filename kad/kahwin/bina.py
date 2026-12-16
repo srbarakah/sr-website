@@ -1,5 +1,5 @@
 # Menjana index.html (Kad Plus) dan asas.html (Kad). Jalankan dalam folder ini: python3 bina.py
-V=1
+V=2
 P=lambda i,w:f'https://images.pexels.com/photos/{i}/pexels-photo-{i}.jpeg?auto=compress&amp;cs=tinysrgb&amp;w={w}'
 for f,A in(('index.html',0),('asas.html',1)):
     h=f'''<!DOCTYPE html>
