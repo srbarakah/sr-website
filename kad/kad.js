@@ -1,0 +1,11 @@
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';'),rm=n=>'RM'+(+n).toLocaleString('en-MY');
+/* kad sebenar hidup di dalam telefon pada skrin besar */
+if(matchMedia('(min-width:901px)').matches)$('tf').innerHTML='<iframe src="kahwin/" title="Contoh kad kahwin, boleh dicuba"></iframe>';
+$('pk').innerHTML=HARGA_KAD.map(h=>`<article><h3>${esc(h.nama)}</h3><p class="rmk">${h.dari?'<small>dari</small> ':''}${rm(h.rm)}</p><p>${esc(h.untuk)}</p><ul>${[...h.isi,`Siap ${h.dari?'dari':'dalam'} ${h.hari} hari bekerja`].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="t2"><a class="btn" href="#tempah" data-p="${esc(h.nama)}">Pilih ${esc(h.nama)}</a>${h.contoh?`<a class="pu" href="${h.contoh}">Buka contoh kad</a><a class="pu" href="${h.urus}">Halaman pengantin</a>`:''}</div></article>`).join('');
+$('pj').innerHTML=HARGA_KAD.map((h,i)=>`<option value="${esc(h.nama)}" ${i===1?'selected':''}>${esc(h.nama)}, ${h.dari?'dari ':''}${rm(h.rm)}</option>`).join('');
+const tk=()=>$('tj').value.split('-').reverse().join('/'),pautan=()=>{$('ht').href=`https://wa.me/${NO_WA}?text=`+encodeURIComponent(`Salam ${NAMA}, saya nak tempah kad kahwin digital.\n\nNama: ${$('na').value}\nTelefon: ${$('te').value}\nNama bisnes: ${$('pg').value}\nJenis: Kad kahwin\nPakej: ${$('pj').value}\nIdea: Majlis pada ${tk()}`)};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-p]');if(a){$('pj').value=a.dataset.p;pautan()}});$('fm').oninput=pautan;$('fm').onsubmit=e=>e.preventDefault();pautan();
+let dah='';$('ht').onclick=e=>{pautan();if(!$('fm').reportValidity()){e.preventDefault();return}if(!DB_URL||dah===$('ht').href)return;dah=$('ht').href;const s=$('st');s.hidden=false;s.textContent='Menghantar tempahan...';
+ fetch(DB_URL+'/rest/v1/rpc/hantar_pesanan',{method:'POST',keepalive:true,headers:{apikey:DB_KEY,'content-type':'application/json'},body:JSON.stringify({p:{nama:$('na').value,tel:$('te').value,bisnes:$('pg').value.trim(),jenis:'Kad kahwin',pakej:$('pj').value,perlu:'',idea:`Majlis pada ${tk()}`}})}).then(r=>{if(!r.ok)throw 0;s.textContent='Tempahan diterima. Hantar mesej WhatsApp supaya kami boleh terus membalas.'}).catch(()=>{dah='';s.textContent='Tempahan belum masuk sistem. Hantar mesej WhatsApp dan kami balas di situ.'})};
+}

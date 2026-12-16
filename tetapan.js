@@ -47,6 +47,13 @@ const HARGA=[
  {nama:PAKEJ_NAMA[2],rm:HARGA_PAKEJ[2],hari:21,untuk:'Supaya bisnes diurus dari satu tempat.',isi:['Semua dalam Plus','Sistem pengurusan sendiri','Tempahan masuk terus ke sistem','Rekod bayaran, belanja dan resit']},
  {nama:PAKEJ_NAMA[3],rm:HARGA_PAKEJ[3],dari:1,hari:35,untuk:'Supaya pelanggan terus bayar, siang atau malam.',isi:['Semua dalam Pro','Bayar dengan e-wallet, kad atau FPX','Akaun pelanggan dan kod promo','Login staf dan laporan bulanan']},
 ];
+/* Kad jemputan: harga dan pakej tersendiri */
+const HARGA_KAD=[
+ {nama:'Kad',rm:59,hari:2,untuk:'Reka bentuk siap, ditukar kepada nama, tarikh dan gambar anda.',isi:['Pembuka tingkap, gambar anda dan lagu instrumental','Atur cara, kalendar, Waze dan Google Maps','Tetamu sahkan kehadiran dan tulis ucapan','Jumlah tetamu dikira sendiri'],contoh:'kahwin/asas.html',urus:'kahwin/urus.html?p=asas'},
+ {nama:'Kad Plus',rm:119,hari:3,untuk:'Untuk majlis besar, supaya anda tahu siapa datang dan pukul berapa.',isi:['Semua dalam Kad','Nama tetamu tertulis pada setiap kad','Senarai siapa yang belum jawab','Bilangan tetamu ikut masa, untuk katering','Gambar tambahan dan QR salam kaut'],contoh:'kahwin/',urus:'kahwin/urus.html'},
+ {nama:'Kad Khas',rm:349,dari:1,hari:10,untuk:'Direka dari kosong ikut tema majlis, dan tak ada orang lain yang sama.',isi:['Semua dalam Kad Plus','Pembuka dan susunan yang direka khas','Dua majlis dalam satu kad, kalau perlu','2 pusingan pembetulan']},
+];
+const SEMUA_HARGA=[...HARGA,...HARGA_KAD];
 /* ya/tidak ikut susunan pakej, atau teks */
 const BEZA=[
  ['Harga (RM)',...HARGA_PAKEJ.map((n,i)=>(i===3?'dari ':'')+n.toLocaleString('en-MY'))],

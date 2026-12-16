@@ -34,3 +34,9 @@ Buang baris `<meta name="robots" content="noindex">` dalam `index.html` supaya G
 
 - `aircond/`: Sejuk Semula, servis aircond contoh. Laman dijana oleh `aircond/bina.py`. Masalah, harga dan kawasan dalam `data.js`. Gambar Pexels: 4473877, 6471913.
 - `tuisyen/`: Faham, pusat tuisyen contoh. Laman dijana oleh `tuisyen/bina.py` (jalankan dalam folder itu). Jadual, yuran dan tempat dalam `data.js`. Dalam Business, setiap yuran bulanan ialah satu rekod dalam `niaga.js`. Gambar Pexels: 6238039, 8466705.
+
+## Kad jemputan
+- `kad/`: laman jualan kad, dengan harga sendiri (`HARGA_KAD` dalam `tetapan.js`). Kategori di laman utama ditukar oleh `#kg`; pautan terus `./#kad`.
+- `kad/kahwin/`: kad contoh Aina dan Luqman. `index.html` (Kad Plus) dan `asas.html` (Kad) dijana oleh `bina.py`. Maklumat majlis dalam `M` di `data.js`. Nama tetamu: `?untuk=Cikgu%20Hisham`. Halaman pengantin: `urus.html` (`?p=asas` untuk Kad).
+- `daun.webp`, `daun-n.webp` dan `dinding.webp` dipotong daripada gambar Pexels 9709338. Gambar lain: 9709535. `lagu.mp3` digubah sendiri, tiada hak cipta pihak lain.
+- Jawapan tetamu dalam contoh disimpan dalam pelayar pelawat sahaja. Kad pelanggan sebenar perlu disambung ke database dulu.
