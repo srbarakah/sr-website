@@ -30,9 +30,16 @@ const KATALOG=[
 ];
 
 const HARGA=[
- {nama:'Asas',rm:690,untuk:'Supaya bisnes mudah dijumpai dan nampak kemas.',isi:['Satu laman, direka khas','Sehingga 12 produk atau servis','Butang dan borang WhatsApp','Peta, waktu operasi dan media sosial']},
- {nama:'Interaktif',rm:1490,untuk:'Supaya pelanggan boleh pilih dan tempah sendiri.',isi:['Semua dalam Asas','Animasi atau 3D khas','Kira harga automatik','Kalendar atau slot tempahan']},
- {nama:'Lengkap',rm:2900,untuk:'Supaya bisnes diurus dari satu tempat.',isi:['Semua dalam Interaktif','Sistem pengurusan sendiri','Tempahan masuk terus ke sistem','Rekod bayaran, belanja dan resit']},
+ {nama:'Asas',rm:690,hari:5,untuk:'Supaya bisnes mudah dijumpai dan nampak kemas.',isi:['Satu laman, direka khas','Sehingga 12 produk atau servis','Butang dan borang WhatsApp','Peta, waktu operasi dan media sosial']},
+ {nama:'Interaktif',rm:1490,hari:10,untuk:'Supaya pelanggan boleh pilih dan tempah sendiri.',isi:['Semua dalam Asas','Animasi atau 3D khas','Kira harga automatik','Kalendar atau slot tempahan']},
+ {nama:'Lengkap',rm:2900,hari:21,untuk:'Supaya bisnes diurus dari satu tempat.',isi:['Semua dalam Interaktif','Sistem pengurusan sendiri','Tempahan masuk terus ke sistem','Rekod bayaran, belanja dan resit']},
+];
+/* Janji kerja: dipaparkan di laman dan dipakai dalam pengurusan */
+const DEPOSIT=50, PUSINGAN=2;
+const JANJI=[
+ ['Masa siap','Hari bekerja dikira selepas semua bahan diterima: logo, gambar, harga dan ayat.'],
+ ['Pembetulan',`${PUSINGAN} pusingan pembetulan untuk setiap website. Perubahan selepas itu diberitahu harganya dulu.`],
+ ['Bayaran',`Deposit ${DEPOSIT}% untuk bermula. Baki dibayar selepas anda setuju dan sebelum laman dibuka.`],
 ];
 const JAGA={rm:89,isi:'Tukar harga, gambar dan ayat bila perlu, semakan berkala, salinan simpanan setiap bulan dan jawapan terus di WhatsApp.'};
 

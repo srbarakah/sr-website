@@ -16,17 +16,28 @@ $('kt').innerHTML=KATALOG.map(k=>`<article class="kerja"><a class="skrin" style=
 $('jalur').innerHTML=BISNES.map((b,i)=>`<button aria-expanded="${!i}"><img src="${esc(px(b.gambar,1000))}" style="object-position:${esc(b.fokus)}" alt="" loading="lazy"><span><b>${esc(b.nama)}</b><em>${esc(b.ayat)}</em></span></button>`).join('');
 const bk=b=>$$('#jalur button').forEach(x=>x.setAttribute('aria-expanded',x===b));$$('#jalur button').forEach(b=>{b.onclick=()=>bk(b);b.onpointerenter=e=>{if(e.pointerType==='mouse')bk(b)}});
 /* harga */
-$('hg').innerHTML=HARGA.map(h=>`<article><h3>${esc(h.nama)}</h3><p>${esc(h.untuk)}</p><strong>${rm(h.rm)}</strong>${li(h.isi)}<a class="btn g" href="#tempah" data-p="${esc(h.nama)}">Pilih ${esc(h.nama)}</a></article>`).join('');
+$('hg').innerHTML=HARGA.map(h=>`<article><h3>${esc(h.nama)}</h3><p>${esc(h.untuk)}</p><strong>${rm(h.rm)}</strong>${li([...h.isi,`Siap dalam ${h.hari} hari bekerja`])}<a class="btn g" href="#tempah" data-p="${esc(h.nama)}">Pilih ${esc(h.nama)}</a></article>`).join('');
 $('jg').innerHTML=`<div><b>Penjagaan bulanan</b>${rm(JAGA.rm)} sebulan, pilihan</div><p>${esc(JAGA.isi)}</p>`;
 $('ay').innerHTML=TENTANG.ayat.map(x=>`<p>${esc(x)}</p>`).join('');
 $('sl').innerHTML=SOALAN.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 if(ULASAN.length){$('ulasan').hidden=false;$('ul').innerHTML=ULASAN.map(u=>`<div><blockquote>${esc(u.ayat)}</blockquote><p>${esc(u.nama)}, ${esc(u.bisnes)}</p></div>`).join('')}
+$('jj').innerHTML=JANJI.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+/* pemilih pakej */
+const TANYA=[['Apa yang pelanggan buat di website anda?',['Tengok dan hubungi saya','Pilih, kira harga dan tempah']],['Berapa tempahan dalam seminggu?',['Kurang 10','10 hingga 30','Lebih 30']],['Macam mana anda nak mengurus tempahan?',['WhatsApp dah cukup','Perlu kalendar dan rekod bayaran']]];
+$('ps').innerHTML=TANYA.map(([t,a],i)=>`<fieldset><legend>${t}</legend><div>${a.map((x,k)=>`<label><input type="radio" name="t${i}" value="${k}"><span>${x}</span></label>`).join('')}</div></fieldset>`).join('');
+const cadang=()=>{const j=TANYA.map((_,i)=>document.querySelector(`[name=t${i}]:checked`)?.value),b=j.filter(x=>x===undefined).length;if(b){$('ph').innerHTML=`<p>${b===3?'Cadangan akan muncul di sini.':`Tinggal ${b} soalan lagi.`}</p>`;return}
+ const[a,n,u]=j.map(Number),k=u?2:a?(n===2?2:1):0,h=HARGA[k],s=u?'Anda perlukan sistem pengurusan, dan ia hanya ada dalam pakej ini.':k===2?'Lebih 30 tempahan seminggu sukar dijejak dalam WhatsApp. Sistem pengurusan menjimatkan masa anda.':k===1?'Pelanggan boleh menempah sendiri, dan anda masih mengurus melalui WhatsApp.':'Website yang kemas dengan butang WhatsApp dah mencukupi buat masa ini.';
+ $('ph').innerHTML=`<div><b>${esc(h.nama)}, ${rm(h.rm)}</b><p>${s}</p></div><a class="btn l" href="#tempah" data-p="${esc(h.nama)}">Pilih ${esc(h.nama)}</a>`};
+$('ps').onchange=cadang;cadang();
+/* butang tanya di telefon: sorok pada pembuka dan borang */
+$('tanya').href=`https://wa.me/${NO_WA}?text=`+encodeURIComponent(`Salam ${NAMA}, saya nak tanya tentang website.`);
+{const s=new Set,o=new IntersectionObserver(e=>{e.forEach(x=>x.isIntersecting?s.add(x.target):s.delete(x.target));$('tanya').classList.toggle('n',!s.size)});o.observe($('hero'));o.observe($('tempah'))}
 /* borang */
 $('pj').innerHTML='<option value="">Belum pasti</option>'+HARGA.map(h=>`<option value="${esc(h.nama)}">${esc(h.nama)}, ${rm(h.rm)}</option>`).join('');
 $('fn').innerHTML=['Senarai produk','Borang tempahan','Kalendar','Kira harga automatik','Animasi atau 3D','Galeri gambar','Sistem pengurusan'].map(x=>`<label><input type="checkbox" value="${x}"><span>${x}</span></label>`).join('');
 const perlu=()=>$$('#fn :checked').map(x=>x.value).join(', ');
 const pautan=()=>{$('ht').href=`https://wa.me/${NO_WA}?text=`+encodeURIComponent(`Salam ${NAMA}, saya nak buat website.\n\nNama: ${$('na').value}\nTelefon: ${$('te').value}\nBisnes: ${$('nb').value}\nJenis: ${$('jb').value}\nPakej: ${$('pj').value||'belum pasti'}\nPerlu ada: ${perlu()||'belum pasti'}\nIdea: ${$('nt').value||'-'}`)};
-$$('[data-p]').forEach(a=>a.addEventListener('click',()=>{$('pj').value=a.dataset.p;pautan()}));$('fm').oninput=pautan;$('fm').onsubmit=e=>e.preventDefault();pautan();
+document.addEventListener('click',e=>{const a=e.target.closest('[data-p]');if(a){$('pj').value=a.dataset.p;pautan()}});$('fm').oninput=pautan;$('fm').onsubmit=e=>e.preventDefault();pautan();
 let dah='';$('ht').onclick=e=>{pautan();if(!$('fm').reportValidity()){e.preventDefault();return}if(!DB_URL||dah===$('ht').href)return;dah=$('ht').href;const s=$('st');s.hidden=false;s.textContent='Menghantar tempahan...';
  fetch(DB_URL+'/rest/v1/rpc/hantar_pesanan',{method:'POST',keepalive:true,headers:{apikey:DB_KEY,'content-type':'application/json'},body:JSON.stringify({p:{nama:$('na').value,tel:$('te').value,bisnes:$('nb').value,jenis:$('jb').value,pakej:$('pj').value,perlu:perlu(),idea:$('nt').value}})}).then(r=>{if(!r.ok)throw 0;s.textContent='Tempahan diterima. Hantar mesej WhatsApp supaya kami boleh terus membalas.'}).catch(()=>{dah='';s.textContent='Tempahan belum masuk sistem. Hantar mesej WhatsApp dan kami balas di situ.'})};
 }
