@@ -11,7 +11,7 @@ h1,h2,h3,h4{font-weight:800;line-height:1.02;letter-spacing:-.022em;text-wrap:ba
 #kepala{position:sticky;top:0;z-index:20;background:#fff;border-bottom:4px solid var(--biru)}#kepala .in{display:flex;align-items:center;gap:30px;height:68px}.nm{font-weight:900;font-size:26px;letter-spacing:-.03em;color:var(--biru);text-decoration:none;margin-right:auto;padding:10px 0}#kepala nav{display:flex;gap:28px}#kepala nav a{text-decoration:none;font-weight:600;padding:10px 0}#kepala nav a:hover{text-decoration:underline;text-underline-offset:6px}#kepala .btn{min-height:44px;padding:0 20px}
 /* pembuka */
 #hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:min(800px,100svh - 72px);background:var(--biru);color:#fff}
-#hero>div{display:flex;flex-direction:column;justify-content:center;padding:56px clamp(28px,4vw,72px) 56px max(clamp(20px,4.5vw,56px),(100vw - 1200px)/2)}
+#hero>div{display:flex;flex-direction:column;justify-content:center;padding:56px clamp(28px,4vw,72px) 56px max(clamp(20px,4.5vw,56px),(100cqw - 1200px)/2)}main:not(.in){container-type:inline-size}
 #hero h1{font-size:clamp(52px,6.3vw,98px);line-height:.93;font-weight:900;letter-spacing:-.035em}#hero p{margin-top:22px;font-size:clamp(18px,1.5vw,21px);max-width:34ch;color:#dfe7ff}
 #hero>img{width:100%;height:100%;object-fit:cover;object-position:60% 100%;min-height:0;max-height:calc(100svh - 72px)}
 #org{display:grid;grid-template-columns:auto 1fr;gap:12px;margin-top:34px;max-width:480px}
