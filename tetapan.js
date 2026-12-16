@@ -15,29 +15,21 @@ const GAMBAR={
 /* Video pembuka (Pexels 39681347). Kosongkan untuk guna gambar sahaja. */
 const VIDEO={lebar:'v/kafe.mp4',telefon:'v/kafe-telefon.mp4'};
 
-/* Cara kami bina ikut jenis bisnes */
-const BISNES=[
- {nama:'Makan dan minum',ayat:'Menu dengan gambar, pilihan lauk dan waktu ambil. Pesanan sampai lengkap, tak perlu tanya dua kali.',gambar:34117379,fokus:'50% 20%'},
- {nama:'Kereta dan bengkel',ayat:'Pelanggan pilih servis, tarikh dan jenis kereta. Harga anggaran keluar sebelum mereka datang.',gambar:37809582,fokus:'50% 30%'},
- {nama:'Gunting dan salun',ayat:'Pilih orang, pilih masa, siap. Slot yang dah penuh tak boleh ditempah lagi.',gambar:14011984,fokus:'50% 60%'},
- {nama:'Butik dan jahitan',ayat:'Koleksi, ukuran dan tarikh siap dalam satu tempat. Sesuai untuk musim raya yang sibuk.',gambar:41215262,fokus:'36% 60%'},
-];
-
 /* Katalog: tambah satu blok setiap kali satu website siap. */
 const KATALOG=[
- {nama:'Sembilan',jenis:'Butik',ayat:'Pelanggan mula dengan saiz sendiri, melihat kain dari dekat, kemudian membayar terus di website. Saiz yang habis tertutup sendiri.',
+ {nama:'Sembilan',jenis:'Butik',ringkas:'Pelanggan cari saiz sendiri, kemudian terus bayar.',ayat:'Pelanggan mula dengan saiz sendiri, melihat kain dari dekat, kemudian membayar terus di website. Saiz yang habis tertutup sendiri.',
   ada:['Pembantu mencari saiz','Bayaran online, resit dan kod promo','Pelanggan jejak pesanan sendiri','Stok, staf dan laporan bulanan'],
   komputer:'g/sembilan-desktop.webp',telefon:'g/sembilan-telefon.webp',link:'butik/business.html',pakej:3,urus:'butik/urus.html?p=business'},
- {nama:'Periuk Besar',jenis:'Katering',ayat:'Pelanggan beritahu berapa orang, pilih lauk dan terus nampak jumlahnya. Tarikh tutup sendiri bila dapur dah penuh.',
+ {nama:'Periuk Besar',jenis:'Katering',ringkas:'Pelanggan susun lauk, jumlah terus dikira.',ayat:'Pelanggan beritahu berapa orang, pilih lauk dan terus nampak jumlahnya. Tarikh tutup sendiri bila dapur dah penuh.',
   ada:['Campur lauk, jumlah terus dikira','Had masakan untuk setiap hari','Senarai masak dan senarai beli automatik','Deposit, baki dan untung'],
   komputer:'g/periuk-desktop.webp?v=3',telefon:'g/periuk-telefon.webp?v=2',link:'katering/',pakej:2,urus:'katering/urus.html'},
- {nama:'Kerusi Tiga',jenis:'Barber',ayat:'Pelanggan terus nampak kerusi mana kosong paling awal, kemudian memilih servis, barber dan masa. Slot yang sudah diambil tak boleh ditempah lagi.',
+ {nama:'Kerusi Tiga',jenis:'Barber',ringkas:'Pelanggan nampak kerusi yang kosong dan terus tempah.',ayat:'Pelanggan terus nampak kerusi mana kosong paling awal, kemudian memilih servis, barber dan masa. Slot yang sudah diambil tak boleh ditempah lagi.',
   ada:['Papan kerusi kosong, sentiasa terkini','Masa ikut lama servis dan cuti barber','Jadual tiga kerusi dan walk-in','Komisen barber dan nota potongan pelanggan'],
   komputer:'g/kerusi-desktop.webp',telefon:'g/kerusi-telefon.webp?v=2',link:'barber/',pakej:2,urus:'barber/urus.html'},
- {nama:'Baruh',jenis:'Homestay',ayat:'Pelanggan melalui satu hari di tepi sawah, menjelajah setiap bilik, kemudian memilih malam yang kosong. Jumlah dikira ikut hujung minggu dan musim cuti.',
+ {nama:'Baruh',jenis:'Homestay',ringkas:'Pelanggan pilih malam kosong dari kalendar.',ayat:'Pelanggan melalui satu hari di tepi sawah, menjelajah setiap bilik, kemudian memilih malam yang kosong. Jumlah dikira ikut hujung minggu dan musim cuti.',
   ada:['Pembuka yang bergerak dari pagi ke malam','Kalendar malam kosong','Harga biasa, hujung minggu dan cuti','Tempahan, bayaran, cuci rumah dan belanja'],
   komputer:'g/baruh-desktop.webp',telefon:'g/baruh-telefon.webp?v=2',link:'homestay/',pakej:2,urus:'homestay/urus.html'},
- {nama:'Pandu',jenis:'Sewa kereta',ayat:'Pelanggan memilih tarikh dan hanya nampak kereta yang kosong, dengan jumlah sewa siap dikira. Pemilik mengurus semuanya dari kalendar.',
+ {nama:'Pandu',jenis:'Sewa kereta',ringkas:'Pelanggan hanya nampak kereta yang kosong.',ayat:'Pelanggan memilih tarikh dan hanya nampak kereta yang kosong, dengan jumlah sewa siap dikira. Pemilik mengurus semuanya dari kalendar.',
   ada:['Carian ikut tarikh','Jumlah ikut hari dan tempat ambil','Semakan kereta kosong','Kalendar, bayaran dan belanja'],
   komputer:'g/pandu-desktop.webp',telefon:'g/pandu-telefon.webp',link:'kereta/',pakej:2,urus:'kereta/urus.html'},
 ];
@@ -51,6 +43,7 @@ const HARGA=[
 ];
 /* ya/tidak ikut susunan pakej, atau teks */
 const BEZA=[
+ ['Harga (RM)',...HARGA_PAKEJ.map((n,i)=>(i===3?'dari ':'')+n.toLocaleString('en-MY'))],
  ['Gambar, servis dan harga',1,1,1,1],
  ['Butang dan borang WhatsApp',1,1,1,1],
  ['Harga dikira automatik',0,1,1,1],
@@ -76,7 +69,7 @@ const JANJI=[
 ];
 const JAGA={rm:89,isi:'Tukar harga, gambar dan ayat bila perlu, semakan berkala, salinan simpanan setiap bulan dan jawapan terus di WhatsApp.'};
 
-const TENTANG={ayat:['SR Creative.ai membina alat digital sendiri sebelum membina untuk orang lain. Cara kerja yang sama dipakai untuk website anda: cuba di telefon, buang yang menyusahkan, kekalkan yang orang betul-betul guna.','Anda berurusan terus dengan orang yang membina website anda, dari perbincangan pertama sampai laman dibuka.']};
+const TENTANG={ayat:['Anda berurusan terus dengan orang yang membina website anda, dari perbincangan pertama sampai laman dibuka. Setiap laman kami cuba di telefon dulu, dan yang menyusahkan kami buang.']};
 
 /* Tersembunyi sampai ada ulasan sebenar: {nama:'...',bisnes:'...',ayat:'...'} */
 const ULASAN=[];
