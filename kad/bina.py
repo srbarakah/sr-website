@@ -67,6 +67,6 @@ def laman(slug,k,kod='',tarikh='',fail='index.html',asas=0,tel=''):
     open(f'{d}/{fail}','w').write(h)
 for s in R:laman(s,K[s])
 laman('kahwin',K['kahwin'],fail='asas.html',asas=1)
-PELANGGAN=[]  # contoh: ('kod-kad','senja',A(dict(p=...)),'2027-02-20','<a href="tel:...">...</a>')
+PELANGGAN=[('ujian-sr','kahwin',K['kahwin'],'2027-02-20','')]  # contoh: ('kod-kad','senja',A(dict(p=...)),'2027-02-20','<a href="tel:...">...</a>')
 for kod,s,k,t,tel in PELANGGAN:laman(s,k,kod,t,tel=tel)
 open('senarai.js','w').write('/* dijana oleh bina.py */\nconst REKAAN='+json.dumps([dict(r=s,nama=R[s]['nama'],cara=R[s]['cara'],p=K[s]['p'],l=K[s]['l'],alamat=K[s]['alamat'],slot=K[s]['slot'],umum=K[s].get('umum',0)) for s in R],ensure_ascii=False)+';\n')
