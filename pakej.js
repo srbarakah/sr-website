@@ -4,29 +4,29 @@ const HARGA_PAKEJ=[690,1490,2900,4900];
 const PAKEJ_NAMA=['Starter','Plus','Pro','Business'],PAKEJ_FAIL=['starter.html','plus.html','','business.html'];
 const PAKEJ_RM=i=>(i===3?'dari ':'')+'RM'+HARGA_PAKEJ[i].toLocaleString('en-MY');
 /* Setiap bisnes: [ayat pelanggan, mesej atau gambar yang sampai, kerja yang tinggal] ikut susunan pakej.
-   biz:1 = versi Business bisnes itu sudah siap. Yang belum, butangnya membuka Sembilan. */
+   biz:1 = versi Business bisnes itu sudah siap. Kalau belum, butangnya membuka Sembilan. */
 const PAKEJ_BISNES={
- katering:{url:'katering/',nama:'Periuk Besar',jenis:'Katering',p:[
+ katering:{url:'katering/',nama:'Periuk Besar',biz:1,jenis:'Katering',p:[
   ['Pelanggan tengok menu, lepas tu bertanya.','Salam, nak tempah untuk 40 orang, 20 Disember. Rendang dan ayam bakar. Boleh beritahu harganya?','Anda kira harga, semak tarikh dan balas sendiri.'],
   ['Pelanggan pilih lauk dan tarikh. Harga keluar sendiri.','20 Nasi daging rendang\n20 Nasi ayam bakar\nSabtu, 19 Dis, 12 tengah hari\nJumlah RM470','Harga dah siap dikira. Anda semak tarikh dan sahkan.'],
   ['Pelanggan tempah sendiri. Tarikh yang penuh tertutup sendiri.','','Anda sahkan saja. Senarai masak, bayaran dan untung dikira sendiri.'],
-  ['Pelanggan bayar deposit terus di website, siang atau malam.','Deposit RM235 masuk\n40 orang, Sabtu, 19 Dis\nDibayar dengan FPX\nResit sudah dihantar','Anda masak saja. Deposit, resit dan peringatan baki diurus website.']]},
+  ['Pelanggan bayar deposit terus di website, siang atau malam.','Deposit RM235 masuk\n40 orang, Sabtu, 19 Dis\nDibayar dengan FPX\nResit sudah dihantar','Anda masak saja. Deposit, resit dan bayaran baki diurus website.']]},
  butik:{url:'butik/',nama:'Sembilan',jenis:'Butik',biz:1,p:[
   ['Pelanggan tengok baju, lepas tu bertanya.','Salam, baju Kirana saiz M ada lagi tak? Berapa dengan pos ke Ipoh?','Anda semak stok, kira pos dan balas sendiri.'],
   ['Pelanggan cari saiz dan isi beg sendiri. Jumlah dengan pos terus keluar.','Kirana, saiz M, dengan tudung\nBunga Raya, saiz L\nSemenanjung, percuma\nJumlah RM407','Jumlah dah siap dikira. Anda semak stok dan hantar cara bayaran.'],
   ['Pelanggan hanya boleh pilih saiz yang masih ada. Stok ditolak sendiri.','','Anda bungkus saja. Stok, pesanan, belanja dan untung tersusun sendiri.'],
   ['Pelanggan bayar terus di website dan jejak bungkusan sendiri.','RM407 masuk\nKirana M dan Bunga Raya L\nDibayar dengan FPX\nResit sudah dihantar','Anda bungkus saja. Bayaran, resit, kod promo dan login staf diurus website.']]},
- barber:{url:'barber/',nama:'Kerusi Tiga',jenis:'Barber',p:[
+ barber:{url:'barber/',nama:'Kerusi Tiga',biz:1,jenis:'Barber',p:[
   ['Pelanggan tengok servis dan harga, lepas tu bertanya.','Salam, nak potong rambut Sabtu ni. Pukul berapa yang kosong?','Anda semak jadual dan balas mesej satu persatu.'],
   ['Pelanggan pilih servis, barber dan masa sendiri.','Potong dan cuci, RM35\nBarber: Faiz\nSabtu, 19 Dis, 3:00 petang\nAmir, 011-555 0123','Anda semak kerusi itu kosong, kemudian sahkan.'],
   ['Pelanggan nampak kerusi yang kosong sekarang. Masa yang dah diambil hilang sendiri.','','Anda gunting saja. Jadual, komisen dan untung dikira sendiri.'],
-  ['Pelanggan bayar masa menempah, jadi kerusi tak kosong kerana orang tak datang.','RM35 masuk\nPotong dan cuci dengan Faiz\nSabtu, 3:00 petang\nDibayar dengan e-wallet','Anda gunting saja. Bayaran, resit dan login setiap barber diurus website.']]},
- homestay:{url:'homestay/',nama:'Baruh',jenis:'Homestay',p:[
+  ['Pelanggan bayar masa menempah, jadi kerusi tak kosong kerana orang tak datang.','RM35 masuk\nPotong dan cuci dengan Faiz\nSabtu, 6:00 petang\nDibayar dengan e-wallet','Anda gunting saja. Bayaran, resit dan login setiap barber diurus website.']]},
+ homestay:{url:'homestay/',nama:'Baruh',biz:1,jenis:'Homestay',p:[
   ['Pelanggan tengok rumah dan harga, lepas tu bertanya.','Salam, 15 Januari ada kosong tak? Dua malam, 6 orang. Berapa semuanya?','Anda semak kalendar, kira harga dan balas sendiri.'],
   ['Pelanggan pilih malam dan tetamu. Jumlah keluar sendiri.','Rumah Ibu, 2 malam\nJumaat, 15 Jan hingga Ahad, 17 Jan\n6 orang, dengan sarapan\nJumlah RM1,104','Jumlah dah siap dikira. Anda semak malam itu dan sahkan.'],
   ['Pelanggan hanya boleh pilih malam yang kosong. Tempahan tak akan bertindih.','','Anda sahkan saja. Kalendar, deposit, cuci rumah dan untung tersusun sendiri.'],
-  ['Pelanggan bayar deposit terus, dan malam itu dikunci serta-merta.','Deposit RM250 masuk\nRumah Ibu, 15 hingga 17 Jan\nDibayar dengan kad\nResit sudah dihantar','Anda sambut tetamu saja. Tak perlu semak gambar resit satu persatu.']]},
- kereta:{url:'kereta/',nama:'Pandu',jenis:'Sewa kereta',p:[
+  ['Pelanggan bayar deposit terus, dan malam itu dikunci serta-merta.','Deposit RM340 masuk\nRumah Ibu, 15 hingga 17 Jan\nDibayar dengan kad\nResit sudah dihantar','Anda sambut tetamu saja. Tak perlu semak gambar resit satu persatu.']]},
+ kereta:{url:'kereta/',nama:'Pandu',biz:1,jenis:'Sewa kereta',p:[
   ['Pelanggan tengok kereta dan harga, lepas tu bertanya.','Salam, nak sewa 19 hingga 21 Disember. SUV ada tak? Berapa harganya?','Anda semak kereta, kira harga dan balas sendiri.'],
   ['Pelanggan pilih tarikh dan kereta. Jumlah sewa keluar sendiri.','SUV, 19 Dis hingga 21 Dis\n2 hari, RM500\nHantar ke lapangan terbang, RM30\nJumlah RM530','Jumlah dah siap dikira. Anda semak kereta itu dan sahkan.'],
   ['Pelanggan hanya nampak kereta yang kosong pada tarikh dia.','','Anda sahkan saja. Serahan, cukai jalan, bayaran dan untung tersusun sendiri.'],

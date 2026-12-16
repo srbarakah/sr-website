@@ -48,7 +48,7 @@ const DB=window.DB={PAL,JENIS,gambar,day,diff,AWAN,
  free(ids,a,z){return ids.filter(i=>!this.load().cars.find(c=>c.id===i)?.rosak&&!this.clash(i,a,z))},
  wa(t){let n=String(t).replace(/\D/g,'');return n.startsWith('0')?'6'+n:n}};
 /* Tempahan dari landing page */
-DB.hantar=async o=>{if(!AWAN){DB.load().book.push({id:DB.id(),no:DB.no(),car:o.ids[0],d1:o.d1,d2:o.d2,nama:o.nama,tel:o.tel,status:'baru',total:o.total,bayar:0,deposit:0,tempat:o.tempat,km1:'',km2:'',nota:'Dari laman web'});DB.save();return}
+DB.hantar=async o=>{if(!AWAN){DB.load().book.push({id:o.id||DB.id(),no:DB.no(),car:o.ids[0],d1:o.d1,d2:o.d2,nama:o.nama,tel:o.tel,status:'baru',total:o.total,bayar:0,deposit:0,tempat:o.tempat,km1:'',km2:'',nota:'Dari laman web',...o.lebih});DB.save();return}
  const r=await fetch(C.url+'/rest/v1/rpc/hantar_tempahan',{method:'POST',keepalive:true,headers:{apikey:C.key,'content-type':'application/json'},body:JSON.stringify({p_kereta:o.ids[0],p_nama:o.nama,p_tel:o.tel,p_d1:o.d1,p_d2:o.d2,p_tempat:o.tempat})});
  if(!r.ok){const m=(await r.json().catch(()=>({}))).message;throw Error({PENUH:'Maaf, kereta ini baru sahaja penuh. Pilih tarikh lain.',HAD:'Anda sudah ada tempahan yang menunggu. Hubungi kami di WhatsApp.',MAKLUMAT:'Semak semula nama dan nombor telefon.',TARIKH:'Semak semula tarikh.'}[m]||'Tempahan belum masuk sistem. Teruskan melalui WhatsApp.')}return r.json()};
 if(!AWAN)DB.ready=Promise.resolve();
