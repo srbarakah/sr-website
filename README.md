@@ -36,7 +36,12 @@ Buang baris `<meta name="robots" content="noindex">` dalam `index.html` supaya G
 - `tuisyen/`: Faham, pusat tuisyen contoh. Laman dijana oleh `tuisyen/bina.py` (jalankan dalam folder itu). Jadual, yuran dan tempat dalam `data.js`. Dalam Business, setiap yuran bulanan ialah satu rekod dalam `niaga.js`. Gambar Pexels: 6238039, 8466705.
 
 ## Kad jemputan
-- `kad/`: laman jualan kad, dengan harga sendiri (`HARGA_KAD` dalam `tetapan.js`). Kategori di laman utama ditukar oleh `#kg`; pautan terus `./#kad`.
-- `kad/kahwin/`: kad contoh Aina dan Luqman. `index.html` (Kad Plus) dan `asas.html` (Kad) dijana oleh `bina.py`. Maklumat majlis dalam `M` di `data.js`. Nama tetamu: `?untuk=Cikgu%20Hisham`. Halaman pengantin: `urus.html` (`?p=asas` untuk Kad).
-- `daun.webp`, `daun-n.webp` dan `dinding.webp` dipotong daripada gambar Pexels 9709338. Gambar lain: 9709535. `lagu.mp3` digubah sendiri, tiada hak cipta pihak lain.
-- Jawapan tetamu dalam contoh disimpan dalam pelayar pelawat sahaja. Kad pelanggan sebenar perlu disambung ke database dulu.
+- `kad/`: laman jualan kad, harga sendiri (`HARGA_KAD` dalam `tetapan.js`). Pautan kategori di laman utama: `./#kad`.
+- `kad/bina.py` menjana semua kad dan `senarai.js` (jalankan dalam folder `kad`). `R` ialah 11 rekaan, `K` ialah maklumat majlis contoh. Gaya setiap rekaan dalam `kad/<rekaan>/gaya.css`; asas, RSVP dan lagu dikongsi dalam `kad/enjin/`. Naikkan `V` bila mengubah fail yang dikongsi.
+- Nama tetamu: `?untuk=Cikgu%20Hisham`. Pakej Kad: `?pakej=asas`.
+- Kad pelanggan:
+  1. Sekali sahaja: jalankan `kad/pangkalan-data.sql` dalam Supabase SQL Editor (projek sama dengan pengurusan).
+  2. Jalankan `select public.kad_baru('kod-kad', 'Nama dan Nama', '2027-02-20');` dan simpan kunci yang keluar.
+  3. Tambah dalam `PELANGGAN` di `bina.py`, jalankan, dan naikkan.
+  4. Pautan tetamu: `kad/kod-kad/`. Pautan pengantin: `kad/pengantin.html?k=KUNCI`. Jangan simpan kunci dalam repo.
+- Gambar Pexels: 9709338, 9709535, 35629384, 11965412, 29849656, 39367590, 10866603, 37930316, 12875819, 763147, 12804681, 4505462, 10258486, 6486328, 18573869, 12908954, 12909027, 10850822, 15756058. `lagu.mp3` digubah sendiri.
