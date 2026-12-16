@@ -45,3 +45,8 @@ Buang baris `<meta name="robots" content="noindex">` dalam `index.html` supaya G
   3. Tambah dalam `PELANGGAN` di `bina.py`, jalankan, dan naikkan.
   4. Pautan tetamu: `kad/kod-kad/`. Pautan pengantin: `kad/pengantin.html?k=KUNCI`. Jangan simpan kunci dalam repo.
 - Gambar Pexels: 9709338, 9709535, 35629384, 11965412, 29849656, 39367590, 10866603, 37930316, 12875819, 763147, 12804681, 4505462, 10258486, 6486328, 18573869, 12908954, 12909027, 10850822, 15756058. `lagu.mp3` digubah sendiri.
+
+## Logo
+Fail siap dalam `logo/`: `logo-*` (ikon dan tulisan), `ikon-*` (ikon sahaja), `tab.svg` (ikon tab), `ikon-180.png` (skrin utama telefon), `profil.png` (gambar profil media sosial).
+Di website guna versi satu warna. Versi berwarna untuk profil, ikon dan video.
+Gambar kongsi link: `g/kongsi-sr.jpg` dan `g/kongsi-kad.jpg`. Alamat `og:image` dan `og:url` ditulis penuh dalam `index.html` dan `kad/index.html`; tukar bila domain bertukar.
