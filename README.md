@@ -6,7 +6,7 @@ Laman jualan servis buat website, dengan katalog website siap.
 - `urus/`: pengurusan tempahan website (buka `/urus/`). `pangkalan-data.sql` untuk versi database.
 - `kereta/`: website pertama dalam katalog (Pandu, versi demo).
 - `g/`: gambar skrin. `f/`: fon. `v/`: video latar (tulis nama fail pada `VIDEO` dalam `tetapan.js`).
-- Gambar latar dipaparkan terus dari Pexels: 39681347, 20605749, 34117379, 37809582, 14011984, 41215262.
+- Video pembuka dari Pexels 39681347. Gambar lain dipaparkan terus dari Pexels: 20605749, 34117379, 37809582, 14011984, 41215262.
 
 ## Tambah website baru ke katalog
 

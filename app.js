@@ -1,9 +1,13 @@
 {
 const $=i=>document.getElementById(i),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';'),rm=n=>'RM'+(+n).toLocaleString('en-MY'),li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 /* gambar */
-const set=(e,f,s)=>{e.srcset=[640,1000,1500,2200].map(w=>`${f(w)} ${w}w`).join(', ');e.sizes=s;e.src=f(1500)},lt=document.querySelector('#hero .lt');
-set(lt,GAMBAR.kafe,'(max-aspect-ratio:16/9) 178vh, 100vw');$$('[data-g]').forEach(e=>set(e,GAMBAR[e.dataset.g],e.dataset.g==='kafe'?'(max-aspect-ratio:16/9) 178vh, 100vw':'(max-width:900px) 110vw, 60vw'));
-if(VIDEO&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!navigator.connection?.saveData){const v=Object.assign(document.createElement('video'),{muted:true,loop:true,playsInline:true,autoplay:true,src:VIDEO,className:'lt'});v.setAttribute('aria-hidden','true');v.oncanplay=()=>{lt.after(v);v.play().catch(()=>v.remove());v.oncanplay=null}}
+const set=(e,f,s)=>{e.srcset=[640,1000,1500,2200].map(w=>`${f(w)} ${w}w`).join(', ');e.sizes=s;e.src=f(1500)};
+$$('[data-g]').forEach(e=>set(e,GAMBAR[e.dataset.g],'(max-width:900px) 110vw, 60vw'));
+/* video pembuka: dimuat selepas laman siap, berhenti bila tak kelihatan */
+const main=()=>{if(!VIDEO||matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData)return;const v=document.createElement('video'),j=$('jeda');Object.assign(v,{muted:true,defaultMuted:true,loop:true,playsInline:true,preload:'auto',className:'lt',src:matchMedia('(max-width:900px)').matches?VIDEO.telefon:VIDEO.lebar});v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');let henti=false,nampak=true;const ikut=()=>henti||!nampak?v.pause():v.play().catch(()=>{});
+ v.addEventListener('playing',()=>{v.classList.add('hidup');j.hidden=false},{once:true});v.onerror=()=>v.remove();document.querySelector('#hero picture').after(v);new IntersectionObserver(e=>{nampak=e[0].isIntersecting;ikut()}).observe($('hero'));
+ j.onclick=()=>{henti=!henti;j.setAttribute('aria-pressed',henti);j.setAttribute('aria-label',henti?'Mainkan video':'Jeda video');ikut()}};
+document.readyState==='complete'?main():addEventListener('load',main);
 /* kepala dan masa tempatan */
 const kp=$('kepala'),sk=()=>kp.classList.toggle('p',scrollY>innerHeight-90);addEventListener('scroll',sk,{passive:true});sk();
 /* katalog */

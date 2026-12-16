@@ -9,11 +9,10 @@ const DB_URL='',DB_KEY='';
    Boleh ganti dengan fail sendiri, contoh 'g/kafe.webp'. */
 const px=(id,w)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 const GAMBAR={
- kafe:w=>`https://images.pexels.com/videos/39681347/pexels-photo-39681347.jpeg?auto=compress&cs=tinysrgb&w=${w}`,
  tutup:w=>px(20605749,w),
 };
-/* Video latar: letak fail dalam v/ dan tulis di sini, contoh 'v/kafe.mp4' */
-const VIDEO='';
+/* Video pembuka (Pexels 39681347). Kosongkan untuk guna gambar sahaja. */
+const VIDEO={lebar:'v/kafe.mp4',telefon:'v/kafe-telefon.mp4'};
 
 /* Cara kami bina ikut jenis bisnes */
 const BISNES=[
