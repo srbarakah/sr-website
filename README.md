@@ -33,3 +33,4 @@ Buang baris `<meta name="robots" content="noindex">` dalam `index.html` supaya G
 - `niaga.js`, `niaga.css`: bahagian Business untuk website tempahan (kod promo, deposit, resit, jejak, laporan, login staf). Beza setiap bisnes ditulis dalam `A` di atas fail itu. `butik/` ada versinya sendiri.
 
 - `aircond/`: Sejuk Semula, servis aircond contoh. Laman dijana oleh `aircond/bina.py`. Masalah, harga dan kawasan dalam `data.js`. Gambar Pexels: 4473877, 6471913.
+- `tuisyen/`: Faham, pusat tuisyen contoh. Laman dijana oleh `tuisyen/bina.py` (jalankan dalam folder itu). Jadual, yuran dan tempat dalam `data.js`. Dalam Business, setiap yuran bulanan ialah satu rekod dalam `niaga.js`. Gambar Pexels: 6238039, 8466705.

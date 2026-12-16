@@ -17,6 +17,9 @@ const VIDEO={lebar:'v/kafe.mp4',telefon:'v/kafe-telefon.mp4'};
 
 /* Katalog: tambah satu blok setiap kali satu website siap. */
 const KATALOG=[
+ {nama:'Faham',jenis:'Pusat tuisyen',ringkas:'Ibu bapa susun jadual anak, yuran terus dikira.',ayat:'Ibu bapa pilih kelas terus dalam jadual mingguan. Yuran dikira serta-merta, kelas yang bertindih atau penuh tertutup sendiri, dan yuran bulanan dibayar di website.',
+  ada:['Jadual mingguan yang boleh dipilih','Yuran ikut subjek dan potongan adik','Yuran bulanan dan resit online','Kehadiran, yuran tertunggak dan belanja'],
+  komputer:'g/faham-desktop.webp',telefon:'g/faham-telefon.webp',link:'tuisyen/business.html',pakej:3,urus:'tuisyen/urus.html?p=business'},
  {nama:'Sejuk Semula',jenis:'Servis aircond',ringkas:'Pelanggan pilih masalah, nampak harga dan tempah masa.',ayat:'Pelanggan pilih apa yang tak kena, terus nampak punca dan anggaran harga, kemudian memilih masa yang ada juruteknik kosong.',
   ada:['Anggaran ikut masalah, unit dan kawasan','Slot ikut kumpulan juruteknik','Senarai pelanggan yang perlu servis semula','Jadual harian, bil dan belanja'],
   komputer:'g/sejuk-desktop.webp',telefon:'g/sejuk-telefon.webp',link:'aircond/',pakej:2,urus:'aircond/urus.html'},
@@ -56,7 +59,7 @@ const BEZA=[
  ['Tukar harga sendiri',0,0,1,1],
  ['Rekod bayaran, belanja dan untung',0,0,1,1],
  ['Bayar online: FPX, kad, e-wallet',0,0,0,1],
- ['Resit dihantar sendiri',0,0,0,1],
+ ['Resit keluar sendiri',0,0,0,1],
  ['Akaun pelanggan dan jejak pesanan',0,0,0,1],
  ['Kod promo',0,0,0,1],
  ['Login staf ikut tugas',0,0,0,1],
@@ -81,6 +84,7 @@ const SOALAN=[
  ['Boleh lain daripada yang ada dalam katalog?','Boleh, dan memang sepatutnya. Katalog menunjukkan mutu kerja. Website anda direka ikut bisnes anda sendiri.'],
  ['Ada bayaran lain selepas siap?','Nama domain dibayar setiap tahun kepada syarikat domain. Database untuk pakej Pro dan Business boleh mula percuma, dan ada pelan berbayar bila bisnes makin sibuk. Penjagaan bulanan ialah pilihan.'],
  ['Macam mana bayaran online berfungsi?','Akaun payment gateway dibuka atas nama bisnes anda, jadi duit masuk terus kepada anda. Biasanya anda perlukan SSM dan akaun bank bisnes. Caj setiap transaksi ditetapkan oleh syarikat gateway dan ditanggung oleh bisnes anda. Kami bantu sambungkan.'],
+ ['Saya dapat mesej setiap kali ada tempahan?','Dalam Starter dan Plus, pelanggan sendiri menghantar tempahan ke WhatsApp anda. Dalam Pro dan Business, tempahan terus masuk ke sistem pengurusan yang dibuka dari telefon. Notifikasi e-mel atau WhatsApp automatik ialah tambahan. WhatsApp automatik ada caj mesej daripada pembekalnya, dan kami beritahu harganya dulu.'],
  ['Boleh guna domain sendiri?','Boleh. Kalau belum ada, beritahu nama yang anda mahu dan kami semak sama ada masih kosong.'],
  ['Apa yang perlu saya sediakan?','Nama bisnes, logo kalau ada, senarai produk atau servis dengan harga, gambar dan nombor WhatsApp.'],
 ];
