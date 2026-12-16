@@ -17,3 +17,7 @@ Laman jualan servis buat website, dengan katalog website siap.
 ## Tukar domain
 
 Settings > Pages > Custom domain.
+
+## Semasa laman dibuka kepada umum
+
+Buang baris `<meta name="robots" content="noindex">` dalam `index.html` supaya Google boleh memaparkan laman.

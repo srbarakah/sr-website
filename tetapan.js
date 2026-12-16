@@ -36,8 +36,7 @@ const HARGA=[
 ];
 const JAGA={rm:89,isi:'Tukar harga, gambar dan ayat bila perlu, semakan berkala, salinan simpanan setiap bulan dan jawapan terus di WhatsApp.'};
 
-const TENTANG={ayat:['SR Creative.ai membina alat digital sendiri sebelum membina untuk orang lain. Cara kerja yang sama dipakai untuk website anda: cuba di telefon, buang yang menyusahkan, kekalkan yang orang betul-betul guna.','Anda berurusan terus dengan orang yang membina website anda, dari perbincangan pertama sampai laman dibuka.'],
- karya:[['KawinPlan','Perancang majlis kahwin'],['SR RekaHD','Templat video'],['SR RekaScene','Storyboard untuk pencipta video']]};
+const TENTANG={ayat:['SR Creative.ai membina alat digital sendiri sebelum membina untuk orang lain. Cara kerja yang sama dipakai untuk website anda: cuba di telefon, buang yang menyusahkan, kekalkan yang orang betul-betul guna.','Anda berurusan terus dengan orang yang membina website anda, dari perbincangan pertama sampai laman dibuka.']};
 
 /* Tersembunyi sampai ada ulasan sebenar: {nama:'...',bisnes:'...',ayat:'...'} */
 const ULASAN=[];

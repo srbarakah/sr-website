@@ -18,7 +18,7 @@ const bk=b=>$$('#jalur button').forEach(x=>x.setAttribute('aria-expanded',x===b)
 /* harga */
 $('hg').innerHTML=HARGA.map(h=>`<article><h3>${esc(h.nama)}</h3><p>${esc(h.untuk)}</p><strong>${rm(h.rm)}</strong>${li(h.isi)}<a class="btn g" href="#tempah" data-p="${esc(h.nama)}">Pilih ${esc(h.nama)}</a></article>`).join('');
 $('jg').innerHTML=`<div><b>Penjagaan bulanan</b>${rm(JAGA.rm)} sebulan, pilihan</div><p>${esc(JAGA.isi)}</p>`;
-$('ay').innerHTML=TENTANG.ayat.map(x=>`<p>${esc(x)}</p>`).join('');$('ky').innerHTML=TENTANG.karya.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+$('ay').innerHTML=TENTANG.ayat.map(x=>`<p>${esc(x)}</p>`).join('');
 $('sl').innerHTML=SOALAN.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 if(ULASAN.length){$('ulasan').hidden=false;$('ul').innerHTML=ULASAN.map(u=>`<div><blockquote>${esc(u.ayat)}</blockquote><p>${esc(u.nama)}, ${esc(u.bisnes)}</p></div>`).join('')}
 /* borang */
