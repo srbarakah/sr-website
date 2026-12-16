@@ -16,7 +16,7 @@ h1,h2,h3{font-family:"Sofia XC",Impact,sans-serif;font-weight:800;line-height:.9
 #hero{background:var(--hitam);color:#fff}
 #foto{position:relative;height:min(62vh,600px)}#foto img{width:100%;height:100%;object-fit:cover;object-position:52% 62%}#foto::after{content:"";position:absolute;inset:0;background:linear-gradient(#14151400 45%,#141514)}
 #hero .in{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,80px);align-items:end;margin-top:-150px;padding-bottom:64px}
-#hero h1{font-size:clamp(62px,7.4vw,108px);line-height:.88}#hero h1+p{margin-top:20px;font-size:clamp(18px,1.5vw,21px);max-width:38ch;color:#dfe2df}
+#hero h1{font-size:clamp(62px,6.2vw,92px);line-height:.88}#hero h1+p{margin-top:20px;font-size:clamp(18px,1.5vw,21px);max-width:38ch;color:#dfe2df}
 #papan{background:#fff;color:var(--hitam);border-radius:6px;padding:22px 24px 10px}#papan h2{font-size:30px;margin-bottom:4px}#papan button{display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:center;width:100%;min-height:78px;padding:12px 0;text-align:left;border-top:1px solid var(--garis)}#papan h2+div button:first-child{border:0}
 .no{display:grid;place-items:center;width:48px;height:48px;border-radius:5px;background:var(--hitam);color:#fff;font:800 32px/1 "Sofia XC",sans-serif}#papan b{display:block;font-size:19px;line-height:1.25}#papan small{font-size:16px;color:var(--kelabu)}#papan .ms{text-align:right}#papan .ms b{color:var(--merah)}#papan button:hover b{text-decoration:underline;text-underline-offset:4px}
 /* tempah */

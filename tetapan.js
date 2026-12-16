@@ -25,6 +25,9 @@ const BISNES=[
 
 /* Katalog: tambah satu blok setiap kali satu website siap. */
 const KATALOG=[
+ {nama:'Kerusi Tiga',jenis:'Barber',ayat:'Pelanggan terus nampak kerusi mana kosong paling awal, kemudian memilih servis, barber dan masa. Slot yang sudah diambil tak boleh ditempah lagi.',
+  ada:['Papan kerusi kosong, sentiasa terkini','Masa ikut lama servis dan cuti barber','Jadual tiga kerusi dan walk-in','Komisen barber dan nota potongan pelanggan'],
+  komputer:'g/kerusi-desktop.webp',telefon:'g/kerusi-telefon.webp',link:'barber/',urus:'barber/urus.html'},
  {nama:'Baruh',jenis:'Homestay',ayat:'Pelanggan melalui satu hari di tepi sawah, menjelajah setiap bilik, kemudian memilih malam yang kosong. Jumlah dikira ikut hujung minggu dan musim cuti.',
   ada:['Pembuka yang bergerak dari pagi ke malam','Kalendar malam kosong','Harga biasa, hujung minggu dan cuti','Tempahan, bayaran, cuci rumah dan belanja'],
   komputer:'g/baruh-desktop.webp',telefon:'g/baruh-telefon.webp?v=2',link:'homestay/',urus:'homestay/urus.html'},
