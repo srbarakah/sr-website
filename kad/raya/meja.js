@@ -22,6 +22,8 @@ const mz=$('mz');$('pr').onclick=()=>mz.click();const ik=()=>{const y=mz.getAttr
 /* setiap bahagian masuk bila kelihatan */
 document.querySelectorAll('.kr:not(.kd),.bj,#hadir .rb,#ucapan .bu,#jam4').forEach(e=>e.classList.add('jt'));const o=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('nampak');o.unobserve(e.target)}}),{threshold:.16});document.querySelectorAll('#isi>section:not(.mj)').forEach(s=>o.observe(s));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const s=q(a.getAttribute('href'));if(!s)return;e.preventDefault();s.classList.add('nampak');s.scrollIntoView({behavior:diam?'auto':'smooth',block:'start'})});
+/* ikon terapung: satu tekan turun kurang satu skrin supaya tiada bahagian terlepas; hilang di hujung kad */
+$('trn').onclick=()=>scrollBy({top:innerHeight*.72,behavior:diam?'auto':'smooth'});new IntersectionObserver(e=>document.body.classList.toggle('hujung',e[0].isIntersecting||e[0].boundingClientRect.top<0)).observe(q('#kaut h2').offsetParent?$('kaut'):q('footer'));
 /* tarikh, kalendar bulan, kiraan */
 const W=majlis(M);W.setHours(M.mula,0,0,0);const BP=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'];document.querySelectorAll('[data-tarikh=r]').forEach(x=>x.textContent=`${W.getDate()} ${BP[W.getMonth()]} ${W.getFullYear()}`);
 const h1=new Date(W.getFullYear(),W.getMonth(),1).getDay(),nh=new Date(W.getFullYear(),W.getMonth()+1,0).getDate();$('kld').innerHTML=['Ah','Is','Se','Ra','Kh','Ju','Sa'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(h1)+Array.from({length:nh},(_,i)=>`<span${i+1===W.getDate()?' class="ya"':''}>${i+1}</span>`).join('');
