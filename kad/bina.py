@@ -1,7 +1,7 @@
 # Menjana semua kad contoh dan senarai.js. Jalankan dalam folder kad: python3 bina.py
 # Kad pelanggan: tambah satu masukan dalam PELANGGAN (lihat README), guna mana-mana rekaan.
 import json,html,os
-V=9
+V=10
 P=lambda i,w=1200:f'https://images.pexels.com/photos/{i}/pexels-photo-{i}.jpeg?auto=compress&amp;cs=tinysrgb&amp;w={w}'
 SLOT=['11 pagi hingga 12:30','12:30 hingga 2 petang','2 hingga 4 petang'];ATUR=[['11 pagi','Jamuan bermula'],['12:30 tengah hari','Ketibaan pengantin'],['1 petang','Makan beradab'],['4 petang','Majlis bersurai']]
 MALAM=dict(slot=['7 hingga 8 malam','8 hingga 9 malam','9 hingga 10 malam'],atur=[['7 malam','Ketibaan tetamu'],['8 malam','Pengantin masuk'],['8:30 malam','Makan malam'],['10 malam','Majlis bersurai']],jam='7 hingga 10 malam',mula=19,tamat=22)
@@ -74,7 +74,7 @@ def laman(slug,k,kod='',tarikh='',fail='index.html',asas=0,tel=''):
 {pentas}<section id="muka">{muka}<h1>{e(k["p"])} <i>{r["amp"]}</i> {e(k["l"])}</h1><div class="bw"><p id="utk">Majlis perkahwinan</p><button class="btn" id="bk">{r["btn"]}</button></div></section>{'<div id="trek"></div>' if r.get('filem') else ''}
 <main id="isi">{chr(10).join(S[x] for x in r.get("susun","sl masa lokasi hadir ucapan kaut").replace("ucapan","ucapan lagu").split())}
 <dialog id="dk" aria-labelledby="dkt"><h3 id="dkt">QR pengantin</h3><p>Dalam kad sebenar, kod QR bank pengantin dipaparkan di sini. Duit masuk terus ke akaun pengantin.</p><button class="btn" data-tt>Tutup</button></dialog>
-<footer><p>Kad oleh <a href="../">SR Creative.ai</a></p>{"" if kod else '<p>Nama dan tempat ialah rekaan untuk contoh. Gambar dari Pexels. <a data-urus href="#">Halaman pengantin</a></p>'}</footer></main>
+<footer><p>Kad oleh <a href="../">SR Creative.ai</a></p>{"" if kod else '<p>Nama dan tempat ialah rekaan untuk contoh. '+('Gambar dilukis khas untuk rekaan ini.' if r.get('filem') else 'Gambar dari Pexels.')+' <a data-urus href="#">Halaman pengantin</a></p>'}</footer></main>
 <nav id="bar" aria-label="Kad"><a href="#masa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Masa</a><a href="#lokasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 00-14 0c0 4.800 7 11 7 11zM12 8a2 2 0 100 4 2 2 0 000-4"/></svg>Lokasi</a><a href="#hadir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 12l3 3 5-6"/></svg>RSVP</a><button id="mz" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span>Lagu</span></button></nav>
 <script>window.KAD={json.dumps(J,ensure_ascii=False).replace("</","<"+chr(92)+"/")}</script>{'<script src="../../pakej.js?v=6"></script><script src="../../tetapan.js?v=18"></script>' if kod else ''}<script src="../enjin/data.js?v={V}"></script><script src="../enjin/enjin.js?v={V}"></script>{f'<script src="../enjin/filem.js?v={V}"></script>' if r.get('filem') else ''}</body></html>
 '''
