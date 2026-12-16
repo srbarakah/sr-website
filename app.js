@@ -9,7 +9,7 @@ const main=()=>{if(!VIDEO||matchMedia('(prefers-reduced-motion:reduce)').matches
  j.onclick=()=>{henti=!henti;j.setAttribute('aria-pressed',henti);j.setAttribute('aria-label',henti?'Mainkan video':'Jeda video');ikut()}};
 document.readyState==='complete'?main():addEventListener('load',main);
 /* kepala dan masa tempatan */
-const kp=$('kepala'),sk=()=>kp.classList.toggle('p',scrollY>innerHeight-90);addEventListener('scroll',sk,{passive:true});sk();
+const kp=$('kepala'),sk=()=>{kp.classList.toggle('g',scrollY>60);kp.classList.toggle('p',scrollY>innerHeight-90)};addEventListener('scroll',sk,{passive:true});sk();
 /* katalog */
 $('kt').innerHTML=KATALOG.map(k=>`<article class="kerja"><a class="skrin" style="display:block" href="${esc(k.link)}" aria-label="Buka website ${esc(k.nama)}"><div class="lap"><img src="${esc(k.komputer)}" width="2016" height="1260" alt="Website ${esc(k.nama)} pada komputer" loading="lazy"></div><i></i><div class="fon"><img src="${esc(k.telefon)}" width="780" height="1688" alt="" loading="lazy"></div></a><div class="butir"><div><h3>${esc(k.nama)}</h3><p class="ket"><b>${esc(k.jenis)}.</b> ${esc(k.ayat)}</p><div class="t2"><a class="btn" href="${esc(k.link)}">Buka website</a>${k.urus?`<a class="btn g" href="${esc(k.urus)}">Cuba pengurusan</a>`:''}</div></div>${li(k.ada)}</div></article>`).join('');
 /* bisnes */
