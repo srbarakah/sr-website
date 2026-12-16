@@ -49,8 +49,8 @@ const HARGA=[
 ];
 /* Kad jemputan: harga dan pakej tersendiri */
 const HARGA_KAD=[
- {nama:'Kad',rm:59,hari:2,untuk:'Reka bentuk siap, ditukar kepada nama, tarikh dan gambar anda.',isi:['Pilih satu daripada 11 rekaan','Gambar anda dan lagu instrumental','Atur cara, kalendar, Waze dan Google Maps','Tetamu sahkan kehadiran dan tulis ucapan','Jumlah tetamu dikira sendiri'],urus:'pengantin.html?r=kahwin&p=asas'},
- {nama:'Kad Plus',rm:119,hari:3,untuk:'Untuk majlis besar, supaya anda tahu siapa datang dan pukul berapa.',isi:['Semua dalam Kad','Nama tetamu tertulis pada setiap kad','Senarai siapa yang belum jawab','Bilangan tetamu ikut masa, untuk katering','Gambar tambahan dan QR salam kaut'],urus:'pengantin.html?r=senja'},
+ {nama:'Kad',rm:59,hari:2,untuk:'Reka bentuk siap, ditukar kepada nama, tarikh dan gambar anda.',isi:['Pilih satu daripada 11 rekaan','Gambar anda dan lagu instrumental','Atur cara, kalendar, Waze dan Google Maps','Tetamu sahkan kehadiran dan tulis ucapan','Jumlah tetamu dikira sendiri','Tukar maklumat percuma sampai hari majlis'],urus:'pengantin.html?r=kahwin&p=asas'},
+ {nama:'Kad Plus',rm:99,hari:3,untuk:'Untuk majlis besar, supaya anda tahu siapa datang dan pukul berapa.',isi:['Semua dalam Kad','Nama tetamu tertulis pada setiap kad','Senarai siapa yang belum jawab','Bilangan tetamu ikut masa, untuk katering','Gambar tambahan dan QR salam kaut'],urus:'pengantin.html?r=senja'},
  {nama:'Kad Khas',rm:349,dari:1,hari:10,untuk:'Direka dari kosong ikut tema majlis, dan tak ada orang lain yang sama.',isi:['Semua dalam Kad Plus','Pembuka dan susunan yang direka khas','Dua majlis dalam satu kad, kalau perlu','2 pusingan pembetulan']},
 ];
 const SEMUA_HARGA=[...HARGA,...HARGA_KAD];
