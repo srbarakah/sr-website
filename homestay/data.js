@@ -22,12 +22,12 @@ const malam=(r,t)=>+muat().harga[r][jenis(t)];
 const senarai=(a,z)=>Array.from({length:Math.max(0,beza(a,z))},(_,i)=>hari(i,a));
 function kira(r,a,z,org,sarapan){const g={};for(const t of senarai(a,z)){const j=jenis(t),h=malam(r,t);(g[j]??={j,n:0,rm:0}).n++;g[j].rm+=h}const n=beza(a,z),s=sarapan?org*n*muat().harga.sarapan:0,j=Object.values(g),jum=j.reduce((x,y)=>x+y.rm,0)+s;return{malam:n,j,sarapan:s,jumlah:jum,deposit:Math.ceil(jum*muat().harga.deposit/100/10)*10}}
 const aktif=b=>b.status!=='batal',kena=(r,t,kec)=>muat().tempah.find(b=>b.r===r&&b.id!==kec&&aktif(b)&&b.a<=t&&t<b.z),bertindih=(r,a,z,kec)=>muat().tempah.find(b=>b.r===r&&b.id!==kec&&aktif(b)&&b.a<z&&a<b.z);
-function benih(){const h=JSON.parse(JSON.stringify(ASAL));d={harga:h,tempah:[],belanja:[],cuci:{}};let n=0;
+function benih(){const h=JSON.parse(JSON.stringify(ASAL));d={harga:h,tempah:[],belanja:[],cuci:{},hari:hari(0)};let n=0;
  const t=(r,a,l,nama,org,sar,status,byr)=>{n++;const A=hari(a),Z=hari(a+l),k=kira(r,A,Z,org,sar);d.tempah.push({id:'t'+n,no:200+n,r,a:A,z:Z,nama,tel:'011-555 01'+String(n).padStart(2,'0'),org,sarapan:sar,jumlah:k.jumlah,bayar:byr==='penuh'?k.jumlah:byr==='dep'?k.deposit:0,status,nota:''})};
  t('ibu',-9,2,'Hafizah Musa',6,true,'sah','penuh');t('loteng',-8,3,'Daniel Lee',2,true,'sah','penuh');t('ibu',-5,3,'Ganesan Pillai',7,false,'sah','penuh');t('loteng',-3,3,'Amir Zaki',2,true,'sah','penuh');
  t('ibu',-2,2,'Rosnah Ibrahim',8,true,'sah','penuh');t('ibu',0,2,'Keluarga Syafiq',7,true,'sah','dep');t('loteng',1,2,'Chong Li Ying',2,true,'sah','dep');t('ibu',4,3,'Norliza Hamdan',8,true,'baru',0);t('loteng',6,3,'Prakash Nair',3,false,'sah','dep');t('ibu',10,4,'Azman Yusof',6,true,'sah','dep');t('loteng',13,2,'Nadia Farhan',2,true,'baru',0);t('ibu',18,2,'Melinda Tan',5,false,'sah','dep');t('loteng',20,4,'Zulkifli Omar',2,true,'sah','dep');t('ibu',26,3,'Faridah Salleh',8,true,'sah','dep');
  d.belanja=[[-8,'Cuci kain dan cadar',90],[-6,'Barang sarapan',145],[-4,'Upah potong rumput',80],[-1,'Bil elektrik',236]].map(([x,n,rm])=>({id:id(),t:hari(x),n,rm}));d.cuci={ibu:'perlu',loteng:'perlu'};return d}
-function muat(){if(d)return d;try{d=JSON.parse(localStorage.getItem(K))}catch(e){}if(!d?.tempah)benih();return d}
+function muat(){if(d)return d;try{d=JSON.parse(localStorage.getItem(K))}catch(e){}if(!d?.tempah||!d.hari||Math.abs(beza(d.hari,hari(0)))>4)benih();return d}
 function simpan(){let ok=true;try{localStorage.setItem(K,JSON.stringify(d))}catch(e){ok=false}ls.forEach(f=>f());return ok}
 addEventListener('storage',e=>{if(e.key===K){d=null;ls.forEach(f=>f())}});
 return{hari,beza,tk,iso,id,jenis,musim,malam,senarai,kira,kena,bertindih,muat,simpan,ubah:f=>ls.push(f),semula(){benih();simpan()},no:()=>Math.max(200,...muat().tempah.map(b=>b.no))+1}})();
