@@ -31,6 +31,11 @@ const PAKEJ_BISNES={
   ['Pelanggan pilih tarikh dan kereta. Jumlah sewa keluar sendiri.','SUV, 19 Dis hingga 21 Dis\n2 hari, RM500\nHantar ke lapangan terbang, RM30\nJumlah RM530','Jumlah dah siap dikira. Anda semak kereta itu dan sahkan.'],
   ['Pelanggan hanya nampak kereta yang kosong pada tarikh dia.','','Anda sahkan saja. Serahan, cukai jalan, bayaran dan untung tersusun sendiri.'],
   ['Pelanggan bayar deposit terus, dan kereta itu dikunci untuk dia.','Deposit RM265 masuk\nSUV, 19 hingga 21 Dis\nDibayar dengan FPX\nResit sudah dihantar','Anda serah kunci saja. Bayaran, resit dan laporan bulanan siap sendiri.']]},
+ aircond:{url:'aircond/',nama:'Sejuk Semula',jenis:'Servis aircond',biz:1,p:[
+  ['Pelanggan tengok masalah dan harga, lepas tu bertanya.','Salam, aircond bilik saya menitis air. 2 unit. Berapa dan bila boleh datang?','Anda beri harga, susun jadual dan balas sendiri.'],
+  ['Pelanggan pilih masalah, bilangan unit dan masa. Anggaran keluar sendiri.','Menitis air, 2 unit\nShah Alam dan Klang\nKhamis, 17 Dis, 2 hingga 4 petang\nAnggaran RM240 hingga RM360','Anggaran dah dikira. Anda semak jadual dan sahkan.'],
+  ['Pelanggan hanya nampak masa yang ada juruteknik kosong.','','Anda baiki saja. Jadual, bil dan senarai pelanggan yang perlu servis semula tersusun sendiri.'],
+  ['Pelanggan bayar deposit untuk pegang slot, dan baki selepas kerja siap.','Deposit RM50 masuk\nMenitis air, 2 unit\nKhamis, 2 hingga 4 petang\nDibayar dengan FPX','Anda baiki saja. Deposit, resit, baki dan login juruteknik diurus website.']]},
 };
 (()=>{
 const k=document.currentScript?.dataset.bisnes,B=PAKEJ_BISNES[k];if(!B)return;

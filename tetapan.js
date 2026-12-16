@@ -17,6 +17,9 @@ const VIDEO={lebar:'v/kafe.mp4',telefon:'v/kafe-telefon.mp4'};
 
 /* Katalog: tambah satu blok setiap kali satu website siap. */
 const KATALOG=[
+ {nama:'Sejuk Semula',jenis:'Servis aircond',ringkas:'Pelanggan pilih masalah, nampak harga dan tempah masa.',ayat:'Pelanggan pilih apa yang tak kena, terus nampak punca dan anggaran harga, kemudian memilih masa yang ada juruteknik kosong.',
+  ada:['Anggaran ikut masalah, unit dan kawasan','Slot ikut kumpulan juruteknik','Senarai pelanggan yang perlu servis semula','Jadual harian, bil dan belanja'],
+  komputer:'g/sejuk-desktop.webp',telefon:'g/sejuk-telefon.webp',link:'aircond/',pakej:2,urus:'aircond/urus.html'},
  {nama:'Sembilan',jenis:'Butik',ringkas:'Pelanggan cari saiz sendiri, kemudian terus bayar.',ayat:'Pelanggan mula dengan saiz sendiri, melihat kain dari dekat, kemudian membayar terus di website. Saiz yang habis tertutup sendiri.',
   ada:['Pembantu mencari saiz','Bayaran online, resit dan kod promo','Pelanggan jejak pesanan sendiri','Stok, staf dan laporan bulanan'],
   komputer:'g/sembilan-desktop.webp',telefon:'g/sembilan-telefon.webp',link:'butik/business.html',pakej:3,urus:'butik/urus.html?p=business'},

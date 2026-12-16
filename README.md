@@ -31,3 +31,5 @@ Buang baris `<meta name="robots" content="noindex">` dalam `index.html` supaya G
 - `butik/`: Sembilan, butik baju kurung contoh. Keempat-empat halaman dijana oleh `butik/bina.py`. Pengurusan Business: `butik/urus.html?p=business`. Gambar Pexels (Azurite Has): 9537731, 9471966, 9471965, 9424993, 9537732, 9425556, 9398186, 9397491, 9397489.
 - `bayar.js`: halaman bayaran contoh untuk pakej Business. Tiada duit bergerak. Laman pelanggan sebenar perlu payment gateway dan pengesahan bayaran di server.
 - `niaga.js`, `niaga.css`: bahagian Business untuk website tempahan (kod promo, deposit, resit, jejak, laporan, login staf). Beza setiap bisnes ditulis dalam `A` di atas fail itu. `butik/` ada versinya sendiri.
+
+- `aircond/`: Sejuk Semula, servis aircond contoh. Laman dijana oleh `aircond/bina.py`. Masalah, harga dan kawasan dalam `data.js`. Gambar Pexels: 4473877, 6471913.
