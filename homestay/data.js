@@ -21,7 +21,7 @@ const jenis=t=>musim(t)?'cuti':[5,6].includes(tk(t).getDay())?'hujung':'biasa';
 const malam=(r,t)=>+muat().harga[r][jenis(t)];
 const senarai=(a,z)=>Array.from({length:Math.max(0,beza(a,z))},(_,i)=>hari(i,a));
 function kira(r,a,z,org,sarapan){const g={};for(const t of senarai(a,z)){const j=jenis(t),h=malam(r,t);(g[j]??={j,n:0,rm:0}).n++;g[j].rm+=h}const n=beza(a,z),s=sarapan?org*n*muat().harga.sarapan:0,j=Object.values(g),jum=j.reduce((x,y)=>x+y.rm,0)+s;return{malam:n,j,sarapan:s,jumlah:jum,deposit:Math.ceil(jum*muat().harga.deposit/100/10)*10}}
-const aktif=b=>b.status!=='batal',kena=(r,t,kec)=>muat().tempah.find(b=>b.r===r&&b.id!==kec&&aktif(b)&&b.a<=t&&t<b.z),bertindih=(r,a,z,kec)=>muat().tempah.find(b=>b.r===r&&b.id!==kec&&aktif(b)&&b.a<z&&a<b.z);
+const aktif=b=>b.status!=='batal',kena=(r,t,kec)=>window.PAKEJ?.INT?undefined:muat().tempah.find(b=>b.r===r&&b.id!==kec&&aktif(b)&&b.a<=t&&t<b.z),bertindih=(r,a,z,kec)=>window.PAKEJ?.INT?undefined:muat().tempah.find(b=>b.r===r&&b.id!==kec&&aktif(b)&&b.a<z&&a<b.z);
 function benih(){const h=JSON.parse(JSON.stringify(ASAL));d={harga:h,tempah:[],belanja:[],cuci:{},hari:hari(0)};let n=0;
  const t=(r,a,l,nama,org,sar,status,byr)=>{n++;const A=hari(a),Z=hari(a+l),k=kira(r,A,Z,org,sar);d.tempah.push({id:'t'+n,no:200+n,r,a:A,z:Z,nama,tel:'011-555 01'+String(n).padStart(2,'0'),org,sarapan:sar,jumlah:k.jumlah,bayar:byr==='penuh'?k.jumlah:byr==='dep'?k.deposit:0,status,nota:''})};
  t('ibu',-9,2,'Hafizah Musa',6,true,'sah','penuh');t('loteng',-8,3,'Daniel Lee',2,true,'sah','penuh');t('ibu',-5,3,'Ganesan Pillai',7,false,'sah','penuh');t('loteng',-3,3,'Amir Zaki',2,true,'sah','penuh');

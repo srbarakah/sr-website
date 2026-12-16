@@ -1,6 +1,6 @@
 @font-face{font-family:"Sofia XC";src:url(../f/sofia-xc.woff2) format("woff2");font-weight:1 1000;font-display:swap}
 @font-face{font-family:Sofia;src:url(../f/sofia.woff2) format("woff2");font-weight:1 1000;font-display:swap}
-:root{--hitam:#141514;--putih:#fff;--lantai:#f2f3f1;--merah:#c4261d;--kelabu:#5c615e;--garis:#14151422}
+:root{--pw:1200px;--hitam:#141514;--putih:#fff;--lantai:#f2f3f1;--merah:#c4261d;--kelabu:#5c615e;--garis:#14151422}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:65px}
 body{margin:0;background:var(--putih);color:var(--hitam);font:400 18px/1.5 Sofia,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0;border:0}ul,ol{list-style:none}img{display:block;max-width:100%}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}[hidden]{display:none!important}

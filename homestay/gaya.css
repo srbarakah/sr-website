@@ -1,6 +1,6 @@
 @font-face{font-family:"Young Serif";src:url(../f/young-serif.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;src:url(../f/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{--kertas:#f6f9f5;--garis:#14231a1f;--malam:#0f1a26;--malam2:#1a2937;--kabus:#e9f0ea;--padi:#1d3a24;--anak:#9ec24a;--tuai:#8a6f45;--batas:#14291a;--air:#cfe6ee;--senja:#f3b45c;--dakwat:#14231a;--kelabu:#4d6053}
+:root{--pw:1280px;--pt:60px;--kertas:#f6f9f5;--garis:#14231a1f;--malam:#0f1a26;--malam2:#1a2937;--kabus:#e9f0ea;--padi:#1d3a24;--anak:#9ec24a;--tuai:#8a6f45;--batas:#14291a;--air:#cfe6ee;--senja:#f3b45c;--dakwat:#14231a;--kelabu:#4d6053}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:67px}
 body{margin:0;background:var(--kertas);color:var(--dakwat);font:400 18px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0;border:0}ul,ol{list-style:none}img{display:block;max-width:100%}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}[hidden]{display:none!important}

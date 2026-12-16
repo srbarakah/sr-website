@@ -25,3 +25,5 @@ Settings > Pages > Custom domain.
 ## Semasa laman dibuka kepada umum
 
 Buang baris `<meta name="robots" content="noindex">` dalam `index.html` supaya Google boleh memaparkan laman.
+
+- `pakej.js`, `pakej.css`: harga tiga pakej dan bahagian "beza pakej" yang dikongsi semua website contoh dan laman utama. Setiap contoh ada `asas.html`, `interaktif.html` dan `index.html` (Lengkap). Tukar harga dalam `HARGA_PAKEJ`.

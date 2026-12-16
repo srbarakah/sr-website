@@ -12,7 +12,8 @@ let d=null,ls=[];
 const sv=i=>muat().set.servis.find(x=>x.id===i)||{n:'Servis dibuang',m:30,rm:0},br=i=>muat().set.barber.find(x=>x.id===i);
 const hidup=b=>b.s!=='batal';
 const bekerja=(b,t)=>tk(t).getDay()!==+br(b).cuti&&!muat().set.tarikhTutup.includes(t);
-const tindih=(b,t,a,m,kec)=>(idx()[b+t]||[]).find(x=>x.id!==kec&&hidup(x)&&x.a<a+m&&a<x.a+x.m);
+/* Interaktif: tempahan pergi ke WhatsApp, jadi laman tak tahu kerusi mana dah diambil */
+const tindih=(b,t,a,m,kec)=>window.PAKEJ?.INT?undefined:(idx()[b+t]||[]).find(x=>x.id!==kec&&hidup(x)&&x.a<a+m&&a<x.a+x.m);
 let ix=null;const idx=()=>{if(!ix){ix={};for(const b of muat().tempah)(ix[b.b+b.t]??=[]).push(b)}return ix};
 function boleh(b,t,a,m,kec){const s=muat().set;if(!bekerja(b,t)||a<s.buka||a+m>s.tutup)return false;if(tk(t).getDay()===5&&a<s.jumaat[1]&&s.jumaat[0]<a+m)return false;return!tindih(b,t,a,m,kec)}
 function slot(b,t,m){const s=muat().set,o=[],lewat=t===hari(0)?kini()+5:t<hari(0)?9999:0;for(let a=s.buka;a+m<=s.tutup;a+=30)if(a>=lewat){const siapa=(b?[b]:s.barber.map(x=>x.id)).filter(i=>boleh(i,t,a,m));if(siapa.length)o.push({a,siapa})}return o}

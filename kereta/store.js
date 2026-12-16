@@ -43,7 +43,7 @@ const DB=window.DB={PAL,JENIS,gambar,day,diff,AWAN,
  reset(){d=norm(seed());this.save()},on(f){ls.push(f)},id:()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),
  no(){return Math.max(1000,...this.load().book.map(b=>b.no))+1},
  end(b){return b.status==='keluar'&&b.d2<day(0)?day(1):b.d2},
- clash(car,a,z,skip){return this.load().book.find(b=>b.car===car&&b.id!==skip&&['baru','sah','keluar'].includes(b.status)&&b.d1<z&&a<this.end(b))},
+ clash(car,a,z,skip){if(window.PAKEJ?.INT)return;return this.load().book.find(b=>b.car===car&&b.id!==skip&&['baru','sah','keluar'].includes(b.status)&&b.d1<z&&a<this.end(b))},
  groups(){const g=new Map;for(const c of this.load().cars){if(!c.papar)continue;const k=c.nama+'|'+c.jenis;g.has(k)?g.get(k).ids.push(c.id):g.set(k,{...c,ids:[c.id]})}return[...g.values()]},
  free(ids,a,z){return ids.filter(i=>!this.load().cars.find(c=>c.id===i)?.rosak&&!this.clash(i,a,z))},
  wa(t){let n=String(t).replace(/\D/g,'');return n.startsWith('0')?'6'+n:n}};

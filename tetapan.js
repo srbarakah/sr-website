@@ -39,29 +39,21 @@ const KATALOG=[
   komputer:'g/pandu-desktop.webp',telefon:'g/pandu-telefon.webp',link:'kereta/',pakej:2,urus:'kereta/urus.html'},
 ];
 
+/* Harga ditukar dalam pakej.js */
 const HARGA=[
- {nama:'Asas',rm:690,hari:5,untuk:'Supaya bisnes mudah dijumpai dan nampak kemas.',isi:['Satu laman, direka khas','Sehingga 12 produk atau servis','Butang dan borang WhatsApp','Peta, waktu operasi dan media sosial']},
- {nama:'Interaktif',rm:1490,hari:10,untuk:'Supaya pelanggan boleh pilih dan tempah sendiri.',isi:['Semua dalam Asas','Animasi, video atau 3D','Kira harga automatik','Kalendar atau slot tempahan']},
- {nama:'Lengkap',rm:2900,hari:21,untuk:'Supaya bisnes diurus dari satu tempat.',isi:['Semua dalam Interaktif','Sistem pengurusan sendiri','Tempahan masuk terus ke sistem','Rekod bayaran, belanja dan resit']},
-];
-/* Satu bisnes dalam tiga pakej. Susunan sama dengan HARGA. */
-const BANDING=[
- {tajuk:'Pelanggan tengok, kemudian bertanya',ayat:'Menu, harga dan lokasi ada di satu tempat. Harga untuk majlis mereka masih anda kira dan balas sendiri.',gambar:'g/banding-asas.webp',link:'katering/asas.html',
-  mesej:'Salam Periuk Besar, saya Rohana.\n\nUntuk: 40 orang, 20 Disember\nLauk: rendang dan ayam bakar\n\nBoleh beritahu harganya?',kesan:'Anda kira harga, semak tarikh, kemudian balas.'},
- {tajuk:'Pelanggan pilih, harga terus keluar',ayat:'Mereka susun lauk, pilih tarikh dan masa, dan nampak jumlah sebelum menghantar. Anda terima pesanan yang dah lengkap.',gambar:'g/banding-interaktif.webp',link:'katering/interaktif.html',
-  mesej:'Salam Periuk Besar, saya nak tempah.\n\n20 Nasi daging rendang\n20 Nasi ayam bakar\n\nSabtu, 19 Dis, 12 tengah hari\nAmbil di dapur\n\nJumlah RM470\n\nRohana\n011-555 0121',kesan:'Anda semak tarikh dan sahkan.'},
- {tajuk:'Pesanan masuk dan tersusun sendiri',ayat:'Laman tahu berapa tempat yang tinggal, jadi tarikh penuh tertutup sendiri. Senarai masak, senarai beli, bayaran dan untung dikira untuk anda.',gambar:'g/banding-lengkap.webp',link:'katering/',urus:'katering/urus.html',
-  skrin:'g/banding-urus.webp',kesan:'Anda buka telefon dan terus tahu apa nak dimasak.'},
+ {nama:'Asas',rm:HARGA_PAKEJ[0],hari:5,untuk:'Supaya bisnes mudah dijumpai dan nampak kemas.',isi:['Satu laman, direka khas','Sehingga 12 produk atau servis','Butang dan borang WhatsApp','Peta, waktu operasi dan media sosial']},
+ {nama:'Interaktif',rm:HARGA_PAKEJ[1],hari:10,untuk:'Supaya pelanggan boleh pilih dan tempah sendiri.',isi:['Semua dalam Asas','Animasi, video atau 3D','Kira harga automatik','Kalendar atau slot tempahan']},
+ {nama:'Lengkap',rm:HARGA_PAKEJ[2],hari:21,untuk:'Supaya bisnes diurus dari satu tempat.',isi:['Semua dalam Interaktif','Sistem pengurusan sendiri','Tempahan masuk terus ke sistem','Rekod bayaran, belanja dan resit']},
 ];
 /* ya/tidak ikut susunan pakej, atau teks */
 const BEZA=[
- ['Menu, gambar dan harga',1,1,1],
+ ['Gambar, servis dan harga',1,1,1],
  ['Butang dan borang WhatsApp',1,1,1],
  ['Harga dikira automatik',0,1,1],
  ['Pilih tarikh dan masa',0,1,1],
  ['Animasi, video atau 3D',0,1,1],
- ['Tarikh penuh tertutup sendiri',0,0,1],
- ['Tukar harga dan menu sendiri',0,0,1],
+ ['Tarikh atau masa penuh tertutup sendiri',0,0,1],
+ ['Tukar harga sendiri',0,0,1],
  ['Rekod bayaran, belanja dan untung',0,0,1],
  ['Siap (hari bekerja)','5','10','21'],
 ];
