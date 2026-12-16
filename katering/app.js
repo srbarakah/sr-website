@@ -1,6 +1,6 @@
 {
-const $=i=>document.getElementById(i),S=DB.S,I=$('isi'),INT=document.documentElement.dataset.pakej==='interaktif';
-/* Interaktif: pesanan pergi ke WhatsApp, jadi laman tak tahu berapa tempat tinggal. Hanya hari cuti ditutup. */
+const $=i=>document.getElementById(i),S=DB.S,I=$('isi'),INT=document.documentElement.dataset.pakej==='plus';
+/* Plus: pesanan pergi ke WhatsApp, jadi laman tak tahu berapa tempat tinggal. Hanya hari cuti ditutup. */
 const baki=t=>INT?(DB.tk(t).getDay()===+S().cuti?0:S().had):DB.baki(t);
 const pasang=(e,id,s)=>{e.srcset=[800,1400,2000].map(w=>`${px(id,w)} ${w}w`).join(', ');e.sizes=s;e.src=px(id,1400)};pasang($('hg'),36277250,'(max-width:900px) 130vw, 62vw');document.querySelectorAll('img[data-g]').forEach(e=>pasang(e,e.dataset.g,'(max-width:900px) 190vw, 100vw'));
 let orang=40,P={lauk:{},tambah:[],hidang:'bungkus',hantar:0,t:'',j:null},F={n:'',tel:'',alamat:'',nota:''},ralat='',siap=null;

@@ -25,6 +25,9 @@ const BISNES=[
 
 /* Katalog: tambah satu blok setiap kali satu website siap. */
 const KATALOG=[
+ {nama:'Sembilan',jenis:'Butik',ayat:'Pelanggan mula dengan saiz sendiri, melihat kain dari dekat, kemudian membayar terus di website. Saiz yang habis tertutup sendiri.',
+  ada:['Pembantu mencari saiz','Bayaran online, resit dan kod promo','Pelanggan jejak pesanan sendiri','Stok, staf dan laporan bulanan'],
+  komputer:'g/sembilan-desktop.webp',telefon:'g/sembilan-telefon.webp',link:'butik/business.html',pakej:3,urus:'butik/urus.html?p=business'},
  {nama:'Periuk Besar',jenis:'Katering',ayat:'Pelanggan beritahu berapa orang, pilih lauk dan terus nampak jumlahnya. Tarikh tutup sendiri bila dapur dah penuh.',
   ada:['Campur lauk, jumlah terus dikira','Had masakan untuk setiap hari','Senarai masak dan senarai beli automatik','Deposit, baki dan untung'],
   komputer:'g/periuk-desktop.webp?v=3',telefon:'g/periuk-telefon.webp?v=2',link:'katering/',pakej:2,urus:'katering/urus.html'},
@@ -41,21 +44,28 @@ const KATALOG=[
 
 /* Harga ditukar dalam pakej.js */
 const HARGA=[
- {nama:'Asas',rm:HARGA_PAKEJ[0],hari:5,untuk:'Supaya bisnes mudah dijumpai dan nampak kemas.',isi:['Satu laman, direka khas','Sehingga 12 produk atau servis','Butang dan borang WhatsApp','Peta, waktu operasi dan media sosial']},
- {nama:'Interaktif',rm:HARGA_PAKEJ[1],hari:10,untuk:'Supaya pelanggan boleh pilih dan tempah sendiri.',isi:['Semua dalam Asas','Animasi, video atau 3D','Kira harga automatik','Kalendar atau slot tempahan']},
- {nama:'Lengkap',rm:HARGA_PAKEJ[2],hari:21,untuk:'Supaya bisnes diurus dari satu tempat.',isi:['Semua dalam Interaktif','Sistem pengurusan sendiri','Tempahan masuk terus ke sistem','Rekod bayaran, belanja dan resit']},
+ {nama:PAKEJ_NAMA[0],rm:HARGA_PAKEJ[0],hari:5,untuk:'Supaya bisnes mudah dijumpai dan nampak kemas.',isi:['Satu laman, direka khas','Sehingga 12 produk atau servis','Butang dan borang WhatsApp','Peta, waktu operasi dan media sosial']},
+ {nama:PAKEJ_NAMA[1],rm:HARGA_PAKEJ[1],hari:10,untuk:'Supaya pelanggan boleh pilih dan tempah sendiri.',isi:['Semua dalam Starter','Animasi, video atau 3D','Kira harga automatik','Kalendar atau slot tempahan']},
+ {nama:PAKEJ_NAMA[2],rm:HARGA_PAKEJ[2],hari:21,untuk:'Supaya bisnes diurus dari satu tempat.',isi:['Semua dalam Plus','Sistem pengurusan sendiri','Tempahan masuk terus ke sistem','Rekod bayaran, belanja dan resit']},
+ {nama:PAKEJ_NAMA[3],rm:HARGA_PAKEJ[3],dari:1,hari:35,untuk:'Supaya pelanggan terus bayar, siang atau malam.',isi:['Semua dalam Pro','Bayar dengan e-wallet, kad atau FPX','Akaun pelanggan dan kod promo','Login staf dan laporan bulanan']},
 ];
 /* ya/tidak ikut susunan pakej, atau teks */
 const BEZA=[
- ['Gambar, servis dan harga',1,1,1],
- ['Butang dan borang WhatsApp',1,1,1],
- ['Harga dikira automatik',0,1,1],
- ['Pilih tarikh dan masa',0,1,1],
- ['Animasi, video atau 3D',0,1,1],
- ['Tarikh atau masa penuh tertutup sendiri',0,0,1],
- ['Tukar harga sendiri',0,0,1],
- ['Rekod bayaran, belanja dan untung',0,0,1],
- ['Siap (hari bekerja)','5','10','21'],
+ ['Gambar, servis dan harga',1,1,1,1],
+ ['Butang dan borang WhatsApp',1,1,1,1],
+ ['Harga dikira automatik',0,1,1,1],
+ ['Pilih tarikh, masa atau saiz',0,1,1,1],
+ ['Animasi, video atau 3D',0,1,1,1],
+ ['Yang penuh atau habis tertutup sendiri',0,0,1,1],
+ ['Tukar harga sendiri',0,0,1,1],
+ ['Rekod bayaran, belanja dan untung',0,0,1,1],
+ ['Bayar online: FPX, kad, e-wallet',0,0,0,1],
+ ['Resit dihantar sendiri',0,0,0,1],
+ ['Akaun pelanggan dan jejak pesanan',0,0,0,1],
+ ['Kod promo',0,0,0,1],
+ ['Login staf ikut tugas',0,0,0,1],
+ ['Laporan untuk dimuat turun',0,0,0,1],
+ ['Siap (hari bekerja)','5','10','21','dari 35'],
 ];
 /* Janji kerja: dipaparkan di laman dan dipakai dalam pengurusan */
 const DEPOSIT=50, PUSINGAN=2;
@@ -73,7 +83,8 @@ const ULASAN=[];
 
 const SOALAN=[
  ['Boleh lain daripada yang ada dalam katalog?','Boleh, dan memang sepatutnya. Katalog menunjukkan mutu kerja. Website anda direka ikut bisnes anda sendiri.'],
- ['Ada bayaran lain selepas siap?','Nama domain dibayar setiap tahun kepada syarikat domain. Database untuk pakej Lengkap boleh mula percuma, dan ada pelan berbayar bila bisnes makin sibuk. Penjagaan bulanan ialah pilihan.'],
+ ['Ada bayaran lain selepas siap?','Nama domain dibayar setiap tahun kepada syarikat domain. Database untuk pakej Pro dan Business boleh mula percuma, dan ada pelan berbayar bila bisnes makin sibuk. Penjagaan bulanan ialah pilihan.'],
+ ['Macam mana bayaran online berfungsi?','Akaun payment gateway dibuka atas nama bisnes anda, jadi duit masuk terus kepada anda. Biasanya anda perlukan SSM dan akaun bank bisnes. Caj setiap transaksi ditetapkan oleh syarikat gateway dan ditanggung oleh bisnes anda. Kami bantu sambungkan.'],
  ['Boleh guna domain sendiri?','Boleh. Kalau belum ada, beritahu nama yang anda mahu dan kami semak sama ada masih kosong.'],
  ['Apa yang perlu saya sediakan?','Nama bisnes, logo kalau ada, senarai produk atau servis dengan harga, gambar dan nombor WhatsApp.'],
 ];

@@ -5,7 +5,7 @@ Laman jualan servis buat website, dengan katalog website siap.
 - `tetapan.js`: nama jenama, nombor WhatsApp, katalog dan harga. Ubah di sini sahaja.
 - `urus/`: pengurusan tempahan website (buka `/urus/`). `pangkalan-data.sql` untuk versi database.
 - `kereta/`: website pertama dalam katalog (Pandu, versi demo). Gambar Pexels: 14788933, 5365875, 14724241, 9544521, 33145484, 37098546, 18240251.
-- `katering/asas.html`, `katering/interaktif.html`: bisnes sama dalam pakej Asas dan Interaktif, untuk bahagian banding di laman utama (`BANDING`, `BEZA` dalam `tetapan.js`).
+- `katering/starter.html`, `katering/plus.html`: bisnes sama dalam pakej Starter dan Plus, untuk bahagian banding di laman utama (`BANDING`, `BEZA` dalam `tetapan.js`).
 - `katering/`: Periuk Besar, katering contoh. Gambar Pexels: 36277250, 38406057, 37205601, 37339493, 36853608, 14272918, 36887470, 37090668. Video Pexels: 4932519.
 - `homestay/`: website kedua dalam katalog (Baruh, versi demo). Rumah dan gambar dalam `data.js`. Gambar Pexels: 4280450 (video), 35930884, 28842041, 8645132, 29989224, 14025907, 4916166, 2245000, 10761022, 27638174, 37969576, 11912788.
 - `barber/`: website ketiga dalam katalog (Kerusi Tiga, versi demo). Servis, barber dan waktu dalam `data.js`. Gambar Pexels: 37764947, 17665771.
@@ -26,4 +26,7 @@ Settings > Pages > Custom domain.
 
 Buang baris `<meta name="robots" content="noindex">` dalam `index.html` supaya Google boleh memaparkan laman.
 
-- `pakej.js`, `pakej.css`: harga tiga pakej dan bahagian "beza pakej" yang dikongsi semua website contoh dan laman utama. Setiap contoh ada `asas.html`, `interaktif.html` dan `index.html` (Lengkap). Tukar harga dalam `HARGA_PAKEJ`.
+- `pakej.js`, `pakej.css`: harga empat pakej dan bahagian "beza pakej" yang dikongsi semua website contoh dan laman utama. Setiap contoh ada `starter.html`, `plus.html` dan `index.html` (Pro). `business.html` setakat ini hanya ada dalam `butik/`; tambah `biz:1` pada bisnes itu dalam `pakej.js` bila versi Business siap. Tukar harga dalam `HARGA_PAKEJ`.
+
+- `butik/`: Sembilan, butik baju kurung contoh. Keempat-empat halaman dijana oleh `butik/bina.py`. Pengurusan Business: `butik/urus.html?p=business`. Gambar Pexels (Azurite Has): 9537731, 9471966, 9471965, 9424993, 9537732, 9425556, 9398186, 9397491, 9397489.
+- `bayar.js`: halaman bayaran contoh untuk pakej Business. Tiada duit bergerak. Laman pelanggan sebenar perlu payment gateway dan pengesahan bayaran di server.

@@ -12,7 +12,7 @@ let d=null,ls=[];
 const sv=i=>muat().set.servis.find(x=>x.id===i)||{n:'Servis dibuang',m:30,rm:0},br=i=>muat().set.barber.find(x=>x.id===i);
 const hidup=b=>b.s!=='batal';
 const bekerja=(b,t)=>tk(t).getDay()!==+br(b).cuti&&!muat().set.tarikhTutup.includes(t);
-/* Interaktif: tempahan pergi ke WhatsApp, jadi laman tak tahu kerusi mana dah diambil */
+/* Plus: tempahan pergi ke WhatsApp, jadi laman tak tahu kerusi mana dah diambil */
 const tindih=(b,t,a,m,kec)=>window.PAKEJ?.INT?undefined:(idx()[b+t]||[]).find(x=>x.id!==kec&&hidup(x)&&x.a<a+m&&a<x.a+x.m);
 let ix=null;const idx=()=>{if(!ix){ix={};for(const b of muat().tempah)(ix[b.b+b.t]??=[]).push(b)}return ix};
 function boleh(b,t,a,m,kec){const s=muat().set;if(!bekerja(b,t)||a<s.buka||a+m>s.tutup)return false;if(tk(t).getDay()===5&&a<s.jumaat[1]&&s.jumaat[0]<a+m)return false;return!tindih(b,t,a,m,kec)}
