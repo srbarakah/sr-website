@@ -50,3 +50,6 @@ Buang baris `<meta name="robots" content="noindex">` dalam `index.html` supaya G
 Fail siap dalam `logo/`: `logo-*` (ikon dan tulisan), `ikon-*` (ikon sahaja), `tab.svg` (ikon tab), `ikon-180.png` (skrin utama telefon), `profil.png` (gambar profil media sosial).
 Di website guna versi satu warna. Versi berwarna untuk profil, ikon dan video.
 Gambar kongsi link: `g/kongsi-sr.jpg` dan `g/kongsi-kad.jpg`. Alamat `og:image` dan `og:url` ditulis penuh dalam `index.html` dan `kad/index.html`; tukar bila domain bertukar.
+
+## Kad siri bergambar (taman, sutera, porselin)
+Bahan dijana di ElevenLabs, flow "SR Creative.ai - bahan kad kahwin". Fail semasa ialah versi pratonton (separuh saiz); ganti dengan fail penuh, nama sama, dalam folder rekaan. Rekaan dalam `UJI` (`kad/bina.py`) hanya dibuka melalui link dan tak keluar dalam galeri. Buang dari `UJI` dan sediakan `g/kad/{slug}-a.webp` serta `-b.webp` bila sedia dijual.

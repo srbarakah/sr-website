@@ -1,7 +1,7 @@
 # Menjana semua kad contoh dan senarai.js. Jalankan dalam folder kad: python3 bina.py
 # Kad pelanggan: tambah satu masukan dalam PELANGGAN (lihat README), guna mana-mana rekaan.
 import json,html,os
-V=4
+V=6
 P=lambda i,w=1200:f'https://images.pexels.com/photos/{i}/pexels-photo-{i}.jpeg?auto=compress&amp;cs=tinysrgb&amp;w={w}'
 SLOT=['11 pagi hingga 12:30','12:30 hingga 2 petang','2 hingga 4 petang'];ATUR=[['11 pagi','Jamuan bermula'],['12:30 tengah hari','Ketibaan pengantin'],['1 petang','Makan beradab'],['4 petang','Majlis bersurai']]
 MALAM=dict(slot=['7 hingga 8 malam','8 hingga 9 malam','9 hingga 10 malam'],atur=[['7 malam','Ketibaan tetamu'],['8 malam','Pengantin masuk'],['8:30 malam','Makan malam'],['10 malam','Majlis bersurai']],jam='7 hingga 10 malam',mula=19,tamat=22)
@@ -20,8 +20,15 @@ R={
 'potret':dict(nama='Potret',cara='Gambar segera yang muncul perlahan-lahan.',fon='caveat',btn='Goncang gambar',tema='#cfdfee',amp='&amp;',muka='<div class="lt" id="tg"><figure class="c1">'+img(12909027,900)+'</figure><figure class="c2">'+img(12908954,700)+'</figure><figure class="c3">'+img(12908954,900)+'</figure></div>',g=[]),
 'majalah':dict(nama='Majalah',cara='Kulit majalah diselak ke halaman pertama.',fon='anton',btn='Selak muka surat',tema='#ffffff',amp='&amp;',muka='<div class="lt" id="tg"><div class="dlm"><b data-nombor></b><p data-tarikh="p"></p>'+img(10850822,1400,'t')+'</div><div class="kt">'+img(10850822,1400)+'<p class="b1">Keluaran khas<br><span data-tarikh="p"></span></p><p class="b2">Jamuan, pelamin<br>dan siapa yang datang</p></div></div>',g=[],susun='masa sl lokasi hadir ucapan kaut'),
 'genggam':dict(nama='Genggam',cara='Tekan dan tahan sampai warna penuh. Tanpa wajah.',fon='spectral-300',btn='Tekan dan tahan',tema='#16181d',amp='dan',tahan=1,muka='<div class="lt">'+img(15756058,1600)+'</div>',g=[],susun='sl masa lokasi hadir ucapan kaut'),
+# Siri Diraja: bahan bergambar asli kita, lapisan bergerak
+'taman':dict(nama='Taman Diraja',cara='Pintu berukir terbuka ke taman istana, pengantin berjalan ke balai.',fon='pinyon',btn='Buka pintu',tema='#6b3f1c',amp='&amp;',kelopak=['#fff6e6','#f7c9c4'],muka='<div class="lt" id="tg"><img class="p la" src="../taman/taman.webp" alt=""><img class="ps" src="../taman/pasangan.webp" alt=""><img class="bu a" src="../taman/kemboja.webp" alt=""><img class="bu b" src="../taman/kemboja.webp" alt=""><div class="dn k"></div><div class="dn n"></div><img class="pp" src="../taman/papan.webp" alt=""></div>',g=[],awal='<p class="bs" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>'),
+'sutera':dict(nama='Sutera Songket',cara='Sampul songket dibuka, kad renda ditarik keluar.',fon='pinyon',btn='Buka sampul',tema='#0a2a1e',amp='&amp;',muka='<div class="lt" id="tg"><img class="p" src="../sutera/baldu.webp" alt=""><div class="sp2"><img class="o b" src="../sutera/buka.webp" alt=""><div class="kd"><img src="../sutera/renda.webp" alt=""><p><small>Majlis perkahwinan</small>{P}<i>&amp;</i>{L}<small data-tarikh="p"></small></p></div><img class="o f" src="../sutera/buka.webp" alt=""><img class="c" src="../sutera/sampul.webp" alt=""><div class="mh"><img src="../sutera/mohor.webp" alt=""><b>{IP}{IL}</b></div></div><img class="bu a" src="../sutera/raya.webp" alt=""><img class="bu b" src="../sutera/raya.webp" alt=""></div>',g=[],awal='<div class="ov"><img class="gb" src="'+P(12875819)+'" alt="Pengantin menunjukkan cincin" loading="lazy"><img class="bk" src="../sutera/bingkai.webp" alt=""></div>'),
+'porselin':dict(nama='Porselin',cara='Tabir porselin biru beralih ke tepi, payung merah di tengah.',fon='fraunces-i',btn='Buka tabir',tema='#f4f6fa',amp='dan',kelopak=['#f4897c','#fbd0c8'],muka='<div class="lt" id="tg"><img class="p la" src="../porselin/sungai.webp" alt=""><img class="ps" src="../porselin/payung.webp" alt=""><div class="dn k"><b>{IP}</b></div><div class="dn n"><b>{IL}</b></div></div>',g=[],susun='sl masa lokasi hadir ucapan kaut'),
 }
 K={
+'taman':A(dict(p='Aisyah',l='Danial',pp='Nur Aisyah',lp='Danial Hakimi',bapa='Ismail bin Yahaya',ibu='Rosnah binti Bakar',tempat='Balai Taman Kemboja',alamat='Jalan Istana, 33000 Kuala Kangsar, Perak',peta='Kuala Kangsar, Perak',nota='Parkir di perkarangan sebelah kiri.')),
+'sutera':A(dict(p='Sofia',l='Haziq',pp='Puteri Sofia',lp='Muhammad Haziq',bapa='Azman bin Jamil',ibu='Noraini binti Saleh',tempat='Dewan Seri Songket',alamat='Jalan Sultan Mahmud, 20400 Kuala Terengganu, Terengganu',peta='Jalan Sultan Mahmud, Kuala Terengganu',nota='Tema pakaian hijau zamrud dan emas.'),**MALAM),
+'porselin':A(dict(p='Alya',l='Harith',pp='Alya Maisarah',lp='Harith Iskandar',bapa='Johari bin Salim',ibu='Hayati binti Nor',tempat='Rumah Tepi Sungai',alamat='Lorong Hang Jebat, 75200 Melaka',peta='Lorong Hang Jebat, Melaka',nota='Datang lima minit awal untuk naik bot.')),
 'kahwin':A(dict(p='Aina',l='Luqman',pp='Aina Sofea',lp='Luqman Hakim',bapa='Razak bin Osman',ibu='Normah binti Salleh',tempat='Rumah pengantin perempuan',alamat='Kampung Talang, 33000 Kuala Kangsar, Perak',peta='Kampung Talang, Kuala Kangsar, Perak',nota='Kereta boleh diletakkan di padang sebelah surau.')),
 'lampu':A(dict(p='Hani',l='Zikri',pp='Hani Raihana',lp='Ahmad Zikri',bapa='Mokhtar bin Yusof',ibu='Rohana binti Karim',tempat='Dewan Seri Tanjung',alamat='Jalan Kolam, 81100 Johor Bahru, Johor',peta='Johor Bahru, Johor',nota='Parkir di tingkat bawah, percuma untuk tetamu.'),**MALAM),
 'senja':A(dict(p='Mira',l='Faris',pp='Mira Adlina',lp='Faris Haikal',bapa='Zainal bin Harun',ibu='Suriani binti Daud',tempat='Tepi Pantai Teluk Cempedak',alamat='Teluk Cempedak, 25050 Kuantan, Pahang',peta='Teluk Cempedak, Kuantan',nota='Bawa selipar. Majlis di atas pasir.'),**{**MALAM,'slot':['5 hingga 6 petang','6 hingga 7 petang','7 hingga 8 malam'],'atur':[['5 petang','Minuman petang'],['6:30 petang','Pengantin tiba'],['7:10 malam','Matahari terbenam'],['8 malam','Majlis bersurai']],'jam':'5 petang hingga 8 malam','mula':17,'tamat':20}),
@@ -49,13 +56,16 @@ def laman(slug,k,kod='',tarikh='',fail='index.html',asas=0,tel=''):
     for x in('umum',):
         if k.get(x):J[x]=1
     if r.get('tahan'):J['tahan']=1
+    if r.get('kelopak'):J['kelopak']=r['kelopak']
+    muka=r['muka']
+    for a,b in(('{P}',k['p']),('{L}',k['l']),('{IP}',k['p'][0]),('{IL}',k['l'][0])):muka=muka.replace(a,e(b))
     if kod:J.update(kod=kod,tarikh=tarikh)
     if asas:J['asas']=1
     css='gaya.css' if slug=='kahwin' else '../enjin/asas.css?v=%d"><link rel="stylesheet" href="gaya.css'%V
     h=f'''<!DOCTYPE html>
 <html lang="ms" data-r="{slug}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(k["p"])} dan {e(k["l"])}</title><meta name="description" content="Jemputan majlis perkahwinan {e(k["p"])} dan {e(k["l"])}{"" if kod else " (kad contoh)"}."><meta name="robots" content="noindex"><meta name="theme-color" content="{r["tema"]}"><link rel="preconnect" href="https://images.pexels.com"><link rel="preload" href="../../f/{r["fon"]}.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{css}?v={V}"></head><body>
 {"" if kod else f'<p class="jl">Rekaan {r["nama"]}<span id="jp"></span>. <a href="../#rekaan">Tengok rekaan lain</a></p>'}
-<section id="muka">{r["muka"]}<h1>{e(k["p"])} <i>{r["amp"]}</i> {e(k["l"])}</h1><div class="bw"><p id="utk">Majlis perkahwinan</p><button class="btn" id="bk">{r["btn"]}</button></div></section>
+<section id="muka">{muka}<h1>{e(k["p"])} <i>{r["amp"]}</i> {e(k["l"])}</h1><div class="bw"><p id="utk">Majlis perkahwinan</p><button class="btn" id="bk">{r["btn"]}</button></div></section>
 <main id="isi">{chr(10).join(S[x] for x in r.get("susun","sl masa lokasi hadir ucapan kaut").split())}
 <dialog id="dk" aria-labelledby="dkt"><h3 id="dkt">QR pengantin</h3><p>Dalam kad sebenar, kod QR bank pengantin dipaparkan di sini. Duit masuk terus ke akaun pengantin.</p><button class="btn" data-tt>Tutup</button></dialog>
 <footer><p>Kad oleh <a href="../">SR Creative.ai</a></p>{"" if kod else '<p>Nama dan tempat ialah rekaan untuk contoh. Gambar dari Pexels. <a data-urus href="#">Halaman pengantin</a></p>'}</footer></main>
@@ -65,8 +75,10 @@ def laman(slug,k,kod='',tarikh='',fail='index.html',asas=0,tel=''):
     d=kod or slug;os.makedirs(d,exist_ok=True)
     if kod:h=h.replace('href="gaya.css',f'href="../{slug}/gaya.css')
     open(f'{d}/{fail}','w').write(h)
+# rekaan yang boleh dibuka melalui link tetapi belum dipaparkan dalam galeri
+UJI=('taman','sutera','porselin')
 for s in R:laman(s,K[s])
 laman('kahwin',K['kahwin'],fail='asas.html',asas=1)
 PELANGGAN=[('ujian-sr','kahwin',K['kahwin'],'2027-02-20','')]  # contoh: ('kod-kad','senja',A(dict(p=...)),'2027-02-20','<a href="tel:...">...</a>')
 for kod,s,k,t,tel in PELANGGAN:laman(s,k,kod,t,tel=tel)
-open('senarai.js','w').write('/* dijana oleh bina.py */\nconst REKAAN='+json.dumps([dict(r=s,nama=R[s]['nama'],cara=R[s]['cara'],p=K[s]['p'],l=K[s]['l'],alamat=K[s]['alamat'],slot=K[s]['slot'],umum=K[s].get('umum',0)) for s in R],ensure_ascii=False)+';\n')
+open('senarai.js','w').write('/* dijana oleh bina.py */\nconst REKAAN='+json.dumps([dict(r=s,nama=R[s]['nama'],cara=R[s]['cara'],p=K[s]['p'],l=K[s]['l'],alamat=K[s]['alamat'],slot=K[s]['slot'],umum=K[s].get('umum',0),**({'uji':1} if s in UJI else {})) for s in R],ensure_ascii=False)+';\n')
