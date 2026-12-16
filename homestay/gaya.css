@@ -58,7 +58,7 @@ footer{background:var(--malam);color:#d5dfe3;padding-block:clamp(60px,8vw,110px)
 #bar{display:none}
 @media(max-width:900px){body{font-size:17px}#kepala nav{display:none}
  #kata .in{grid-template-columns:1fr;gap:18px}#jam{order:-1;text-align:left;display:flex;align-items:baseline;gap:14px;font-size:38px}#jam small{margin:0}#babak p{margin-top:12px}
- #jelajah,#kk,#makan .in,#sampai .in{grid-template-columns:minmax(0,1fr)}#gmb{aspect-ratio:1/1.05;margin-inline:calc(-1*clamp(20px,4.5vw,60px));border-radius:0}#jelajah{gap:14px}
+ #jelajah,#kk,#makan .in,#sampai .in{grid-template-columns:minmax(0,1fr)}#gmb{aspect-ratio:1/.82;position:sticky;top:67px;z-index:1;margin-inline:calc(-1*clamp(20px,4.5vw,60px));border-radius:0}#jelajah{gap:14px}
  .petak small{font-size:12px}.sawah{margin-inline:-10px;padding:6px}#kira{position:static}#kk{gap:30px}.pilih{width:100%}.pilih button{flex:1;padding:0 8px}
  #bar{position:fixed;z-index:18;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f1f6e8;color:var(--dakwat);border-radius:99px;padding:8px 8px 8px 24px;box-shadow:0 10px 34px #0008}#bar b{display:block;line-height:1.2}#bar small{font-size:15px;color:var(--kelabu)}#bar .btn{min-height:48px;margin:0}
  #sampai dl div{grid-template-columns:120px 1fr}}

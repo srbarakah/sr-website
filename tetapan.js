@@ -25,6 +25,9 @@ const BISNES=[
 
 /* Katalog: tambah satu blok setiap kali satu website siap. */
 const KATALOG=[
+ {nama:'Baruh',jenis:'Homestay',ayat:'Pelanggan melalui satu hari di tepi sawah, menjelajah setiap bilik, kemudian memilih malam pada petak sawah. Jumlah dikira ikut hujung minggu dan musim cuti.',
+  ada:['Pembuka yang bergerak dari pagi ke malam','Kalendar petak sawah','Harga biasa, hujung minggu dan cuti','Tempahan, bayaran, cuci rumah dan belanja'],
+  komputer:'g/baruh-desktop.webp',telefon:'g/baruh-telefon.webp',link:'homestay/',urus:'homestay/urus.html'},
  {nama:'Pandu',jenis:'Sewa kereta',ayat:'Pelanggan memusingkan kereta di atas pentas, memilih tarikh dan terus nampak jumlah sewa. Pemilik mengurus semuanya dari kalendar.',
   ada:['Pentas kereta 3D','Harga ikut tarikh dan tempat ambil','Semakan kereta kosong','Kalendar, bayaran dan belanja'],
   komputer:'g/kerja-desktop.webp',telefon:'g/kerja-telefon.webp',link:'kereta/index.html',urus:'kereta/index.html#urus',urusGambar:'g/urus-desktop.webp'},

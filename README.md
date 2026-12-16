@@ -5,12 +5,13 @@ Laman jualan servis buat website, dengan katalog website siap.
 - `tetapan.js`: nama jenama, nombor WhatsApp, katalog dan harga. Ubah di sini sahaja.
 - `urus/`: pengurusan tempahan website (buka `/urus/`). `pangkalan-data.sql` untuk versi database.
 - `kereta/`: website pertama dalam katalog (Pandu, versi demo).
+- `homestay/`: website kedua dalam katalog (Baruh, versi demo). Rumah dan gambar dalam `data.js`. Gambar Pexels: 4280450 (video), 35930884, 28842041, 8645132, 29989224, 14025907, 4916166, 2245000, 10761022, 27638174, 37969576, 11912788.
 - `g/`: gambar skrin. `f/`: fon. `v/`: video latar (tulis nama fail pada `VIDEO` dalam `tetapan.js`).
 - Video pembuka dari Pexels 39681347. Gambar lain dipaparkan terus dari Pexels: 20605749, 34117379, 37809582, 14011984, 41215262.
 
 ## Tambah website baru ke katalog
 
-1. Letak website dalam folder baru, contoh `homestay/`, atau guna alamat penuh laman itu.
+1. Letak website dalam folder baru, contoh `barber/`, atau guna alamat penuh laman itu.
 2. Letak gambar skrin komputer (1280 × 800) dan telefon (390 × 800) dalam `g/`.
 3. Tambah satu blok dalam `KATALOG` di `tetapan.js`.
 
