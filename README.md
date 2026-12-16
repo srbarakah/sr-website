@@ -56,5 +56,5 @@ Bahan dijana di ElevenLabs, flow "SR Creative.ai - bahan kad kahwin", kemudian d
 
 `taman` ialah kad filem: `enjin/filem.js` dan `enjin/filem.css`. Kamera ikut skrol, dan filem bermain sendiri 27 saat selepas pintu dibuka sehingga tetamu menyentuh skrin. Gambar atur cara `a0` hingga `a3` ikut susunan `atur`; tukar susunan dengan `ikon`.
 
-## Lagu pilihan pengantin
-Jalankan `kad/lagu.sql` sekali dalam SQL Editor. Pengantin menampal pautan YouTube di halaman pengantin. Untuk fail lagu sendiri, letak dalam folder kad dan tetapkan `lagu` serta `laguNama` dalam `window.KAD`. Video YouTube mesti kekal kelihatan dalam bahagian Lagu.
+## Lagu latar
+Muat naik fail bernama `lagu.mp3` ke dalam folder kad itu (contoh `kad/taman/lagu.mp3`). Kad terus menggunakannya. Kalau tiada, kad guna `kad/enjin/lagu.mp3`. Tetamu tekan Senyap pada bar bawah untuk berhenti.

@@ -1,7 +1,7 @@
 # Menjana semua kad contoh dan senarai.js. Jalankan dalam folder kad: python3 bina.py
 # Kad pelanggan: tambah satu masukan dalam PELANGGAN (lihat README), guna mana-mana rekaan.
 import json,html,os
-V=11
+V=12
 P=lambda i,w=1200:f'https://images.pexels.com/photos/{i}/pexels-photo-{i}.jpeg?auto=compress&amp;cs=tinysrgb&amp;w={w}'
 SLOT=['11 pagi hingga 12:30','12:30 hingga 2 petang','2 hingga 4 petang'];ATUR=[['11 pagi','Jamuan bermula'],['12:30 tengah hari','Ketibaan pengantin'],['1 petang','Makan beradab'],['4 petang','Majlis bersurai']]
 MALAM=dict(slot=['7 hingga 8 malam','8 hingga 9 malam','9 hingga 10 malam'],atur=[['7 malam','Ketibaan tetamu'],['8 malam','Pengantin masuk'],['8:30 malam','Makan malam'],['10 malam','Majlis bersurai']],jam='7 hingga 10 malam',mula=19,tamat=22)
@@ -52,7 +52,6 @@ def laman(slug,k,kod='',tarikh='',fail='index.html',asas=0,tel=''):
      lokasi=f'<section id="lokasi"><h2>{e(k["tempat"])}</h2><p>{e(k["alamat"])}. {e(k["nota"])}</p><div class="kk"><a class="btn" id="wz" target="_blank" rel="noopener">Buka Waze</a><a class="btn g" id="gm" target="_blank" rel="noopener">Google Maps</a></div><p class="tl">Ada soalan? {tel or TEL(k)}</p></section>',
      hadir='<section id="hadir"><h2>Sahkan kehadiran</h2><div id="rs"></div></section>',
      ucapan='<section id="ucapan"><h2>Ucapan tetamu</h2><ul id="uc"></ul><button class="tx" id="ul"></button></section>',
-     lagu='<section id="lagu"><h2>Lagu kami</h2><div id="piring" aria-hidden="true"><b>'+e(k['p'][0]+k['l'][0])+'</b></div><div id="lgv" hidden></div><p id="lgn"></p><button class="btn" id="lgm">Mainkan lagu</button>'+('' if kod else '<form id="lgc" novalidate><h3>Cuba lagu anda</h3><p>Pilih fail lagu dari telefon, atau tampal pautan YouTube. Ini hanya kedengaran pada telefon anda.</p><label>Fail lagu<input type="file" name="f" accept="audio/*"></label><div class="brs"><label>Pautan YouTube<input name="p" inputmode="url" placeholder="https://youtu.be/..." autocomplete="off"></label><button class="btn">Pasang</button></div><p id="lgr" role="alert"></p></form>')+'</section>',
      kaut='<section id="kaut"><h2>Salam kaut</h2><p>Kehadiran anda sudah cukup. Kalau tetap nak menghulur, boleh guna QR pengantin.</p><button class="btn g" id="sk">Tunjuk QR</button></section>')
     J={x:k[x] for x in('p','l','alamat','peta','slot','atur','jam','mula','tamat')};J['r']=slug
     for x in('umum',):
@@ -69,10 +68,10 @@ def laman(slug,k,kod='',tarikh='',fail='index.html',asas=0,tel=''):
     if asas:J['asas']=1
     css='gaya.css' if slug=='kahwin' else '../enjin/asas.css?v=%d"><link rel="stylesheet" href="gaya.css'%V
     h=f'''<!DOCTYPE html>
-<html lang="ms" data-r="{slug}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(k["p"])} dan {e(k["l"])}</title><meta name="description" content="Jemputan majlis perkahwinan {e(k["p"])} dan {e(k["l"])}{"" if kod else " (kad contoh)"}."><meta name="robots" content="noindex"><meta name="theme-color" content="{r["tema"]}"><link rel="preconnect" href="https://images.pexels.com"><link rel="preload" href="../../f/{r["fon"]}.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{css}?v={V}"><link rel="stylesheet" href="../enjin/lagu.css?v={V}">{f'<link rel="stylesheet" href="../enjin/filem.css?v={V}">' if r.get('filem') else ''}</head><body>
+<html lang="ms" data-r="{slug}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(k["p"])} dan {e(k["l"])}</title><meta name="description" content="Jemputan majlis perkahwinan {e(k["p"])} dan {e(k["l"])}{"" if kod else " (kad contoh)"}."><meta name="robots" content="noindex"><meta name="theme-color" content="{r["tema"]}"><link rel="preconnect" href="https://images.pexels.com"><link rel="preload" href="../../f/{r["fon"]}.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{css}?v={V}">{f'<link rel="stylesheet" href="../enjin/filem.css?v={V}">' if r.get('filem') else ''}</head><body>
 {"" if kod else f'<p class="jl">Rekaan {r["nama"]}<span id="jp"></span>. <a href="../#rekaan">Tengok rekaan lain</a></p>'}
 {pentas}<section id="muka">{muka}<h1>{e(k["p"])} <i>{r["amp"]}</i> {e(k["l"])}</h1><div class="bw"><p id="utk">Majlis perkahwinan</p><button class="btn" id="bk">{r["btn"]}</button></div></section>{'<div id="trek"></div>' if r.get('filem') else ''}
-<main id="isi">{chr(10).join(S[x] for x in r.get("susun","sl masa lokasi hadir ucapan kaut").replace("ucapan","ucapan lagu").split())}
+<main id="isi">{chr(10).join(S[x] for x in r.get("susun","sl masa lokasi hadir ucapan kaut").split())}
 <dialog id="dk" aria-labelledby="dkt"><h3 id="dkt">QR pengantin</h3><p>Dalam kad sebenar, kod QR bank pengantin dipaparkan di sini. Duit masuk terus ke akaun pengantin.</p><button class="btn" data-tt>Tutup</button></dialog>
 <footer><p>Kad oleh <a href="../">SR Creative.ai</a></p>{"" if kod else '<p>Nama dan tempat ialah rekaan untuk contoh. '+('Gambar dilukis khas untuk rekaan ini.' if r.get('filem') else 'Gambar dari Pexels.')+' <a data-urus href="#">Halaman pengantin</a></p>'}</footer></main>
 <nav id="bar" aria-label="Kad"><a href="#masa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Masa</a><a href="#lokasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 00-14 0c0 4.800 7 11 7 11zM12 8a2 2 0 100 4 2 2 0 000-4"/></svg>Lokasi</a><a href="#hadir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 12l3 3 5-6"/></svg>RSVP</a><button id="mz" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span>Lagu</span></button></nav>
