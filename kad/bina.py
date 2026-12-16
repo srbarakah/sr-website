@@ -1,7 +1,7 @@
 # Menjana semua kad contoh dan senarai.js. Jalankan dalam folder kad: python3 bina.py
 # Kad pelanggan: tambah satu masukan dalam PELANGGAN (lihat README), guna mana-mana rekaan.
 import json,html,os
-V=10
+V=11
 P=lambda i,w=1200:f'https://images.pexels.com/photos/{i}/pexels-photo-{i}.jpeg?auto=compress&amp;cs=tinysrgb&amp;w={w}'
 SLOT=['11 pagi hingga 12:30','12:30 hingga 2 petang','2 hingga 4 petang'];ATUR=[['11 pagi','Jamuan bermula'],['12:30 tengah hari','Ketibaan pengantin'],['1 petang','Makan beradab'],['4 petang','Majlis bersurai']]
 MALAM=dict(slot=['7 hingga 8 malam','8 hingga 9 malam','9 hingga 10 malam'],atur=[['7 malam','Ketibaan tetamu'],['8 malam','Pengantin masuk'],['8:30 malam','Makan malam'],['10 malam','Majlis bersurai']],jam='7 hingga 10 malam',mula=19,tamat=22)
