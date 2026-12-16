@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Pandu kereta sewa</title>
+<meta name="claude:search" content="Laman web kereta sewa dalam Bahasa Melayu dengan pentas 3D: kereta berpusing di bawah lampu, warna laman bertukar ikut kereta yang dipilih. Pelawat boleh putar kereta, banding lima jenis kenderaan, kira harga sewa ikut tarikh dan hantar tempahan melalui WhatsApp. Pemilik boleh buka pengurusan untuk kalendar, tempahan, kereta dan duit. Car rental website demo, 3D car showroom, booking landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..125,400..900;1,75..125,400..900&display=swap">
+<style>
+@property --g{syntax:'<color>';inherits:true;initial-value:#0a3843}
+@property --l{syntax:'<color>';inherits:true;initial-value:#1c93a0}
+:root{color-scheme:dark;--g:#0a3843;--l:#1c93a0;--w:#fffdf6;transition:--g .9s,--l .9s}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--g);color:var(--w);font:16px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,50px)}a{color:inherit}button,input,select{font:inherit;color:inherit}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}section.in{padding-block:clamp(52px,8vw,104px)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:99px;background:var(--w);color:#14100c;font-weight:750;text-decoration:none;cursor:pointer;white-space:nowrap}
+.cta:hover{background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--w) 28%,transparent)}
+:focus-visible{outline:3px solid var(--w);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--g)}
+header .in{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font:italic 900 25px Archivo,Arial;font-stretch:125%;text-decoration:none;margin-right:auto;letter-spacing:-.03em}
+header nav{display:flex;gap:26px}header nav a{text-decoration:none;font-weight:550;padding:10px 0}header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+header .cta{min-height:44px;padding:0 18px}
+#hero{position:relative;height:calc(100svh - 64px);min-height:560px;max-height:900px;overflow:hidden;isolation:isolate;background:radial-gradient(90% 60% at 50% 78%,var(--l),var(--g) 78%)}
+#beam{position:absolute;inset:0;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--l) 80%,white 20%),transparent 82%);clip-path:polygon(41% 0,59% 0,92% 84%,8% 84%);opacity:.62;transition:opacity .9s}
+#hero.off #beam{opacity:.12}
+#hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#hero canvas:active{cursor:grabbing}
+#hero h1{position:absolute;top:clamp(20px,4.5vh,46px);left:0;right:0;text-align:center;font-size:clamp(34px,6vw,68px);padding:0 18px;pointer-events:none}
+.arr{position:absolute;top:56%;width:48px;height:48px;border-radius:50%;border:0;background:color-mix(in srgb,var(--g) 72%,transparent);cursor:pointer;display:grid;place-items:center}
+.arr:hover{background:var(--g)}.arr svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#prev{left:max(2vw,10px)}#next{right:max(2vw,10px)}
+#bar{position:absolute;left:0;right:0;bottom:0;background:var(--g)}
+#bar .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 24px;padding-block:16px}
+#nm{font-size:clamp(21px,2.6vw,30px)}#sub{margin:2px 0 0;font-size:15px}
+#dots{display:flex;gap:2px}#dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;padding:9px}#dots i{display:block;width:26px;height:26px;border-radius:50%;background:var(--c);border:3px solid var(--g);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--w) 45%,transparent)}
+#dots [aria-pressed=true] i{box-shadow:0 0 0 3px var(--w)}#bar .cta{justify-self:end}
+#pg{height:4px;background:var(--w);width:0}
+@media(max-width:760px){header nav{display:none}#bar .in{grid-template-columns:1fr auto}#dots{grid-column:1/-1;grid-row:1;justify-self:center}#hero h1{font-size:clamp(34px,10vw,46px)}}
+</style>
+<style>#demo{background:#14100c;text-align:center;font-size:15px}#demo a{display:block;padding:11px 16px;font-weight:650}#urus{position:fixed;inset:0;z-index:20;background:#fff}#urus[hidden]{display:none}#urus iframe{width:100%;height:100%;border:0;display:block}#hero{height:calc(100svh - 110px)!important}</style><div id="demo"><a href="#urus">Laman demo. Buka pengurusan</a></div><div id="urus" hidden></div>
+<header><div class="in"><a class="logo" href="#hero">Pandu</a><nav><a href="#kereta">Kereta</a><a href="#cara">Cara sewa</a><a href="#soalan">Soalan lazim</a></nav><a class="cta" href="#tempah">Tempah</a></div></header>
+<main><div id="hero" class="off"><div id="beam"></div><canvas id="cv" tabindex="0" aria-label="Pentas kereta 3D. Seret untuk putar kereta, anak panah kiri dan kanan untuk tukar kereta."></canvas>
+<h1 id="h1">Pilih kereta, terus jalan</h1>
+<button class="arr" id="prev" aria-label="Kereta sebelum"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button class="arr" id="next" aria-label="Kereta seterusnya"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+<div id="bar"><div id="pg"></div><div class="in"><div><h2 id="nm">Hatchback</h2><p id="sub">RM120 sehari</p></div><div id="dots"></div><a class="cta" href="#tempah">Sewa yang ini</a></div></div></div>
+<style>
+#mq{background:var(--w);color:#14100c;overflow:hidden;white-space:nowrap;padding:15px 0;font-weight:750;font-stretch:112%;font-style:italic;font-size:18px}
+#mq div{display:inline-block;animation:mq 30s linear infinite}#mq span{margin-right:56px}@keyframes mq{to{transform:translateX(-50%)}}
+#tempah{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+#tempah img{display:block;width:100%;margin-top:14px}#tempah p{margin:14px 0 0;max-width:44ch}
+form{background:var(--w);color:#14100c;border-radius:26px;padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:16px;color-scheme:light}
+label{font-weight:650;font-size:15px;display:grid;gap:6px}.f{grid-column:1/-1}
+form input,form select{width:100%;height:50px;border:1.5px solid #b9b3a6;border-radius:12px;background:#fff;padding:0 12px;font-size:16px}form :focus-visible{outline-color:var(--g)}
+#sum{display:flex;justify-content:space-between;align-items:end;gap:12px;border-top:1.5px solid #d9d3c5;padding-top:16px}#sum b{flex:none;font-size:clamp(32px,5vw,46px);font-stretch:118%;font-weight:850;line-height:1}
+form .cta{background:var(--g);color:var(--w)}form .cta:hover{background:var(--g);box-shadow:none;filter:brightness(1.25)}form .cta.no{opacity:.45;pointer-events:none}small{font-size:14px;display:block}
+@media(max-width:760px){#tempah{grid-template-columns:minmax(0,1fr)}}@media(max-width:400px){form label{grid-column:1/-1}}
+</style>
+<div id="mq" aria-label="Hantar dan ambil di lapangan terbang, harian, mingguan dan bulanan, tempah melalui WhatsApp"><div aria-hidden="true" id="mqi"></div></div>
+<section class="in" id="tempah"><div><h2>Kira harga, hantar tempahan</h2><p>Pilih tarikh, harga keluar terus. Tekan butang dan semua butiran masuk dalam WhatsApp, tak perlu taip semula.</p><img id="pic" alt=""></div>
+<form id="fm"><label class="f">Kereta<select id="car"></select></label><label>Nama<input id="nama" required autocomplete="name"></label><label>Telefon<input id="tel" type="tel" required autocomplete="tel"></label><label>Tarikh ambil<input type="date" id="d1" required></label><label>Tarikh pulang<input type="date" id="d2" required></label>
+<label class="f">Tempat ambil<select id="loc"><option>Ambil di pejabat</option><option>Hantar ke lapangan terbang</option><option>Hantar ke rumah atau hotel</option></select></label>
+<div class="f" id="sum"><span id="cnt" aria-live="polite"></span><b id="tot"></b></div><a class="cta f" id="wa" target="_blank" rel="noopener">Tempah di WhatsApp</a><small class="f" id="ok" role="status" hidden><b>Tempahan dah masuk sistem.</b> Hantar mesej WhatsApp untuk pengesahan.</small></form></section>
+<style>
+#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:34px}
+#grid article{grid-column:span 2;border-radius:24px;overflow:hidden;background:radial-gradient(90% 62% at 50% 40%,var(--cl),var(--cg) 95%);display:flex;flex-direction:column}
+#grid article:nth-child(-n+2){grid-column:span 3}#grid img{width:100%;aspect-ratio:16/9;object-fit:contain;display:block}
+#grid div{padding:0 22px 22px;display:flex;flex-direction:column;flex:1}#grid h3{font-size:25px}#grid p{margin:6px 0 18px}
+#grid footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:auto}#grid strong{font-size:23px;font-stretch:112%}#grid .cta{min-height:46px;padding:0 20px}
+@media(max-width:900px){#grid article,#grid article:nth-child(-n+2){grid-column:span 3}#grid article:last-child{grid-column:1/-1}}@media(max-width:600px){#grid article,#grid article:nth-child(n){grid-column:1/-1}}
+#cara{background:color-mix(in srgb,var(--l) 62%,var(--g))}[hidden]{display:none!important}.logo img{height:42px;max-width:170px;object-fit:contain;display:block}#sos{display:flex;gap:18px}#sos a{padding:10px 0}ol{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+ol svg{height:84px;fill:none;stroke:var(--w);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}ol h3{font-size:23px;margin:14px 0 8px}ol p{margin:0;max-width:38ch}
+@media(max-width:700px){ol{grid-template-columns:1fr}}
+#soalan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:30px 60px}@media(max-width:760px){#soalan{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1.5px solid color-mix(in srgb,var(--w) 35%,transparent)}summary{cursor:pointer;font-weight:700;font-size:19px;padding:17px 0}details p{margin:0 0 20px;max-width:60ch}
+body>footer{background:#14100c}body>footer .in{padding-block:38px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}body>footer p{margin:0}
+</style>
+<section class="in" id="kereta"><h2>Semua kereta</h2><div id="grid"></div></section>
+<div id="cara"><section class="in"><h2>Tiga langkah, kunci di tangan</h2><ol id="steps">
+<li><svg viewBox="0 0 96 84"><rect x="10" y="14" width="76" height="62" rx="9"/><path d="M10 34h76M30 5v17M66 5v17M34 55l10 10 20-20"/></svg><h3>Pilih tarikh</h3><p>Pilih kereta dan tarikh, tengok jumlah harga siap-siap.</p></li>
+<li><svg viewBox="0 0 96 84"><rect x="8" y="12" width="80" height="58" rx="9"/><circle cx="32" cy="36" r="9"/><path d="M18 58c3-9 25-9 28 0M58 32h18M58 46h18"/></svg><h3>Hantar dokumen</h3><p>Kad pengenalan dan lesen memandu yang masih sah, melalui WhatsApp.</p></li>
+<li><svg viewBox="0 0 96 84"><circle cx="28" cy="42" r="19"/><circle cx="24" cy="42" r="4"/><path d="M47 42h41v15M74 42v11"/></svg><h3>Ambil kunci</h3><p>Semak kereta bersama staf, ambil gambar, terus jalan.</p></li></ol></section></div>
+<section class="in" id="soalan"><h2>Soalan lazim</h2><div id="faq"></div></section></main>
+<footer><div class="in"><a class="logo" href="#hero">Pandu</a><p id="adr" hidden></p><p id="hrs">Buka setiap hari, 8 pagi hingga 10 malam</p><div id="sos"></div><a class="cta" href="#tempah">Tempah sekarang</a></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="config.js"></script><script src="store.js"></script><script src="app.js"></script>
+</body></html>
