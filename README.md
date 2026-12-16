@@ -3,6 +3,7 @@
 Laman jualan servis buat website, dengan katalog website siap.
 
 - `tetapan.js`: nama jenama, nombor WhatsApp, katalog dan harga. Ubah di sini sahaja.
+- `urus/`: pengurusan tempahan website (buka `/urus/`). `pangkalan-data.sql` untuk versi database.
 - `kereta/`: website pertama dalam katalog (Pandu, versi demo).
 - `g/`: gambar.
 
