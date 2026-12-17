@@ -16,14 +16,11 @@ const GAMBAR={
 const VIDEO={lebar:'v/kafe.mp4',telefon:'v/kafe-telefon.mp4'};
 
 /* ============ SERVIS ============
-   Laman utama, menu dan borang dibina daripada senarai ini. Servis baru: buat foldernya, kemudian tambah satu blok.
-   warna: [latar, tulisan, butang, tulisan butang]. gambar: 3 skrin telefon. lebar: gambar skrin komputer (pilihan).
-   borang: 'niaga' (jenis bisnes), 'majlis' (nama dan tarikh) atau 'bebas'. harga: senarai pakej. */
+   Menu dan pilihan servis di laman utama dibina daripada senarai ini. Servis baru: buat foldernya, kemudian tambah satu baris.
+   warna: [latar, tulisan]. gambar: satu skrin telefon dalam g/dinding. */
 const SERVIS=[
- {id:'website',nama:'Website perniagaan',link:'website/',untuk:'Butik, katering, homestay, barber dan lain-lain',masuk:'Tengok pakej website',ayat:'Pelanggan boleh tengok harga dan tempah sendiri, tak payah tunggu reply WhatsApp. Semua tempahan masuk satu tempat, senang nak semak.',
-  isi:['Ada 7 contoh, semua boleh cuba','Boleh tambah sistem untuk urus tempahan'],contoh:['website/#katalog','Cuba contoh'],warna:['#0d1b1e','#ffffff','#ffc078','#0f1f22'],lebar:'g/sembilan-desktop.webp',gambar:['g/baruh-telefon.webp?v=2'],borang:'niaga',harga:()=>HARGA},
- {id:'kad',nama:'Kad jemputan',link:'kad/',untuk:'Untuk majlis kahwin',masuk:'Tengok pakej kad',ayat:'Hantar dalam group WhatsApp je. Tetamu tekan, keluar lagu, peta dan borang RSVP. Senang nak kira berapa orang datang.',
-  isi:['Ada 20 design, semua lain-lain','Siap dalam 2 hingga 3 hari bekerja'],contoh:['kad/#rekaan','Pilih design'],warna:['#5a1228','#fff3e2','#fff3e2','#5a1228'],gambar:['g/kad/raya-b.webp','g/kad/porselin-b.webp','g/kad/sutera-b.webp'],borang:'majlis',harga:()=>HARGA_KAD},
+ {nama:'Website perniagaan',link:'website/',ayat:'Pelanggan tengok harga dan tempah sendiri.',warna:['#0d1b1e','#ffffff'],gambar:'g/dinding/sembilan.webp',harga:()=>HARGA},
+ {nama:'Kad jemputan',link:'kad/',ayat:'Ada lagu, peta dan RSVP. Pilih dari 20 design.',warna:['#5a1228','#fff3e2'],gambar:'g/dinding/porselin.webp',harga:()=>HARGA_KAD},
 ];
 /* Dinding contoh dalam pembuka laman utama: lima lajur, [fail dalam g/dinding (340 x 687), nama, link] */
 const DINDING=[
@@ -33,12 +30,6 @@ const DINDING=[
  [['kerusi','Website barber','barber/'],['sawah','Kad Sawah Bendang','kad/sawah/'],['porselin','Kad Porselin','kad/porselin/'],['pandu','Website sewa kereta','kereta/']],
  [['kala','Kad Kala Lili','kad/kala/'],['sejuk','Website servis aircond','aircond/'],['emas','Kad Sutera Emas','kad/emas/'],['damask','Kad Damask','kad/damask/']],
 ];
-/* Kerja terbaru, campuran semua servis: [nama, jenis, gambar, link] */
-const KERJA=[
- ['Sawah Bendang','Kad jemputan','g/kad/sawah-b.webp','kad/sawah/'],['Faham','Website pusat tuisyen','g/faham-telefon.webp','tuisyen/business.html'],['Pantai','Kad jemputan','g/kad/pantai-b.webp','kad/pantai/'],['Pandu','Website sewa kereta','g/pandu-telefon.webp','kereta/'],
- ['Sutera Songket','Kad jemputan','g/kad/sutera-b.webp','kad/sutera/'],['Sejuk Semula','Website servis aircond','g/sejuk-telefon.webp','aircond/'],['Malam Nila','Kad jemputan','g/kad/nila-b.webp','kad/nila/'],['Periuk Besar','Website katering','g/periuk-telefon.webp?v=2','katering/'],
-];
-
 /* Katalog: tambah satu blok setiap kali satu website siap. */
 const KATALOG=[
  {nama:'Faham',jenis:'Pusat tuisyen',ringkas:'Ibu bapa susun jadual anak, yuran terus dikira.',ayat:'Ibu bapa pilih kelas terus dalam jadual mingguan. Yuran dikira serta-merta, kelas yang bertindih atau penuh tertutup sendiri, dan yuran bulanan dibayar di website.',
