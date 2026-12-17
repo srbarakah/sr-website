@@ -20,19 +20,19 @@ const VIDEO={lebar:'v/kafe.mp4',telefon:'v/kafe-telefon.mp4'};
    warna: [latar, tulisan, butang, tulisan butang]. gambar: 3 skrin telefon. lebar: gambar skrin komputer (pilihan).
    borang: 'niaga' (jenis bisnes), 'majlis' (nama dan tarikh) atau 'bebas'. harga: senarai pakej. */
 const SERVIS=[
- {id:'website',nama:'Website perniagaan',link:'website/',untuk:'Untuk kedai, servis dan tempahan',ayat:'Pelanggan tengok, kira harga dan tempah sendiri, walaupun kedai dah tutup. Anda urus semuanya dari satu tempat.',
-  isi:['Tujuh contoh yang boleh dicuba','Ada sistem pengurusan sendiri'],contoh:['website/#katalog','Cuba contoh website'],warna:['#0d1b1e','#ffffff','#ffc078','#0f1f22'],lebar:'g/sembilan-desktop.webp',gambar:['g/baruh-telefon.webp?v=2'],borang:'niaga',harga:()=>HARGA},
- {id:'kad',nama:'Kad jemputan',link:'kad/',untuk:'Untuk majlis kahwin',ayat:'Tetamu buka, dengar lagu, tengok peta dan terus jawab datang atau tak. Anda nampak jumlahnya.',
-  isi:['Dua puluh rekaan, dua puluh cara dibuka','Siap dalam 2 hingga 3 hari bekerja'],contoh:['kad/#rekaan','Pilih rekaan kad'],warna:['#5a1228','#fff3e2','#fff3e2','#5a1228'],gambar:['g/kad/raya-b.webp','g/kad/porselin-b.webp','g/kad/sutera-b.webp'],borang:'majlis',harga:()=>HARGA_KAD},
+ {id:'website',nama:'Website perniagaan',link:'website/',untuk:'Butik, katering, homestay, barber dan lain-lain',masuk:'Tengok pakej website',ayat:'Pelanggan boleh tengok harga dan tempah sendiri, tak payah tunggu reply WhatsApp. Semua tempahan masuk satu tempat, senang nak semak.',
+  isi:['Ada 7 contoh, semua boleh cuba','Boleh tambah sistem untuk urus tempahan'],contoh:['website/#katalog','Cuba contoh'],warna:['#0d1b1e','#ffffff','#ffc078','#0f1f22'],lebar:'g/sembilan-desktop.webp',gambar:['g/baruh-telefon.webp?v=2'],borang:'niaga',harga:()=>HARGA},
+ {id:'kad',nama:'Kad jemputan',link:'kad/',untuk:'Untuk majlis kahwin',masuk:'Tengok pakej kad',ayat:'Hantar dalam group WhatsApp je. Tetamu tekan, keluar lagu, peta dan borang RSVP. Senang nak kira berapa orang datang.',
+  isi:['Ada 20 design, semua lain-lain','Siap dalam 2 hingga 3 hari bekerja'],contoh:['kad/#rekaan','Pilih design'],warna:['#5a1228','#fff3e2','#fff3e2','#5a1228'],gambar:['g/kad/raya-b.webp','g/kad/porselin-b.webp','g/kad/sutera-b.webp'],borang:'majlis',harga:()=>HARGA_KAD},
 ];
 /* Kerja dalam pembuka laman utama: [mesej yang dihantar, tulisan pautan, gambar, link] */
 const PEMBUKA=[
  ['Jemput datang majlis kami ya!','Kad Aisyah dan Danial','g/kad/taman-b.webp','kad/taman/'],
- ['Baju baru dah sampai. Cari saiz di sini.','Butik Sembilan','g/sembilan-telefon.webp','butik/business.html'],
- ['Majlis kami di tepi pantai. Bawa selipar!','Kad Suraya dan Danish','g/kad/pantai-b.webp','kad/pantai/'],
- ['Malam yang kosong ada dalam ni. Pilih je.','Homestay Baruh','g/baruh-telefon.webp?v=2','homestay/'],
+ ['Baju baru dah sampai! Tengok saiz kat sini.','Butik Sembilan','g/sembilan-telefon.webp','butik/business.html'],
+ ['Majlis kami tepi pantai. Pakai selipar je tau.','Kad Suraya dan Danish','g/kad/pantai-b.webp','kad/pantai/'],
+ ['Cuti sekolah ada kosong lagi. Tengok tarikh kat sini.','Homestay Baruh','g/baruh-telefon.webp?v=2','homestay/'],
  ['13 Mac ni, jangan lupa tau.','Kad Fatin dan Azlan','g/kad/sawah-b.webp','kad/sawah/'],
- ['Nak potong rambut? Pilih kerusi dan masa.','Barber Kerusi Tiga','g/kerusi-telefon.webp?v=2','barber/'],
+ ['Nak potong rambut? Booking dulu, tak payah tunggu.','Barber Kerusi Tiga','g/kerusi-telefon.webp?v=2','barber/'],
 ];
 /* Kerja terbaru, campuran semua servis: [nama, jenis, gambar, link] */
 const KERJA=[
