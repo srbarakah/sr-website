@@ -1,0 +1,20 @@
+# Konsep "pantai": pandangan terus dari atas. Ombak naik menutup pasir, surut, nama terukir. Bahagian silih ganti pasir dan laut. Pantai.
+G=lambda n,c='':f'<img src="../pantai/{n}.webp" alt=""{f" class={chr(34)}{c}{chr(34)}" if c else ""}>'
+GS=lambda k:[(k['gambar'][i] if len(k.get('gambar',[]))>i else f'../pantai/g{i+1}.webp') for i in range(4)]
+AL=['Berjalan di gigi air','Ketawa bila ombak sampai ke kaki','Berpegangan tangan dengan bunga kemboja','Duduk di atas sampan']
+def muka(k,e):
+    return f'''<div class="hj" aria-hidden="true">{G('siput','a1')}{G('bintang','a2')}<canvas id="hati"></canvas></div><div class="pm" id="pm"><p>Majlis perkahwinan</p><p class="dr" id="dr" hidden></p></div><div class="gel" id="gel" aria-hidden="true">{G('basah','bs1')}{G('ombak')}<div class="gl"></div></div>'''
+def bahagian(k,e,tel,S):
+    nb=lambda s:next(w for w in s.split() if w not in('Abdul','Wan'))
+    TL=lambda h,n,t:f'<p><span><b>{e(n)}</b>{h}</span><a class="pl1" href="tel:{t}">{t[:3]}-{t[3:6]} {t[6:]}</a></p>'
+    h2=lambda t:f'<h2 class="uk"><span>{t}</span></h2>'
+    s=lambda i,isi,c='':f'<section class="ps {c}" id="{i}">{isi}</section>'
+    def l(i,isi,c=''):return f'<section class="lt {c}" id="{i}"><div class="dl" aria-hidden="true"><i></i></div><div class="om" aria-hidden="true">{G("basah","bs1")}{G("ombak")}</div><div class="om b" aria-hidden="true">{G("basah","bs1")}{G("ombak")}</div><div class="is">{isi}</div></section>'
+    return dict(S,
+    mj=f'''<section class="ps hr1" id="mula">{G('siput','a1')}{G('bintang','a2')}<img class="bh" id="bh" src="../pantai/buih.webp" alt=""><p class="ut">Walimatulurus</p><h2 class="sr">{e(k['p'])} &amp; {e(k['l'])}</h2><canvas id="kn" data-p="{e(k['p'])}" data-l="{e(k['l'])}" aria-hidden="true"></canvas><p class="ut" id="tk1"></p></section>''',
+    sl=l('jemput1',f'''<div class="bt">{G('botol')}</div><p class="ar" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p><p>{e(k["salam"])}</p><p class="ib">{e(k["bapa"])}<br>dan<br>{e(k["ibu"])}</p><p>{e(k["buka"]).rstrip().removesuffix("kami").rstrip(", ")}, kami {e(k["jemput"])}</p><p class="nn">{e(k["pp"])}</p><p>dan</p><p class="nn">{e(k["lp"])}</p>'''),
+    masa=s('masa',f'''{h2('Tarikh majlis')}<p id="tr"></p><p id="kira" hidden></p><div id="jam4" class="sr"></div><canvas id="jk" aria-hidden="true"></canvas><a class="pl1" id="kal" target="_blank" rel="noopener">Simpan tarikh</a>''','p1')+s('aturan',f'''{h2('Atur cara')}<ul id="at"></ul>''','p2'),
+    lokasi=l('lokasi',f'''<div class="sp" id="sp">{G('sampan')}</div><h2>Lokasi</h2><p class="tp">{e(k["tempat"])}</p><p>{e(k["alamat"])}</p><div class="kk"><a class="pl1 g" id="gm" target="_blank" rel="noopener">Google Maps</a><a class="pl1 g" id="wz" target="_blank" rel="noopener">Waze</a></div><p>{e(k["nota"])}</p>'''),
+    hadir=f'''<section class="ps p1" id="gambar">{h2('Gambar kami')}<div class="gb" id="gb"><button id="gt" aria-label="Tukar gambar">{''.join(f'<img src="{x}" alt="{a}" class="f{" ada" if i==0 else ""}">' for i,(x,a) in enumerate(zip(GS(k),AL)))}<span class="gw" id="gw" aria-hidden="true">{G('ombak')}<i></i></span></button></div><div class="gk" id="gk">{''.join(f'<button aria-label="Gambar {i+1}" aria-pressed="{"true" if i==0 else "false"}"><img src="{x}" alt="" loading="lazy"></button>' for i,x in enumerate(GS(k)))}</div><p>Tekan gambar, ombak akan tukar.</p></section>'''+s('rsv',f'''{h2('Kehadiran')}<p>Beritahu kami siapa yang datang.</p><div id="hadir"><div id="rs"></div></div>''','p2'),
+    ucapan=l('ucapan',f'''<h2>Ucapan tetamu</h2><ul id="uc"></ul><button class="tx" id="ul"></button>'''),
+    kaut=s('kaut',f'''<button id="sk" aria-label="Buka salam kaut">{G('kerang')}</button>{h2('Salam kaut')}<p>Kehadiran anda sudah cukup. Kalau tetap nak menghulur, tekan kerang ini.</p>''','p1')+s('hub',f'''{G('selipar','sl1')}{h2('Hubungi')}<div class="hb">{tel if '<p' in tel else TL('Bapa pengantin',nb(k['bapa']),'0115550188')+TL('Ibu pengantin',nb(k['ibu']),'0115550199')}</div>''','p2')+l('doa1','''<p class="dq">Semoga kasih mereka seluas laut, setenang air pagi, dan sentiasa pulang ke pantai yang sama.</p>''','akh'))

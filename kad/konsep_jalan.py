@@ -1,0 +1,19 @@
+# Konsep "jalan": kamera berjalan masuk ikut skrol; langsir, gerbang, papan tanda, pintu kaca, dewan, pengantin. Panel cermin selepas itu. Rumah Kaca.
+G=lambda n,c='':f'<img src="../rumahkaca/{n}.webp" alt=""{f" class={chr(34)}{c}{chr(34)}" if c else ""}>'
+GS=lambda k:[(k['gambar'][i] if len(k.get('gambar',[]))>i else f'../rumahkaca/g{i+1}.webp') for i in range(4)]
+AL=['Berjalan antara pokok palma','Minum petang di rumah kaca','Menanam pokok bersama','Memandang keluar cermin']
+CK=lambda i,isi,c='',atas='':f'<section class="ck {c}" id="{i}">{atas}<div class="km"><div class="is">{isi}</div></div></section>'
+def muka(k,e):
+    return f'''<p class="dr" id="dr" hidden></p>'''
+def bahagian(k,e,tel,S):
+    nb=lambda s:next(w for w in s.split() if w not in('Abdul','Wan'))
+    TL=lambda h,n,t:f'<p><b>{e(n)}</b><span>{h}</span><a class="pl1" href="tel:{t}">{t[:3]}-{t[3:6]} {t[6:]}</a></p>'
+    g=GS(k)
+    return dict(S,
+    mj=f'''<div class="pt0" aria-hidden="true"><canvas id="kv"></canvas><div class="kbr" id="kbr"></div></div><div id="trek">{''.join(f'<section class="pt" id="{i}" style="top:{95*n}svh"></section>' for n,i in enumerate(['mula','lokasi','jemput1','putri','putra','masa']))}<div class="lk"><div class="t0" id="t0"><p>Kami akan berkahwin</p><h2>{e(k['p'])}<i>&amp;</i>{e(k['l'])}</h2><p id="tk2"></p></div><div class="t1p" id="t1"><h2>{e(k['tempat'])}</h2><p>{e(k['alamat'])}</p><div><a class="pl1 g" id="gm" target="_blank" rel="noopener">Google Maps</a><a class="pl1 g" id="wz" target="_blank" rel="noopener">Waze</a></div></div><div class="kbs" id="kb"></div><div class="ts" id="t2"><p class="bs" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p><p>{e(k["salam"])}</p><p>{e(k["buka"])} {e(k["jemput"])}</p></div><div class="ts kn" id="t3"><h2>{e(k['pp'])}</h2><p>anakanda kepada</p><p>{e(k['bapa'])}<br>dan<br>{e(k['ibu'])}</p></div><div class="ts kr" id="t4"><h2>{e(k['lp'])}</h2><p>bakal menantu kami</p></div><div class="ts" id="t5"><h2>Tarikh dan masa</h2><p id="tr"></p><p id="kira" hidden></p><div id="jam4"></div><h2>Tempat</h2><p>{e(k['tempat'])}</p><p>{e(k['nota'])}</p><a class="pl1" id="kal" target="_blank" rel="noopener">Simpan tarikh</a></div><p class="tn" id="tn">Skrol untuk berjalan masuk</p></div></div>''',
+    sl='',
+    masa=CK('aturan',f'''<h2>Atur cara</h2><ul id="at"></ul>''','lg',G('semak','sm1')+G('semak','sm2')),
+    lokasi='',
+    hadir=f'''<section class="ck" id="gambar"><h2 class="lr">Galeri</h2><div class="tg"><img id="gb" src="{g[0]}" alt="{AL[0]}"></div><div class="tk4">{''.join(f'<button data-g="{x}" data-a="{a}" aria-label="{a}"{" aria-pressed=true" if i==0 else ""}><img src="{x}" alt=""></button>' for i,(x,a) in enumerate(zip(g,AL)))}</div></section>'''+CK('rsv',f'''<h2>RSVP</h2><p>Hantar jawapan anda ke peti surat kami.</p><div id="hadir"><div id="rs"></div></div>''','',G('peti','pti')),
+    ucapan=CK('ucapan',f'''<h2>Ucapan tetamu</h2><ul id="uc"></ul><button class="tx" id="ul"></button>'''),
+    kaut=f'''<section class="ck" id="kaut"><button id="sk" aria-label="Buka salam kaut">{G('hadiah')}</button><div class="km"><div class="is"><h2>Salam kaut</h2><p>Kehadiran anda sudah cukup. Kalau tetap nak menghulur, tekan hadiah ini.</p></div></div></section><section class="ck tf" id="hub"><h2 class="lr">Hubungi</h2><div class="tfl">{G('telefon')}<div class="hb">{tel if '<p' in tel else TL('Bapa pengantin',nb(k['bapa']),'0115550188')+TL('Ibu pengantin',nb(k['ibu']),'0115550199')}</div></div></section><section class="ck" id="doa1"><div class="km kbt"><div class="is"><p class="bs" lang="ar" dir="rtl">ٱلْحَمْدُ لِلَّٰهِ</p><p>Ya Allah, satukan hati mereka dengan kasih sayang, dan jadikan rumah tangga mereka tempat yang tenang sampai ke syurga.</p><p>Amin.</p></div></div></section><div class="akh"></div>''')

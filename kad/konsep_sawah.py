@@ -1,0 +1,19 @@
+# Konsep "sawah": satu pemandangan kekal di skrin; masa berjalan subuh -> siang -> petang -> senja -> malam ikut skrol. Tulisan naik dari balik sawah. Sawah Bendang.
+G=lambda n,c='':f'<img src="../sawah/{n}.webp" alt=""{f" class={chr(34)}{c}{chr(34)}" if c else ""}>'
+GS=lambda k:[(k['gambar'][i] if len(k.get('gambar',[]))>i else f'../sawah/g{i+1}.webp') for i in range(4)]
+AL=['Berjalan di batas sawah','Ketawa di bawah tudung mengkuang','Tangan berinai menyentuh padi','Duduk di tangga rumah kampung']
+def muka(k,e):
+    return '''<div class="pm" id="pm"><p>Majlis perkahwinan</p><p class="n0">Hari masih subuh</p><p class="dr" id="dr" hidden></p></div>'''
+def bahagian(k,e,tel,S):
+    nb=lambda s:next(w for w in s.split() if w not in('Abdul','Wan'))
+    TL=lambda h,n,t:f'<p><span><b>{e(n)}</b>{h}</span><a class="pl1" href="tel:{t}">{t[:3]}-{t[3:6]} {t[6:]}</a></p>'
+    s=lambda i,isi,c='':f'<section class="sc {c}" id="{i}">{isi}</section>'
+    im=lambda p:''.join(f'<img src="../sawah/{p}{i}.webp" alt="" data-f="{i}"{"" if i<2 else " loading=lazy"}>' for i in range(5))
+    return dict(S,
+    mj=f'''<div class="lg" id="lg" aria-hidden="true">{im('s')}<div class="mt" id="mt"></div><div class="bl0" id="bln"></div><div class="bt0" id="bt0">{im('b')}</div><div class="bu" id="bu"></div></div><div class="lg dp" id="dp" aria-hidden="true">{im('d')}<div class="kb" id="kb"><i></i><i></i></div><div class="kk0" id="kk0"></div></div>'''+s('mula',f'''<p class="ut">Walimatulurus</p><h2 class="nm"><span>{e(k['p'])}</span><i>&amp;</i><span>{e(k['l'])}</span></h2><p class="ut" id="tk1"></p>''','hr1'),
+    sl=s('jemput1',f'''<p class="ar" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p><p>{e(k["salam"])}</p><p class="ib">{e(k["bapa"])}<br>dan<br>{e(k["ibu"])}</p><p>{e(k["buka"]).rstrip().removesuffix("kami").rstrip(", ")}, kami {e(k["jemput"])}</p><p class="nn">{e(k["pp"])}</p><p>dan</p><p class="nn">{e(k["lp"])}</p>'''),
+    masa=s('masa',f'''<div class="wu" aria-hidden="true">{G('wau')}<svg viewBox="0 0 200 190"><path d="M100 0C104 60 40 90 26 190" fill="none" stroke="currentColor" stroke-width="1.200"/></svg></div><h2>Tarikh majlis</h2><p id="tr"></p><p id="kira" hidden></p><div id="jam4"></div><a class="pl1" id="kal" target="_blank" rel="noopener">Simpan tarikh</a>''')+s('aturan','''<h2>Atur cara</h2><ul id="at"></ul>'''),
+    lokasi=s('lokasi',f'''<h2>Lokasi</h2><p class="tp">{e(k["tempat"])}</p><p>{e(k["alamat"])}</p><div class="kk"><a class="pl1" id="gm" target="_blank" rel="noopener">Google Maps</a><a class="pl1" id="wz" target="_blank" rel="noopener">Waze</a></div><p>{e(k["nota"])}</p>'''),
+    hadir=s('gambar',f'''<h2>Gambar kami</h2><div class="am" id="am" tabindex="0" aria-label="Gambar, leret ke tepi"><div class="tl">{''.join(f'<figure><svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q50 34 100 8" fill="none" stroke="#6b5230" stroke-width="1.600" vector-effect="non-scaling-stroke"/></svg><span>{G("sepit","sp1")}{G("sepit","sp2")}<img class="gm1" src="{x}" alt="{a}" loading="lazy"></span></figure>' for x,a in zip(GS(k),AL))}</div></div><p>Leret ke tepi untuk gambar lain.</p>''')+s('rsv','''<h2>Kehadiran</h2><p>Beritahu kami siapa yang datang.</p><div id="hadir"><div id="rs"></div></div>'''),
+    ucapan=s('ucapan','''<h2>Ucapan tetamu</h2><ul id="uc"></ul><button class="tx" id="ul"></button>'''),
+    kaut=s('kaut',f'''<button id="sk" aria-label="Buka salam kaut">{G('pelita')}</button><h2>Salam kaut</h2><p>Kehadiran anda sudah cukup. Kalau tetap nak menghulur, tekan pelita ini.</p>''')+s('hub',f'''<h2>Hubungi</h2><div class="hb">{tel if '<p' in tel else TL('Bapa pengantin',nb(k['bapa']),'0115550188')+TL('Ibu pengantin',nb(k['ibu']),'0115550199')}</div>''')+s('doa1','''<p class="dq">Semoga rumah tangga mereka seperti sawah yang dijaga baik: disemai dengan sabar, dan menguning bila sampai masanya.</p>'''))

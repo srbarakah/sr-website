@@ -37,24 +37,24 @@ Buang baris `<meta name="robots" content="noindex">` dalam `index.html` supaya G
 
 ## Kad jemputan
 - `kad/`: laman jualan kad, harga sendiri (`HARGA_KAD` dalam `tetapan.js`). Pautan kategori di laman utama: `./#kad`.
-- `kad/bina.py` menjana semua kad dan `senarai.js` (jalankan dalam folder `kad`). `R` ialah 11 rekaan, `K` ialah maklumat majlis contoh. Gaya setiap rekaan dalam `kad/<rekaan>/gaya.css`; asas, RSVP dan lagu dikongsi dalam `kad/enjin/`. Naikkan `V` bila mengubah fail yang dikongsi.
+- `kad/bina.py` menjana semua kad dan `senarai.js` (jalankan dalam folder `kad`). `R` ialah 20 rekaan, `K` ialah maklumat majlis contoh. Susunan setiap rekaan dalam `kad/konsep_*.py`, gaya dan gerakannya dalam `kad/<rekaan>/`; asas, RSVP, menu bawah dan lagu dikongsi dalam `kad/enjin/`. Naikkan `V` bila mengubah fail yang dikongsi.
 - Nama tetamu: `?untuk=Cikgu%20Hisham`. Pakej Kad: `?pakej=asas`.
 - Kad pelanggan:
   1. Sekali sahaja: jalankan `kad/pangkalan-data.sql` dalam Supabase SQL Editor (projek sama dengan pengurusan).
   2. Jalankan `select public.kad_baru('kod-kad', 'Nama dan Nama', '2027-02-20');` dan simpan kunci yang keluar.
   3. Tambah dalam `PELANGGAN` di `bina.py`, jalankan, dan naikkan.
   4. Pautan tetamu: `kad/kod-kad/`. Pautan pengantin: `kad/pengantin.html?k=KUNCI`. Jangan simpan kunci dalam repo.
-- Gambar Pexels: 9709338, 9709535, 35629384, 11965412, 29849656, 39367590, 10866603, 37930316, 12875819, 763147, 12804681, 4505462, 10258486, 6486328, 18573869, 12908954, 12909027, 10850822, 15756058. `lagu.mp3` digubah sendiri.
+- Gambar setiap rekaan dijana khas di ElevenLabs. Gambar galeri: `g/kad/{rekaan}-a.webp` (belum dibuka) dan `-b.webp` (selepas dibuka), 624 × 1152.
+- Halaman pengantin: `pengantin.html`, `pengantin.css`, `pengantin.js`.
+- Menu bawah: senarai `menu` dalam `R`, dipaparkan oleh `enjin/menu.js`.
 
 ## Logo
 Fail siap dalam `logo/`: `logo-*` (ikon dan tulisan), `ikon-*` (ikon sahaja), `tab.svg` (ikon tab), `ikon-180.png` (skrin utama telefon), `profil.png` (gambar profil media sosial).
 Di website guna versi satu warna. Versi berwarna untuk profil, ikon dan video.
 Gambar kongsi link: `g/kongsi-sr.jpg` dan `g/kongsi-kad.jpg`. Alamat `og:image` dan `og:url` ditulis penuh dalam `index.html` dan `kad/index.html`; tukar bila domain bertukar.
 
-## Kad siri bergambar (taman, sutera, porselin)
-Bahan dijana di ElevenLabs, flow "SR Creative.ai - bahan kad kahwin", kemudian ditajamkan (Real-ESRGAN) dan dipotong latarnya. Rekaan dalam `UJI` (`kad/bina.py`) hanya dibuka melalui link dan tak keluar dalam galeri. Buang dari `UJI` dan sediakan `g/kad/{slug}-a.webp` serta `-b.webp` bila sedia dijual.
-
+## Taman Diraja
 `taman` ialah kad filem: `enjin/filem.js` dan `enjin/filem.css`. Kamera ikut skrol, dan filem bermain sendiri 27 saat selepas pintu dibuka sehingga tetamu menyentuh skrin. Gambar atur cara `a0` hingga `a3` ikut susunan `atur`; tukar susunan dengan `ikon`.
 
 ## Lagu latar
-Muat naik fail bernama `lagu.mp3` ke dalam folder kad itu (contoh `kad/taman/lagu.mp3`). Kad terus menggunakannya. Kalau tiada, kad guna `kad/enjin/lagu.mp3`. Tetamu tekan Senyap pada bar bawah untuk berhenti.
+Muat naik fail bernama `lagu.mp3` ke dalam folder kad itu (contoh `kad/taman/lagu.mp3`). Kad terus menggunakannya. Kalau tiada, kad guna `kad/enjin/lagu.mp3`. Tetamu tekan Henti lagu pada menu bawah untuk berhenti. Pastikan ada hak untuk lagu yang dijual bersama kad.

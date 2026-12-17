@@ -1,0 +1,18 @@
+# Konsep "surat": penutup sampul berenda memenuhi skrin, sampul terbuka berisi kad dan gambar, kalendar berhati, borang atas meja surat, setem atur cara. Surat Cinta.
+G=lambda n,c='':f'<img src="../surat/{n}.webp" alt=""{f" class={chr(34)}{c}{chr(34)}" if c else ""}>'
+GB=lambda k,i,n:f'<img src="{k["gambar"][i]}" alt="">' if len(k.get('gambar',[]))>i else G(n)
+MG=lambda k,e:f'<i>{e(k["p"][0])}</i><i>{e(k["l"][0])}</i>'
+def muka(k,e):
+    return f'''<div class="dlm"><span class="krt"></span><span class="pkt"></span></div><div class="lpt" id="lpt">{G('lipat')}<div class="nmx" aria-hidden="true"><p id="dr">Surat cinta daripada</p><b>{e(k['p'])}</b><b class="n2"><em>&amp;</em>{e(k['l'])}</b></div></div><div class="mhb" id="mhb">{G('mohor')}<span>{MG(k,e)}</span></div>'''
+def bahagian(k,e,tel,S):
+    TL=lambda h,n,t:f'<p><b>{h}</b>{e(n)}<a href="tel:{t}">{t[:3]}-{t[3:6]} {t[6:]}</a></p>'
+    nb=lambda s:next(w for w in s.split() if w not in('Abdul','Wan'))
+    kota=e(k['alamat'].split(',')[-1].strip())
+    return dict(S,
+    mj=f'''<section class="ks hr1" id="mula"><div class="spt" id="spt">{G('s-belakang','sb')}<div class="gmb" data-n><span>{GB(k,0,'g1')}</span></div><div class="kdj" data-n><p>Simpan tarikh</p><b>{e(k['p'])}</b><b class="n2"><em>&amp;</em>{e(k['l'])}</b></div><div class="krg" data-n>{G('kerang')}<span id="tk1"></span></div>{G('s-poket','sp')}{G('mohor','mk1')}<span data-n class="mrk">{G('merak')}</span></div><p class="it">Saat yang dinanti dah tiba</p><p class="sc">Kami akan berkahwin</p><button id="pr">{G('not')}<span id="pt">Main lagu</span></button><p class="it">Jumpa kami di {kota},<br>pada <span data-hari></span>, <span data-tarikh></span></p></section>''',
+    sl=f'''<section class="ks sl"><div class="krt2">{G('melur','ml')}<p class="bs" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p><p>{e(k["salam"])}.</p><p>{e(k["buka"])} <b>{e(k["bapa"])}</b> dan <b>{e(k["ibu"])}</b> {e(k["jemput"])}, {e(k["pp"])} dan {e(k["lp"])}.</p><p class="sc">{e(k['p'])} &amp; {e(k['l'])}</p><div class="tgn">{GB(k,1,'g2')}</div></div></section>''',
+    masa='''<section class="un" id="masa"><div id="kld"></div><p class="jm" id="jmx"></p><a class="btn" id="kal" target="_blank" rel="noopener">Simpan dalam kalendar</a><p id="tr" hidden></p><p id="kira" hidden></p></section>''',
+    hadir=f'''<section id="hadir"><h2>Kami nak sangat tahu kalau anda boleh datang</h2><div class="brg"><div id="rs"></div></div></section><section class="un dt"><div id="jam4"></div><p class="sc">Jumpa nanti</p></section>''',
+    lokasi=f'''<section id="lokasi" class="ks"><div class="ptg"><span>{GB(k,2,'g3')}</span></div><h2>{e(k["tempat"])}</h2><p>{e(k["alamat"])}.</p><p>{e(k["nota"])}</p><div class="kk"><a class="btn" id="gm" target="_blank" rel="noopener">Google Maps</a><a class="btn" id="wz" target="_blank" rel="noopener">Waze</a></div></section><section class="ks" id="aturan"><h2 class="sc">Atur cara</h2><ul id="at"></ul></section>''',
+    ucapan='''<section class="un" id="ucapan"><h2 class="sc">Surat daripada tetamu</h2><ul id="uc"></ul><button class="tx" id="ul"></button></section>''',
+    kaut=f'''<section class="ks plus" id="kaut"><button id="sk" aria-label="Buka salam kaut">{G('longgok')}</button><h2 class="sc">Salam kaut</h2><p>Kehadiran anda sudah cukup. Kalau tetap nak menghulur, tekan ikatan surat ini.</p></section><section class="hb"><div><p>Dengan kasih</p><p class="mgx" aria-hidden="true">{MG(k,e)}</p><div class="tl2">{tel if '<p' in tel else TL('Bapa',nb(k['bapa']),'0115550188')+TL('Ibu',nb(k['ibu']),'0115550199')}</div></div></section>''')

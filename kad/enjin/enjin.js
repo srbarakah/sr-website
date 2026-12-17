@@ -6,7 +6,7 @@ if(ASAS&&$('jp'))$('jp').textContent=', Kad';document.querySelectorAll('[data-ur
 /* dalam telefon di laman pakej */
 if(top!==self){document.documentElement.classList.add('rangka');document.querySelectorAll('a[href]:not([href^="#"]):not([target])').forEach(a=>a.target='_top')}
 /* ---- lagu latar: lagu.mp3 dalam folder kad; kalau tiada, lagu asal ---- */
-const lagu=new Audio();lagu.loop=true;lagu.preload='none';lagu.volume=.75;lagu.src='../enjin/lagu.mp3';fetch('lagu.mp3',{method:'HEAD'}).then(r=>{if(r.ok){const y=!lagu.paused;lagu.src='lagu.mp3?'+(r.headers.get('etag')||'').replace(/\W/g,'');if(y)lagu.play().catch(()=>{})}}).catch(()=>{});
+const lagu=window.LAGU=new Audio();lagu.loop=true;lagu.preload='none';lagu.volume=.75;lagu.src='../enjin/lagu.mp3';fetch('lagu.mp3',{method:'HEAD'}).then(r=>{if(r.ok){const y=!lagu.paused;lagu.src='lagu.mp3?'+(r.headers.get('etag')||'').replace(/\W/g,'');if(y)lagu.play().catch(()=>{})}}).catch(()=>{});
 const mz=$('mz'),main=y=>{if(y)lagu.play().catch(()=>{});else lagu.pause()},ik=()=>{mz.setAttribute('aria-pressed',!lagu.paused);mz.querySelector('span').textContent=lagu.paused?'Lagu':'Senyap'};lagu.onplay=lagu.onpause=ik;mz.onclick=()=>main(lagu.paused);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!lagu.paused){lagu.pause();lagu._s=1}else if(!document.hidden&&lagu._s){lagu._s=0;main(1)}});
 /* ---- pembuka ---- */
@@ -21,7 +21,7 @@ function kelopak(W){if(matchMedia('(prefers-reduced-motion:reduce)').matches)ret
 new IntersectionObserver(e=>{nampak=e[0].isIntersecting;if(nampak){t=0;requestAnimationFrame(lukis)}}).observe(mk);
 function lukis(n){if(!nampak||document.hidden){t=0;if(nampak)setTimeout(()=>requestAnimationFrame(lukis),500);return}const d=t?Math.min(.05,(n-t)/1e3):0;t=n;x.clearRect(0,0,w,h);S.forEach((o,i)=>{o.y+=o.v*d;o.g+=o.p*d;o.x+=Math.sin(o.g)*22*d;o.r+=o.p*d;if(o.y>h+20)S[i]=baru(-20);x.save();x.translate(o.x,o.y);x.rotate(o.r);x.scale(1,.45+.5*Math.abs(Math.cos(o.g*1.3)));x.fillStyle=o.k;x.globalAlpha=.92;x.beginPath();x.moveTo(0,-o.s);x.bezierCurveTo(o.s,-o.s*.6,o.s*.8,o.s*.7,0,o.s);x.bezierCurveTo(-o.s*.8,o.s*.7,-o.s,-o.s*.6,0,-o.s);x.fill();x.restore()});requestAnimationFrame(lukis)}}
 /* ---- masa ---- */
-$('tr').innerHTML=`<span>${HR[W.getDay()]}</span><b>${W.getDate()} ${BLN[W.getMonth()]}</b><span>${W.getFullYear()}</span><span>${M.jam}</span>`;document.querySelectorAll('[data-tarikh]').forEach(x=>x.textContent=tarikh(iso(W),x.dataset.tarikh==='p'));document.querySelectorAll('[data-nombor]').forEach(x=>x.textContent=W.getDate());
+$('tr').innerHTML=`<span>${HR[W.getDay()]}</span><b>${W.getDate()} ${BLN[W.getMonth()]}</b><span>${W.getFullYear()}</span><span>${M.jam}</span>`;document.querySelectorAll('[data-tarikh]').forEach(x=>x.textContent=tarikh(iso(W),x.dataset.tarikh==='p'));document.querySelectorAll('[data-hari]').forEach(x=>x.textContent=HR[W.getDay()]);document.querySelectorAll('[data-nombor]').forEach(x=>x.textContent=W.getDate());
 const bz=Math.ceil((new Date(W).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5);$('kira').textContent=bz>0?`${bz} hari lagi`:bz?'Majlis telah berlangsung':'Hari ini';
 $('at').innerHTML=M.atur.map(([j,a])=>`<li><time>${esc(j)}</time><span>${esc(a)}</span></li>`).join('');
 /* waktu Malaysia, walaupun tetamu membuka dari luar negara */
@@ -38,7 +38,7 @@ $('rs').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){
 $('rs').addEventListener('submit',async e=>{e.preventDefault();if(sibuk)return;if(!R.n.trim()){ralat='Tulis nama anda dulu.';return borang('[name=n]')}if(R.hadir===null){ralat='Pilih sama ada boleh datang.';return borang('[name=hadir]')}ralat='';const v={id:R.id||'',n:R.n.trim(),hadir:R.hadir,d:R.hadir?R.d:0,k:R.hadir?R.k:0,s:ASAS?0:+R.s,u:R.u.trim()};sibuk=true;$('rs').querySelector('.btn').textContent='Menghantar...';
  try{v.id=await DB.jawab(v)}catch(x){ralat=x.message==='TIADA_KAD'?'Kad ini sudah ditutup.':'Jawapan belum dihantar. Semak internet dan cuba lagi.';sibuk=false;return borang('#fr .btn')}
  sibuk=false;hantar=v;try{localStorage.setItem(KS,JSON.stringify(v))}catch(x){}borang('#tk');$('hadir').scrollIntoView();ucap()});
-if($('sk'))$('sk').onclick=()=>$('dk').showModal();document.addEventListener('click',e=>{if(e.target.closest('[data-tt]')||$('dk')&&e.target===$('dk'))$('dk').close()});
+[$('sk'),$('kt')].forEach(b=>{if(b)b.onclick=()=>$('dk').showModal()});document.addEventListener('click',e=>{if(e.target.closest('[data-tt]')||$('dk')&&e.target===$('dk'))$('dk').close()});
 DB.ubah(()=>{ucap()});borang();ucap();
 new IntersectionObserver(e=>document.body.classList.toggle('bar',!e[0].isIntersecting),{rootMargin:'-35% 0px 0px'}).observe(mk);
 }

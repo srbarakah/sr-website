@@ -1,0 +1,19 @@
+# Konsep "halaman": cermin berembun, masuk melalui bingkai, kemudian halaman demi halaman; jalur teratai tutup dan buka di antara halaman, teks disapu dari kiri. Embun Pagi.
+G=lambda n,c='':f'<img src="../embun/{n}.webp" alt=""{f" class={chr(34)}{c}{chr(34)}" if c else ""}>'
+GS=lambda k:[(k['gambar'][i] if len(k.get('gambar',[]))>i else f'../embun/g{i+1}.webp') for i in range(4)]
+AL=['Berjalan di tepi tasik','Ketawa di jeti','Tangan memegang teratai','Di atas jambatan putih']
+HL=lambda i,isi,v='j':f'<section class="hl" id="{i}" data-v="{v}"><div class="is">{isi}</div></section>'
+def muka(k,e):
+    return f'''<div class="md" id="md"><canvas id="kc" width="700" height="1030"></canvas>{G('bingkai')}</div><p class="dr" id="dr" hidden></p>'''
+def bahagian(k,e,tel,S):
+    nb=lambda s:next(w for w in s.split() if w not in('Abdul','Wan'))
+    TL=lambda h,n,t:f'<p><b>{e(n)}</b><span>{h}</span><a class="pl1" href="tel:{t}">{t[:3]}-{t[3:6]} {t[6:]}</a></p>'
+    g=GS(k)
+    return dict(S,
+    mj=f'''<div class="pt0" aria-hidden="true">{G('tasik','ts')}<canvas id="kl"></canvas><div class="kb"></div></div><div class="bp" aria-hidden="true"><span class="pp">{G('pepatung')}</span><span class="pp p2">{G('pepatung')}</span></div><div class="bt" aria-hidden="true">{G('jatas','ja')}{G('jbawah','jb')}{G('pjA','pa')}{G('pjB','pb')}</div><section class="hl hr1" id="mula"><div class="is0"><p class="rw">Walimatulurus</p><div class="mono" aria-hidden="true"><span>{e(k['p'][0])}</span><span>{e(k['l'][0])}</span></div><h2 class="rw">{e(k['p'])} &amp; {e(k['l'])}</h2><p class="rw" id="tk1"></p><p class="rw" id="tk2"></p></div></section>''',
+    sl=HL('jemput1',f'''<p class="bs" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p><p>{e(k["salam"])}</p><p>{e(k["buka"])}</p><p class="ib">{e(k["bapa"])}<br>dan<br>{e(k["ibu"])}</p><p>{e(k["jemput"])}</p><p class="nn">{e(k["pp"])}</p><p>bersama pasangannya</p><p class="nn">{e(k["lp"])}</p>'''),
+    masa=HL('masa',f'''<h2>Hari dan tarikh</h2><p id="tr"></p><p id="kira" hidden></p><div id="jam4"></div><a class="pl1" id="kal" target="_blank" rel="noopener">Simpan tarikh</a>''','p')+HL('aturan',f'''<h2>Atur cara</h2><ul id="at"></ul>'''),
+    lokasi=HL('lokasi',f'''<h2>Lokasi majlis</h2><p class="tp">{e(k["tempat"])}</p><p>{e(k["alamat"])}</p><p>{e(k["nota"])}</p><div class="kk"><a class="pl1 g" id="gm" target="_blank" rel="noopener">Google Maps</a><a class="pl1 g" id="wz" target="_blank" rel="noopener">Waze</a></div>''','p'),
+    hadir=f'''<section class="hl" id="gambar" data-v="n"><div class="is"><h2>Galeri</h2><div class="gl"><img id="gb" src="{g[0]}" alt="{AL[0]}">{G('bingkai','gf')}</div><div class="ks"><button id="gk" aria-label="Gambar sebelum"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span id="bil">1 daripada 4</span><button id="gn" aria-label="Gambar seterusnya"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div><script type="application/json" id="gs">{__import__("json").dumps(list(zip(g,AL)))}</script></div></section>'''+HL('rsv',f'''<h2>RSVP</h2><p>Beritahu kami siapa yang datang.</p><div id="hadir"><div id="rs"></div></div>'''),
+    ucapan=HL('ucapan',f'''<h2>Ucapan tetamu</h2><ul id="uc"></ul><button class="tx" id="ul"></button>''','p'),
+    kaut=HL('kaut',f'''<button id="sk" aria-label="Buka salam kaut">{G('kotak')}</button><h2>Salam kaut</h2><p>Kehadiran anda sudah cukup. Kalau tetap nak menghulur, tekan bekas ini.</p>''')+HL('hub',f'''<h2>Hubungi</h2><div class="hb">{tel if '<p' in tel else TL('Bapa pengantin',nb(k['bapa']),'0115550188')+TL('Ibu pengantin',nb(k['ibu']),'0115550199')}</div>''','p')+HL('doa1','''<h2>Doa untuk kami</h2><p class="dq">Ya Allah, berkatilah majlis ini dan kedua-dua mempelai. Jadikan hati mereka tenang seperti tasik di waktu pagi, kasih mereka segar seperti embun, dan rumah mereka penuh rahmat-Mu sampai ke akhir hayat.</p><p class="dq">Amin.</p>'''))

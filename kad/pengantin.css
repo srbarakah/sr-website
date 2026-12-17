@@ -1,0 +1,7 @@
+/* Halaman pengantin: asas. Susunan halaman ditulis dalam pengantin.html */
+@font-face{font-family:Mona;src:url(../f/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+:root{--kayu:#1b1c21;--cat:#f1f3f2;--cat2:#dbe1de;--tanah:#8f3d2e;--kelabu:#55595c;--garis:#1b1c2126}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--cat);color:var(--kayu);font:400 18px/1.5 Mona,system-ui,sans-serif}h1,p,ul,fieldset{margin:0;padding:0;border:0}ul{list-style:none}a{color:inherit;text-underline-offset:4px}button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--tanah);outline-offset:3px}
+h1{font-weight:600;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}b{font-weight:650}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:8px;background:var(--kayu);color:#fff;font-weight:600;text-decoration:none}.btn:hover{background:#3a3b42}.btn.g{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.g:hover{background:#1b1c2112}
+label{display:block;font-weight:600;margin-top:14px}textarea{display:block;width:100%;min-height:54px;margin-top:7px;padding:10px 14px;border-radius:8px;background:#fff;font-weight:400;resize:vertical}
