@@ -15,6 +15,31 @@ const GAMBAR={
 /* Video pembuka (Pexels 39681347). Kosongkan untuk guna gambar sahaja. */
 const VIDEO={lebar:'v/kafe.mp4',telefon:'v/kafe-telefon.mp4'};
 
+/* ============ SERVIS ============
+   Laman utama, menu dan borang dibina daripada senarai ini. Servis baru: buat foldernya, kemudian tambah satu blok.
+   warna: [latar, tulisan, butang, tulisan butang]. gambar: 3 skrin telefon. lebar: gambar skrin komputer (pilihan).
+   borang: 'niaga' (jenis bisnes), 'majlis' (nama dan tarikh) atau 'bebas'. harga: senarai pakej. */
+const SERVIS=[
+ {id:'website',nama:'Website perniagaan',link:'website/',untuk:'Untuk kedai, servis dan tempahan',ayat:'Pelanggan tengok, kira harga dan tempah sendiri, walaupun kedai dah tutup. Anda urus semuanya dari satu tempat.',
+  isi:['Tujuh contoh yang boleh dicuba','Ada sistem pengurusan sendiri'],contoh:['website/#katalog','Cuba contoh website'],warna:['#0d1b1e','#ffffff','#ffc078','#0f1f22'],lebar:'g/sembilan-desktop.webp',gambar:['g/baruh-telefon.webp?v=2'],borang:'niaga',harga:()=>HARGA},
+ {id:'kad',nama:'Kad jemputan',link:'kad/',untuk:'Untuk majlis kahwin',ayat:'Tetamu buka, dengar lagu, tengok peta dan terus jawab datang atau tak. Anda nampak jumlahnya.',
+  isi:['Dua puluh rekaan, dua puluh cara dibuka','Siap dalam 2 hingga 3 hari bekerja'],contoh:['kad/#rekaan','Pilih rekaan kad'],warna:['#5a1228','#fff3e2','#fff3e2','#5a1228'],gambar:['g/kad/raya-b.webp','g/kad/porselin-b.webp','g/kad/sutera-b.webp'],borang:'majlis',harga:()=>HARGA_KAD},
+];
+/* Kerja dalam pembuka laman utama: [mesej yang dihantar, tulisan pautan, gambar, link] */
+const PEMBUKA=[
+ ['Jemput datang majlis kami ya!','Kad Aisyah dan Danial','g/kad/taman-b.webp','kad/taman/'],
+ ['Baju baru dah sampai. Cari saiz di sini.','Butik Sembilan','g/sembilan-telefon.webp','butik/business.html'],
+ ['Majlis kami di tepi pantai. Bawa selipar!','Kad Suraya dan Danish','g/kad/pantai-b.webp','kad/pantai/'],
+ ['Malam yang kosong ada dalam ni. Pilih je.','Homestay Baruh','g/baruh-telefon.webp?v=2','homestay/'],
+ ['13 Mac ni, jangan lupa tau.','Kad Fatin dan Azlan','g/kad/sawah-b.webp','kad/sawah/'],
+ ['Nak potong rambut? Pilih kerusi dan masa.','Barber Kerusi Tiga','g/kerusi-telefon.webp?v=2','barber/'],
+];
+/* Kerja terbaru, campuran semua servis: [nama, jenis, gambar, link] */
+const KERJA=[
+ ['Sawah Bendang','Kad jemputan','g/kad/sawah-b.webp','kad/sawah/'],['Faham','Website pusat tuisyen','g/faham-telefon.webp','tuisyen/business.html'],['Pantai','Kad jemputan','g/kad/pantai-b.webp','kad/pantai/'],['Pandu','Website sewa kereta','g/pandu-telefon.webp','kereta/'],
+ ['Sutera Songket','Kad jemputan','g/kad/sutera-b.webp','kad/sutera/'],['Sejuk Semula','Website servis aircond','g/sejuk-telefon.webp','aircond/'],['Malam Nila','Kad jemputan','g/kad/nila-b.webp','kad/nila/'],['Periuk Besar','Website katering','g/periuk-telefon.webp?v=2','katering/'],
+];
+
 /* Katalog: tambah satu blok setiap kali satu website siap. */
 const KATALOG=[
  {nama:'Faham',jenis:'Pusat tuisyen',ringkas:'Ibu bapa susun jadual anak, yuran terus dikira.',ayat:'Ibu bapa pilih kelas terus dalam jadual mingguan. Yuran dikira serta-merta, kelas yang bertindih atau penuh tertutup sendiri, dan yuran bulanan dibayar di website.',

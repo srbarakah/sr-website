@@ -1,6 +1,17 @@
-# Landing page website bisnes
+# SR Creative.ai, studio digital
 
-Laman jualan servis buat website, dengan katalog website siap.
+- `index.html`, `utama.css`, `utama.js`: laman utama studio. Panel servis, menu dan borang dibina daripada `SERVIS` dalam `tetapan.js`; pembuka daripada `PEMBUKA`, kerja terbaru daripada `KERJA`.
+- `website/`: laman servis website perniagaan (dulu laman utama). Pautan lama seperti `/#banding` dibawa ke sini sendiri.
+- `kad/`: laman servis kad jemputan.
+
+## Tambah servis baru
+
+1. Buat folder laman servis itu, contoh `video/`.
+2. Letak harganya dalam `tetapan.js`, dan masukkan dalam `SEMUA_HARGA` supaya pengurusan mengenalinya.
+3. Tambah satu blok dalam `SERVIS`. Panel, menu, kaki laman dan borang di laman utama terus ikut.
+4. Tambah pautan "Servis lain" di kaki laman `website/` dan `kad/`.
+
+## Website perniagaan
 
 - `tetapan.js`: nama jenama, nombor WhatsApp, katalog dan harga. Ubah di sini sahaja.
 - `urus/`: pengurusan tempahan website (buka `/urus/`). `pangkalan-data.sql` untuk versi database.
