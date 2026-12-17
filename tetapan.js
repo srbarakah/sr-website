@@ -25,14 +25,13 @@ const SERVIS=[
  {id:'kad',nama:'Kad jemputan',link:'kad/',untuk:'Untuk majlis kahwin',masuk:'Tengok pakej kad',ayat:'Hantar dalam group WhatsApp je. Tetamu tekan, keluar lagu, peta dan borang RSVP. Senang nak kira berapa orang datang.',
   isi:['Ada 20 design, semua lain-lain','Siap dalam 2 hingga 3 hari bekerja'],contoh:['kad/#rekaan','Pilih design'],warna:['#5a1228','#fff3e2','#fff3e2','#5a1228'],gambar:['g/kad/raya-b.webp','g/kad/porselin-b.webp','g/kad/sutera-b.webp'],borang:'majlis',harga:()=>HARGA_KAD},
 ];
-/* Kerja dalam pembuka laman utama: [mesej yang dihantar, tulisan pautan, gambar, link] */
-const PEMBUKA=[
- ['Jemput datang majlis kami ya!','Kad Aisyah dan Danial','g/kad/taman-b.webp','kad/taman/'],
- ['Baju baru dah sampai! Tengok saiz kat sini.','Butik Sembilan','g/sembilan-telefon.webp','butik/business.html'],
- ['Majlis kami tepi pantai. Pakai selipar je tau.','Kad Suraya dan Danish','g/kad/pantai-b.webp','kad/pantai/'],
- ['Cuti sekolah ada kosong lagi. Tengok tarikh kat sini.','Homestay Baruh','g/baruh-telefon.webp?v=2','homestay/'],
- ['13 Mac ni, jangan lupa tau.','Kad Fatin dan Azlan','g/kad/sawah-b.webp','kad/sawah/'],
- ['Nak potong rambut? Booking dulu, tak payah tunggu.','Barber Kerusi Tiga','g/kerusi-telefon.webp?v=2','barber/'],
+/* Dinding contoh dalam pembuka laman utama: lima lajur, [fail dalam g/dinding (340 x 687), nama, link] */
+const DINDING=[
+ [['pantai','Kad Pantai','kad/pantai/'],['sembilan','Website butik','butik/business.html'],['nila','Kad Malam Nila','kad/nila/'],['zaitun','Kad Zaitun','kad/zaitun/']],
+ [['baruh','Website homestay','homestay/'],['taman','Kad Taman Diraja','kad/taman/'],['periuk','Website katering','katering/'],['surat','Kad Surat Cinta','kad/surat/']],
+ [['sutera','Kad Sutera Songket','kad/sutera/'],['faham','Website tuisyen','tuisyen/business.html'],['raya','Kad Bunga Raya','kad/raya/'],['satin','Kad Satin Lili','kad/satin/']],
+ [['kerusi','Website barber','barber/'],['sawah','Kad Sawah Bendang','kad/sawah/'],['porselin','Kad Porselin','kad/porselin/'],['pandu','Website sewa kereta','kereta/']],
+ [['kala','Kad Kala Lili','kad/kala/'],['sejuk','Website servis aircond','aircond/'],['emas','Kad Sutera Emas','kad/emas/'],['damask','Kad Damask','kad/damask/']],
 ];
 /* Kerja terbaru, campuran semua servis: [nama, jenis, gambar, link] */
 const KERJA=[
