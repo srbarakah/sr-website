@@ -15,9 +15,17 @@ const diam=matchMedia('(prefers-reduced-motion:reduce)').matches,NB=BAJU.length,
 let kotor=true;const G=BAJU.map(()=>({r:Array(19),d:null,s:Array(19)}));let DK=null;
 const buka=async(src,w,h)=>{const b=await(await fetch(src)).blob();let m;try{m=await createImageBitmap(b,{resizeWidth:w,resizeHeight:h,resizeQuality:'high'})}catch{m=new Image();m.src=URL.createObjectURL(b);await m.decode()}kotor=true;return m};
 const no=k=>String(k).padStart(2,'0'),ramai=(kerja,n=6)=>Promise.all(Array.from({length:n},async()=>{while(kerja.length){try{await kerja.shift()()}catch{}}}));
-async function muat(){const u=k=>BAJU.map((b,i)=>()=>buka(`g/${b.id}/${no(k)}.webp`,405,720).then(g=>G[i].r[k]=g));await ramai(u(0));await ramai([...u(18),...BAJU.map((b,i)=>()=>buka(`g/${b.id}.webp`,720,1280).then(g=>G[i].d=g)),...[9,4,13,2,6,11,15,1,3,5,7,8,10,12,14,16,17].flatMap(u)])}
-function muatDekat(i){if(DK?.i===i)return;buangDekat();const q=DK={i,f:Array(73)},id=BAJU[i].id,j=[];for(const l of[4,2,1])for(let k=0;k<73;k+=l)if(!j.includes(k))j.push(k);
- ramai(j.map(k=>async()=>{if(DK!==q)return;const g=await buka(`g/${id}/${k%2?'h'+no((k-1)/2):no(k/2)}.webp`,480,853);if(DK!==q){g.close?.();return}q.f[k]=g}),8)}
+// 1) ringan.bin: semua sudut dalam satu fail kecil, jadi rel boleh terus bergerak. 2) gambar tajam menggantikannya satu demi satu di belakang
+const RG=BAJU.map(()=>[]);let sedia=false,panas=[];const nyah=(b,w,h)=>createImageBitmap(b,{resizeWidth:w,resizeHeight:h}).catch(()=>createImageBitmap(b));
+async function ringan(){const pb=fetch('g/ringan.bin'),S=await(await fetch('g/ringan.json')).json(),r=(await pb).body.getReader(),d=new Uint8Array(S.reduce((a,b)=>a+b)),j=[];let g=0,n=0,o=0;
+ for(;;){const{done,value}=await r.read();if(done)break;d.set(value,g);g+=value.length;while(n<S.length&&o+S[n]<=g){const i=n%NB,k=Math.floor(n/NB),b=RG[i][k]=new Blob([d.slice(o,o+S[n])],{type:'image/webp'});o+=S[n++];if(k<19)j.push(nyah(b,288,512).then(m=>{if(G[i].r[k])m.close();else{G[i].r[k]=m;panas.push(m)}kotor=true}))}if(n>=19*NB&&!sedia)Promise.all(j).then(()=>sedia=true)}}
+const rehat=()=>new Promise(r=>{const f=()=>Math.abs(laju)>.002||tarik?setTimeout(f,120):r();f()});
+async function muat(){try{await ringan()}catch(e){console.warn('ringan',e)}sedia=true;const tajam=(i,k)=>async()=>{await rehat();const m=await buka(`g/${BAJU[i].id}/${no(k)}.webp`,405,720),l=G[i].r[k];G[i].r[k]=m;panas.push(m);l?.close?.()};
+ await ramai(BAJU.map((b,i)=>()=>buka(`g/${b.id}.webp`,720,1280).then(g=>{G[i].d=g;panas.push(g)})),2);const j=[];for(const k of[0,18,9,4,13,2,6,11,15,1,3,5,7,8,10,12,14,16,17])for(let i=0;i<NB;i++)j.push(tajam(i,k));await ramai(j,3)}
+function muatDekat(i){if(DK?.i===i)return;buangDekat();const q=DK={i,f:Array(73),siap:false,t:performance.now()},id=BAJU[i].id,j=[];for(const l of[4,2,1])for(let k=0;k<73;k+=l)if(!j.includes(k))j.push(k);
+ const isi=(k,g)=>{if(DK!==q){g.close?.();return}const l=q.f[k];q.f[k]=g;l?.close?.();kotor=true};
+ Promise.all(RG[i].map((b,k)=>nyah(b,288,512).then(g=>q.f[k*2]?g.close():isi(k*2,g)).catch(()=>{}))).then(()=>{if(RG[i].length===37)q.siap=true;
+ ramai(j.map(k=>async()=>{if(DK!==q)return;isi(k,await buka(`g/${id}/${k%2?'h'+no((k-1)/2):no(k/2)}.webp`,480,853))}),5).then(()=>q.siap=true)})}
 function buangDekat(){if(DK){DK.f.forEach(g=>g?.close?.());DK=null}}
 // dua bingkai jiran dicampur ikut sudut sebenar, jadi pusingan tak melompat
 const OF=BAJU.map(()=>{const c=document.createElement('canvas');c.width=480;c.height=853;return c});
@@ -33,7 +41,7 @@ const nama=$('#nb'),rel=$('#rel'),cv=$('#cv'),c=cv.getContext('2d');let D=1,W=0,
 let PN=230;const ay=BAJU.map(()=>({a:0,v:0}));
 let MT=1;function saiz(){D=Math.min(devicePixelRatio||1,2)*MT;const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*D);cv.height=Math.round(H*D);UT=null;kotor=true}
 const L=()=>W>=800,U=()=>L()?Math.min(W*.3,H*.5):W*.545,RY=()=>L()?H*.135:Math.max(66,H*.1);
-function lukis(){const a=((pos%NB)+NB)%NB,i0=Math.floor(a),i1=(i0+1)%NB,t=ss(.25,.75,a-i0),r=BAJU[i0%NB].r.map((v,k)=>Math.round(ca(v,BAJU[i1].r[k],t)));const w=`rgb(${r})`;if(w!==lukis.w){lukis.w=w;rel.style.backgroundColor=w}
+function lukis(){const pn=panas.shift();if(pn?.width){c.setTransform(1,0,0,1,0,0);c.drawImage(pn,0,0,1,1)}const a=((pos%NB)+NB)%NB,i0=Math.floor(a),i1=(i0+1)%NB,t=ss(.25,.75,a-i0),r=BAJU[i0%NB].r.map((v,k)=>Math.round(ca(v,BAJU[i1].r[k],t)));const w=`rgb(${r})`;if(w!==lukis.w){lukis.w=w;rel.style.backgroundColor=w}
  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(D,0,0,D,0,0);const u=U(),ry=RY(),hem=L()?H*.765:H*.815,fh=(hem-ry)/.885,fw=fh*.5625,rapat=L()?u*.36:W*.15,e=z*z*(3-2*z);
  // rel keluli
  const ryy=ry-e*H*.2,g=c.createLinearGradient(0,ryy-4,0,ryy+5);g.addColorStop(0,'#70697a');g.addColorStop(.3,'#fff');g.addColorStop(.55,'#b9b3c4');g.addColorStop(1,'#4d4658');c.fillStyle='#2a103822';c.fillRect(0,ryy+13,W,7);c.fillStyle=g;c.fillRect(0,ryy-4,W,9);
@@ -52,14 +60,14 @@ function tulis(T,e){if(mod==='pakai')return;const n=Math.round(pos),d=pos-n,al=(
  for(const[px,py,sy,cer,ox,oy,ww,hh,im]of T){k.setTransform(D,0,0,D,0,-y0*D);k.translate(px,py);k.rotate(sy);if(cer)k.scale(-1,1);k.drawImage(im,ox,oy,ww,hh)}k.setTransform(1,0,0,1,0,0);k.globalCompositeOperation='source-in';k.drawImage(putih,sx,0);c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=al;c.drawImage(kl,0,yy);c.restore()}
 const ty=$('#ty');
 function tunjuk(i){kini=i;UT=null;const b=BAJU[i];nama.innerHTML=b.n.map(s=>`<span>${s}</span>`).join(' ');$('#hb').textContent=rm(b.h);document.documentElement.style.setProperty('--c',b.c);$('meta[name=theme-color]').content=b.bg;$('#dx').innerHTML=`<b>${b.n.join(' ')}</b>${b.kain} ${b.x}`}
-let lt=0,ms=[],jl=false;function gelung(t){if(jl&&MT===1&&masuk&&t-lt<200){ms.push(t-lt);if(ms.length>=50){ms.sort((a,b)=>a-b);if(ms[25]>24){MT=.65;saiz()}ms=[]}}jl=kotor;const dt=Math.min(32,t-lt||16)/16;lt=t;const p0=pos;
- if(!masuk){if(G.filter(g=>g.r[0]&&g.r[18]&&g.r[9]).length===NB||t-t0>6000){masuk=true;if(diam)pos=0}}else if(!tarik){const d=sas-pos;laju=diam?0:laju*Math.pow(.8,dt)+d*.026*dt;pos+=diam?d:laju*dt;if(Math.abs(d)<.0006&&Math.abs(laju)<.0006){pos=sas;laju=0}}
+let lt=0,ms=[],jl=false;function gelung(t){if(jl&&MT===1&&masuk&&t-t0>9000&&t-lt<200){ms.push(t-lt);if(ms.length>=50){ms.sort((a,b)=>a-b);if(ms[25]>24){MT=.65;saiz()}ms=[]}}jl=kotor;const dt=Math.min(32,t-lt||16)/16;lt=t;const p0=pos;
+ if(!masuk){if(sedia||t-t0>9000){masuk=true;if(diam)pos=0}}else if(!tarik){const d=sas-pos;laju=diam?0:laju*Math.pow(.8,dt)+d*.026*dt;pos+=diam?d:laju*dt;if(Math.abs(d)<.0006&&Math.abs(laju)<.0006){pos=sas;laju=0}}
  const vv=(pos-p0)/dt;if(vv||z||kotor)kotor=true;
  let gr=false;ay.forEach((s,i)=>{s.v+=(-s.a*.035-vv*.09*(1+.15*i%2))*dt;s.v*=Math.pow(.955,dt);s.a=cl(s.a+s.v*dt*(diam?0:1),-.16,.16);if(Math.abs(s.a)>.0004||Math.abs(s.v)>.0004)gr=true});
  const tz=mod==='dekat'?1:0;if(Math.abs(z-tz)>.002){z=diam?tz:ca(z,tz,1-Math.pow(.88,dt));kotor=true}else if(z!==tz){z=tz;if(!tz){sudut=0;ls=0;buangDekat()}kotor=true}
- if(mod==='dekat'){if(auto>0){const s=Math.min(auto,1.9*dt*(.35+.65*ss(0,90,auto)));sudut+=s;auto-=s;kotor=true}else if(!tarik&&Math.abs(ls)>.02){sudut+=ls*dt;ls*=Math.pow(.94,dt);kotor=true}}
+ if(mod==='dekat'){if(auto>0&&DK&&!DK.siap&&t-DK.t<4000){}else if(auto>0){const s=Math.min(auto,1.9*dt*(.35+.65*ss(0,90,auto)));sudut+=s;auto-=s;kotor=true}else if(!tarik&&Math.abs(ls)>.02){sudut+=ls*dt;ls*=Math.pow(.94,dt);kotor=true}}
  const i=md(Math.round(pos),NB),n=Math.abs(pos-Math.round(pos));if(i!==kini)tunjuk(i);
- if((kotor||gr)&&cv.getBoundingClientRect().bottom>0){kotor=false;jl=true;lukis()}else jl=false;requestAnimationFrame(gelung)}
+ if((kotor||gr||panas.length)&&cv.getBoundingClientRect().bottom>0){kotor=false;jl=true;lukis()}else jl=false;requestAnimationFrame(gelung)}
 
 // ---- jari
 let sx=0,sy=0,sp=0,lx=0,vx=0,gerak=0,lt2=0;

@@ -40,7 +40,7 @@ if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compi
 if(gl)gl.uniform1i(U.t2,1);
 const hijau=new Float32Array(12),wr=i=>PERISA[i].w?new Float32Array(PERISA[i].w.flat()):hijau;
 
-if(gl&&window.Gerak?.boleh){FL=new Gerak.Filem(gl,'b',{maks:22,poster:[0,'b/00.webp'],sedia:()=>{FL?.gagal?batal():kotor=true}});FL.janji.catch(()=>batal())}else webp();
+if(gl&&window.Gerak?.boleh){FL=new Gerak.Filem(gl,'b',{maks:22,poster:[0,'b/00.webp'],ringan:'b-r',sedia:()=>{FL?.gagal?batal():kotor=true}});FL.janji.then(()=>Gerak.perlahan(()=>{MT=.62;ukur()}),()=>batal())}else webp();
 function batal(){if(!FL)return;FL=null;kini='';webp()}
 let MT=1;
 let dp=1,BS,BX,BY,PS,PX,PY;
@@ -107,4 +107,4 @@ function beg(){try{sessionStorage.lemak=JSON.stringify(BG)}catch{}$('bl').textCo
  $('jm').innerHTML=BG.length?`<p><span>Pos dengan ais gel</span><span>${p?rm(p):'Percuma'}</span></p><p class="t"><span>Jumlah</span><span>${rm(j+p)}</span></p>`:'';$('by').hidden=!BG.length;$('bn').textContent=''}
 $('as').onclick=()=>{BG.push({id:PERISA[ke].id});beg();pesan(PERISA[ke].nama+' masuk beg')};$('bi').onclick=e=>{const b=e.target.closest('button');if(b){BG.splice(+b.dataset.n,1);beg()}};$('bg').onclick=()=>{beg();$('d2').showModal()};$('by').onclick=()=>$('bn').textContent='Ini laman contoh, jadi bayaran belum disambungkan. Untuk kedai sebenar, FPX dan kad masuk di sini.';$('d2').onclick=e=>{if(e.target==$('d2'))$('d2').close()};
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();location.reload()});
-tulis();beg();kotak();ukur();Gerak.stabil($('pt'),ukur);Gerak.perlahan(()=>{MT=.62;ukur()});requestAnimationFrame(jalan);
+tulis();beg();kotak();ukur();Gerak.stabil($('pt'),ukur);requestAnimationFrame(jalan);

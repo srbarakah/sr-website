@@ -22,10 +22,10 @@ const R=BARIS.map(()=>({p:0,v:0,t:0,s:0,sv:0,m:'',i:0}));
 const pilih=i=>BARIS[i].isi[R[i].i],jumlah=()=>BARIS.reduce((a,_,i)=>a+pilih(i).harga,0);
 
 /* gambar dan bayang lampu flash */
-const I={};
-function muat(id,b){const n=id+(b?'-b':'');return I[n]||(I[n]=(async()=>{const q=14,[,,w,h]=L[n],z=Math.min(1,k*dpr*1.05),bl=await(await fetch(g(id,b))).blob();let im;try{im=await createImageBitmap(bl,{resizeWidth:Math.round(w*z),resizeHeight:Math.round(h*z),resizeQuality:'high'})}catch{im=new Image;im.src=URL.createObjectURL(bl);await im.decode()}const c=document.createElement('canvas'),pd=6;c.width=w/q+pd*2;c.height=h/q+pd*2;const x=c.getContext('2d');
- for(let a=0;a<12;a++){const t=a*Math.PI/6;x.globalAlpha=.16;x.drawImage(im,pd+Math.cos(t)*1.5,pd+Math.sin(t)*1.5,w/q,h/q)}x.globalAlpha=1;x.globalCompositeOperation='source-in';x.fillStyle='#23262e';x.fillRect(0,0,c.width,c.height);
- I[n].ok={im,c,q,pd};kotor=true;return I[n].ok})())}
+const I={},panas=[];
+function muat(id,b){const n=id+(b?'-b':'');return I[n]||(I[n]=(async()=>{const q=14,[,,w,h]=L[n],z=Math.min(1,k*dpr*1.05),bl=await(await fetch(g(id,b))).blob();let im;try{im=await createImageBitmap(bl,{resizeWidth:Math.round(w*z),resizeHeight:Math.round(h*z),resizeQuality:'high'})}catch{im=new Image;im.src=URL.createObjectURL(bl);await im.decode()}const c=document.createElement('canvas'),pd=6;c.width=w/q+pd*2;c.height=h/q+pd*2;const x=c.getContext('2d');const kc=document.createElement('canvas');kc.width=w/q;kc.height=h/q;kc.getContext('2d').drawImage(im,0,0,kc.width,kc.height);
+ for(let a=0;a<12;a++){const t=a*Math.PI/6;x.globalAlpha=.16;x.drawImage(kc,pd+Math.cos(t)*1.5,pd+Math.sin(t)*1.5,w/q,h/q)}x.globalAlpha=1;x.globalCompositeOperation='source-in';x.fillStyle='#23262e';x.fillRect(0,0,c.width,c.height);
+ I[n].ok={im,c,q,pd};panas.push(im);kotor=true;return I[n].ok})())}
 
 /* nombor gergasi */
 const AG=[...document.querySelectorAll('.ag')].map(e=>{e.innerHTML='<span>'+[...'0123456789'].map(n=>`<i>${n}</i>`).join('')+'</span>';return e.firstChild});let ai=0;
@@ -43,7 +43,7 @@ function ukur(){const e=$('pentas');W=e.clientWidth;H=e.clientHeight;dpr=Math.mi
  document.querySelectorAll('.ag').forEach(a=>{a.style.height='100%';a.firstChild.style.top=parseFloat(no.fontSize)*-.105+'px'});
  BR.forEach((b,i)=>{b.style.top=y0+(!i&&!lebar&&k<.25?600:BARIS[i].y)*k+'px';});$('pt').style.top=y0+1400*k+'px';$('pt').style.left=cx+'px';kotor=true}
 
-function lukis(){const x=$('cv').getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,1e5,1e5);x.setTransform(dpr,0,0,dpr,0,0);
+function lukis(){const x=$('cv').getContext('2d');x.setTransform(1,0,0,1,0,0);const pn=panas.shift();if(pn){x.drawImage(pn,0,0,1,1);if(panas.length)setTimeout(()=>kotor=true)}x.clearRect(0,0,1e5,1e5);x.setTransform(dpr,0,0,dpr,0,0);
  const f=x.createRadialGradient(0,0,0,0,0,1);f.addColorStop(0,'#1a1d2470');f.addColorStop(.6,'#1a1d2430');f.addColorStop(1,'#1a1d2400');x.save();x.translate(cx+14*k,y0+1888*k);x.scale(330*k,42*k);x.fillStyle=f;x.fillRect(-1,-1,2,2);x.restore();
  for(const lap of[0,1])for(const i of[2,1,0]){const r=R[i],B=BARIS[i].isi,n=B.length,a=Math.floor(r.p);let th=sisi*Math.PI;if(pusing)th=pusing.dari*Math.PI+Math.PI*pusing.e[i];const bl=Math.cos(th)<0,c=Math.max(.03,Math.abs(Math.cos(th)));
   for(const j of[a,a+1]){const d=j-r.p;if(Math.abs(d)>=.98)continue;const id=B[mod(j,n)].id,o=muat(id,bl).ok||I[id]?.ok;if(!o)continue;const nm=I[id+(bl?'-b':'')]?.ok?id+(bl?'-b':''):id,[X,Y,w,h]=L[nm];
@@ -51,7 +51,7 @@ function lukis(){const x=$('cv').getContext('2d');x.setTransform(1,0,0,1,0,0);x.
    if(!lap){x.globalAlpha*=.42;x.drawImage(o.c,X-500+34-o.pd*o.q,20-o.pd*o.q,w+o.pd*2*o.q,h+o.pd*2*o.q)}else x.drawImage(o.im,X-500,0,w,h);x.restore()}}}
 
 let lalu=0;
-function jalan(t){if(jl&&MT===1&&t-lalu<200){ms.push(t-lalu);if(ms.length>=50){ms.sort((a,b)=>a-b);if(ms[25]>24){MT=.65;ukur()}ms=[]}}const dt=Math.min(.032,(t-lalu)/1000||.016);lalu=t;let hidup=kotor;
+function jalan(t){if(jl&&MT===1&&t>9000&&t-lalu<200){ms.push(t-lalu);if(ms.length>=50){ms.sort((a,b)=>a-b);if(ms[25]>24){MT=.65;ukur()}ms=[]}}const dt=Math.min(.032,(t-lalu)/1000||.016);lalu=t;let hidup=kotor;
  R.forEach((r,i)=>{const p0=r.p;if(r.m=='kocok'){const u=had((t-r.mt)/r.md,0,1),e=1-Math.pow(1-u,4);r.p=r.ma+(r.t-r.ma)*e+(u<1?Math.sin(u*Math.PI)*.0:0);r.v=(r.p-p0)/dt;if(u>=1){r.m='';r.p=r.t;r.v=0;r.sv+=Math.sign(r.t-r.ma)*1.1}}
   else if(r.m!='tarik'){const a=(r.t-r.p)*190-r.v*21;r.v+=a*dt;r.p+=r.v*dt;if(Math.abs(r.t-r.p)<.0006&&Math.abs(r.v)<.004){r.p=r.t;r.v=0}}
   const mt=had(r.v*(lebar?.02:.028),-.16,.16);r.sv+=((mt-r.s)*150-r.sv*10)*dt;r.s+=r.sv*dt;
@@ -60,7 +60,7 @@ function jalan(t){if(jl&&MT===1&&t-lalu<200){ms.push(t-lalu);if(ms.length>=50){m
  if(pusing){hidup=true;let siap=true;pusing.e=pusing.e.map((_,i)=>{const u=had((t-pusing.t-i*90)/620,0,1);if(u<1)siap=false;return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2});if(siap){sisi=1-pusing.dari;pusing=null}}
  jl=hidup;if(hidup){kotor=false;lukis()}requestAnimationFrame(jalan)}
 
-const tahu=()=>{if(!sentuh){sentuh=true;$('pt').classList.add('x');BARIS.forEach(b=>b.isi.forEach(o=>muat(o.id,1)))}};
+const tahu=()=>{if(!sentuh){sentuh=true;$('pt').classList.add('x')}};
 function langkah(i,d){tahu();R[i].m='';R[i].t=Math.round(R[i].t)+d}
 function pergi(i,j){const r=R[i],n=BARIS[i].isi.length;let d=mod(j-Math.round(r.t),n);if(d>n/2)d-=n;r.m='';r.t=Math.round(r.t)+d}
 async function balik(){if(pusing)return;tahu();if(!sisi)await Promise.all(BARIS.map((_,i)=>muat(pilih(i).id,1)));if(DIAM){sisi=1-sisi;kotor=true}else pusing={t:performance.now(),dari:sisi,e:[0,0,0]};$('pu').textContent=(pusing?pusing.dari:1-sisi)?'Tengok belakang':'Tengok depan'}
@@ -102,4 +102,4 @@ $('sm').onclick=e=>{const b=e.target.closest('button');if(b)saiz([b.dataset.i])}
 
 (async()=>{L=await(await fetch('g/letak.json')).json();ukur();tulis();beg();new ResizeObserver(ukur).observe($('pentas'));document.fonts?.ready.then(ukur);
  await Promise.all(BARIS.map((_,i)=>muat(pilih(i).id)));requestAnimationFrame(jalan);
- await Promise.all(BARIS.flatMap(b=>b.isi.map(o=>muat(o.id))));if(!DIAM&&!sentuh&&scrollY<80)kocok(R.map(r=>r.i))})();
+ const semua=BARIS.flatMap(b=>b.isi.map(o=>o.id)),giliran=async(L,b)=>{await Promise.all([0,1,2].map(async()=>{while(L.length)await muat(L.shift(),b).catch(()=>{})}))};await giliran([...semua]);await new Promise(r=>{const f=()=>panas.length?setTimeout(f,40):r();f()});if(!DIAM&&!sentuh&&scrollY<80){kocok(R.map(r=>r.i));await new Promise(r=>setTimeout(r,2200))}await giliran([...semua],1)})();

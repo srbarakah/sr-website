@@ -3,28 +3,41 @@
 (()=>{
 const boleh='VideoDecoder'in window&&'EncodedVideoChunk'in window;
 class Filem{
- constructor(gl,asas,{maks=22,poster,sedia=()=>{}}={}){Object.assign(this,{gl,maks,sedia,tx:new Map,tunda:new Map,pos:Infinity,n:0,siap:0,arah:1,kosong:[],jum:0,gagal:false});if(poster)this.poster(poster);this.janji=this.mula(asas).catch(e=>{console.warn('filem',e);this.gagal=true;throw e})}
+ constructor(gl,asas,{maks=22,poster,ringan,lepas,sedia=()=>{}}={}){Object.assign(this,{gl,maks,sedia,bt:0,lb:0,guna:'',fd:0,tx:new Map,tunda:new Map,pos:Infinity,n:0,siap:0,arah:1,kosong:[],jum:0,gagal:false});if(poster)this.poster(poster);
+  /* filem ringan dahulu (kecil, siap sekejap), filem tajam menyusul di belakang */
+  if(ringan&&boleh){const a=new Filem(gl,ringan,{maks:20,sedia:()=>a.gagal||this.sedia()});this.r=a;this.tunggu=a.janji.catch(()=>{this.r=null})}
+  this.janji=this.mula(asas,lepas).catch(e=>{console.warn('filem',e);this.gagal=true;throw e})}
  tekstur(){const g=this.gl,t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);for(const[a,b]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,a,b);return t}
  async poster([i,u]){const m=new Image;m.src=u;try{await m.decode();if(this.tx.size)return;const g=this.gl,t=this.tekstur();g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,m);this.tx.set(i,t);this.sedia()}catch{}}
- async mula(asas){if(!boleh)throw Error('tiada WebCodecs');const j=await(await fetch(asas+'.json')).json();this.cfg={codec:j.codec,codedWidth:j.w,codedHeight:j.h,optimizeForLatency:true,hardwareAcceleration:'prefer-hardware'};
+ async mula(asas,lepas){if(!boleh)throw Error('tiada WebCodecs');const pj=fetch(asas+'.json').then(r=>r.json());pj.catch(()=>{});if(this.tunggu){await this.tunggu;await lepas}const pb=fetch(asas+'.bin');pb.catch(()=>{});const j=await pj;this.cfg={codec:j.codec,codedWidth:j.w,codedHeight:j.h,optimizeForLatency:true,hardwareAcceleration:'prefer-hardware'};
   if(!(await VideoDecoder.isConfigSupported(this.cfg)).supported){this.cfg.hardwareAcceleration='no-preference';if(!(await VideoDecoder.isConfigSupported(this.cfg)).supported)throw Error('codec')}
   this.gop=j.gop;this.N=j.s.length;this.o=[0];for(const s of j.s)this.o.push(this.o.at(-1)+s);this.d=new Uint8Array(this.o.at(-1));this.buka();
-  const r=(await fetch(asas+'.bin')).body.getReader();let g=0;for(;;){const{done,value}=await r.read();if(done)break;this.d.set(value,g);g+=value.length;while(this.siap<this.N&&this.o[this.siap+1]<=g)this.siap++;this.kerja()}}
+  const q=await pb;if(!q.ok)throw Error(asas+' '+q.status);const r=q.body.getReader();let g=0;for(;;){const{done,value}=await r.read();if(done)break;this.d.set(value,g);g+=value.length;while(this.siap<this.N&&this.o[this.siap+1]<=g)this.siap++;this.sedia();if(!this.r)this.kerja()}}
  buka(){this.dk=new VideoDecoder({output:f=>this.masuk(f),error:e=>{console.warn('nyahkod',e);this.pos=Infinity;this.tunda.clear();if(++this.jum<4)setTimeout(()=>{this.buka();this.kerja()},60);else{this.gagal=true;this.sedia()}}});this.dk.configure(this.cfg)}
- masuk(v){const i=Math.round(v.timestamp/1000),g=this.gl;this.tunda.delete(i);if(this.tx.has(i)||Math.abs(i-this.n)>this.maks){v.close();this.kerja();return}
+ masuk(v){const i=Math.round(v.timestamp/1000),g=this.gl;this.tunda.delete(i);if(this.tx.has(i)||Math.abs(i-this.n)>this.maks||(this.n-i)*this.arah>2){v.close();this.kerja();return}
   let t;if(this.tx.size>=this.maks){let k=-1,j=Math.abs(i-this.n);for(const a of this.tx.keys()){const b=Math.abs(a-this.n)+((a-this.n)*this.arah<0?3:0);if(b>j){j=b;k=a}}if(k<0){v.close();return}t=this.tx.get(k);this.tx.delete(k)}else t=this.tekstur();
   g.bindTexture(g.TEXTURE_2D,t);try{g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,v)}catch(e){v.close();this.gagal=true;this.sedia();return}
   v.close();this.tx.set(i,t);if(Math.abs(i-this.n)<3)this.sedia();this.kerja()}
- minta(f,arah){if(arah)this.arah=arah;this.v=Math.abs(f-(this.fl??f));this.fl=f;this.n=Math.max(0,Math.min((this.N||1)-1,Math.floor(f)));this.kerja()}
- kerja(){if(!this.dk||this.dk.state!='configured')return;const n=this.n,a=this.arah,mau=[n,n+1];for(let i=1;i<=9;i++)mau.push(a>0?n+1+i:n-i);mau.push(a>0?n-1:n+2);
+ /* had: jangan pergi melebihi bahagian yang sudah sampai; had itu sendiri bergerak licin */
+ minta(f,arah){const R=this.r,N=R?.N||this.N||1,S=Math.max(this.siap,R?R.siap:0),h=S>=N?N-1:Math.max(0,S-2);if(!this.tahan){this.bt=h;this.tahan=f>h}else if(this.bt<h){this.bt=Math.min(h,this.bt+Math.max(.15,Math.min(3,(Math.min(h,f)-this.bt)*.12)));if(this.bt>=f){this.tahan=false;this.bt=h}this.lagi()}f=Math.min(f,this.bt);
+  if(arah)this.arah=arah;this.v=Math.abs(f-(this.fl??f));this.fl=f;this.n=Math.max(0,Math.min(N-1,Math.floor(f)));
+  const n=this.n;this.ok=!R||this.siap>=Math.min(N,n+9);if(this.ok)this.kerja();if(R&&!(this.ok&&this.cukup(f))){R.minta(f,arah)}}
+ lagi(){queueMicrotask(()=>this.sedia())}
+ cukup(f){const a=Math.floor(f);return this.tx.has(a)&&(f-a<.001||this.tx.has(a+1))}
+ kerja(){if(!this.dk||this.dk.state!='configured'||this.ok===false)return;const n=this.n,a=this.arah,mau=[n,n+1];for(let i=1;i<=9;i++)mau.push(a>0?n+1+i:n-i);mau.push(a>0?n-1:n+2);
   const m=mau.find(i=>i>=0&&i<this.siap&&!this.tx.has(i)&&!this.tunda.has(i));
   if(m===undefined){if((mau.slice(0,2).some(i=>this.tunda.has(i)))&&this.dk.decodeQueueSize==0&&!this.ft)this.ft=setTimeout(()=>{this.ft=0;if(this.tunda.size&&this.dk.state=='configured'&&this.dk.decodeQueueSize==0){this.pos=Infinity;this.dk.flush().catch(()=>{}).then(()=>{this.tunda.clear();this.kerja()})}},70);return}
   if(this.dk.decodeQueueSize>5&&Math.abs(m-n)>1)return;
   const kunci=m-m%this.gop;let s=m>=this.pos&&m-this.pos<this.gop?this.pos:kunci;
   if(s==kunci&&this.tunda.size>14&&Math.abs(m-n)<2){this.dk.reset();this.dk.configure(this.cfg);this.tunda.clear()}
   const e=a>0?Math.min(m+2,this.siap-1):m;for(let i=s;i<=e;i++){this.tunda.set(i,1);this.dk.decode(new EncodedVideoChunk({type:i%this.gop?'delta':'key',timestamp:i*1000,duration:1000,data:this.d.subarray(this.o[i],this.o[i+1])}))}this.pos=e+1;if(this.dk.decodeQueueSize<4)queueMicrotask(()=>this.kerja())}
+ /* pilih filem tajam kalau bingkainya ada, kalau tidak filem ringan; pertukaran dipudarkan */
+ dapat(f){f=Math.min(f,this.bt);const R=this.r;if(!R)return this.dua(f);const p=this.cukup(f),a=Math.floor(f);this.lb=p?this.lb+1:0;
+  if(p&&(this.guna!='r'||this.lb>3)){if(this.guna=='r'&&R.tx.has(a))this.fd=performance.now();this.guna='t';const k=(performance.now()-this.fd)/220;if(k<1&&this.v<.05&&R.tx.has(a)){this.lagi();return[R.tx.get(a),this.tx.get(a),k]}return this.dua(f)}
+  if(R.tx.has(a)||R.tx.has(a+1)){this.guna='r';if(p)this.lagi();return R.dua(f,this.v)}
+  const d=m=>{let k=1e9;for(const i of m.keys())k=Math.min(k,Math.abs(i-f));return k};return d(this.tx)<=d(R.tx)?this.dua(f):R.dua(f,this.v)}
  /* dua tekstur berjiran dan nisbah adunan */
- dapat(f){const a=Math.floor(f),b=a+1;if(this.tx.has(a)){const t=this.tx.get(a);if(!(this.tx.has(b)&&f>a))return[t,t,0];/* hampir berhenti: kembali kepada satu bingkai yang tajam */const m=f-a,k=Math.min(1,(this.v||0)/.05);return[t,this.tx.get(b),m*k+(m<.5?0:1)*(1-k)]}if(this.tx.has(b))return[this.tx.get(b),this.tx.get(b),0];let k=null;for(const i of this.tx.keys())if(k===null||Math.abs(i-f)<Math.abs(k-f))k=i;return k===null?null:[this.tx.get(k),this.tx.get(k),0]}
+ dua(f,v=this.v){const a=Math.floor(f),b=a+1;if(this.tx.has(a)){const t=this.tx.get(a);if(!(this.tx.has(b)&&f>a))return[t,t,0];/* hampir berhenti: kembali kepada satu bingkai yang tajam */const m=f-a,k=Math.min(1,(v||0)/.05);return[t,this.tx.get(b),m*k+(m<.5?0:1)*(1-k)]}if(this.tx.has(b))return[this.tx.get(b),this.tx.get(b),0];let k=null;for(const i of this.tx.keys())if(k===null||Math.abs(i-f)<Math.abs(k-f))k=i;return k===null?null:[this.tx.get(k),this.tx.get(k),0]}
 }
 /* Layar: lukis satu segi empat filem dengan lapisan warna pilihan yang terbuka dalam bulatan */
 class Layar{

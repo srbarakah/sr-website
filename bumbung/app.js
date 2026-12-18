@@ -16,7 +16,9 @@ let W,H,C,lebar,f=0,tuju=0,kotor=true,warna='merah',dulu=null,tw=0,folder='';
 /* filem licin (gerak.js). Kalau telefon tidak menyokongnya, guna bingkai webp seperti biasa */
 let LY=null,FL=null,MT=1;try{if(window.Gerak?.boleh)LY=new Gerak.Layar($('cv'))}catch{}
 function jatuh(){if(!LY)return;LY=FL=null;const a=$('cv'),b=a.cloneNode();a.replaceWith(b);folder='';ukur()}
-function filem(){FL=new Gerak.Filem(LY.gl,folder,{maks:lebar?20:24,poster:[0,`${folder}/000.webp`],sedia:()=>{FL?.gagal?jatuh():kotor=true}});FL.janji.catch(jatuh)}
+function filem(){FL=new Gerak.Filem(LY.gl,folder,{maks:lebar?20:24,poster:[0,`${folder}/000.webp`],ringan:folder+'-r',sedia:()=>{FL?.gagal?jatuh():kotor=true}});const F=FL;FL.janji.then(()=>F===FL&&hangat(),jatuh)}
+/* gambar warna lain dibuka satu demi satu selepas filem siap, supaya tak berebut masa mula-mula buka */
+let hg=0;async function hangat(){Gerak.perlahan(()=>{MT=.62;ukur()});if(hg)return;hg=1;for(const w of WARNA){await new Promise(r=>setTimeout(r,700));lapis(w[0])}}
 /* bingkai: muat jarang dahulu, kemudian rapat */
 let B=[],cache=new Map,giliran=0;const LAP={};
 function mulaMuat(){const g=++giliran;B=[];cache.forEach(b=>b.close?.());cache.clear();const s=new Set([0,47,94,141]);for(const l of[12,6,3,2,1])for(let i=0;i<N;i+=l)s.add(i);const q=[...s];let k=0;
@@ -78,4 +80,4 @@ $('bi').onclick=e=>{const b=e.target.closest('button');if(b){BG.splice(+b.datase
 document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target==d)d.close()});
 
 $('sm').innerHTML=Object.entries(BARANG).map(([id,o])=>`<li><button data-i="${id}"><span><img src="${gmb(id,warna)}" alt="" loading="lazy"></span><b>${o.nama}</b>${rm(o.harga)}</button></li>`).join('');$('sm').onclick=e=>{const b=e.target.closest('button');if(b)saiz(b.dataset.i)};
-tulisWarna();beg();ukur();Gerak.stabil($('pt'),ukur);Gerak.perlahan(()=>{MT=.62;ukur()});requestAnimationFrame(jalan);document.fonts?.ready.then(ukur);addEventListener('load',()=>setTimeout(()=>WARNA.forEach(w=>lapis(w[0])),2500));
+tulisWarna();beg();ukur();Gerak.stabil($('pt'),ukur);requestAnimationFrame(jalan);document.fonts?.ready.then(ukur);if(!LY)addEventListener('load',()=>setTimeout(hangat,4000));
