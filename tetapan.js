@@ -26,12 +26,15 @@ const SERVIS=[
 const DINDING=[
  [['pantai','Kad Pantai','kad/pantai/'],['sidai','Website pakaian','sidai/'],['nila','Kad Malam Nila','kad/nila/'],['zaitun','Kad Zaitun','kad/zaitun/']],
  [['talam','Website restoran','restoran/'],['taman','Kad Taman Diraja','kad/taman/'],['periuk','Website katering','katering/'],['surat','Kad Surat Cinta','kad/surat/']],
- [['sutera','Kad Sutera Songket','kad/sutera/'],['faham','Website tuisyen','tuisyen/business.html'],['raya','Kad Bunga Raya','kad/raya/'],['satin','Kad Satin Lili','kad/satin/']],
+ [['sutera','Kad Sutera Songket','kad/sutera/'],['padan','Website streetwear','padan/'],['raya','Kad Bunga Raya','kad/raya/'],['satin','Kad Satin Lili','kad/satin/']],
  [['kerusi','Website barber','barber/'],['sawah','Kad Sawah Bendang','kad/sawah/'],['porselin','Kad Porselin','kad/porselin/'],['pandu','Website sewa kereta','kereta/']],
  [['kala','Kad Kala Lili','kad/kala/'],['baruh','Website homestay','homestay/'],['larut','Website minyak wangi','wangi/'],['damask','Kad Damask','kad/damask/']],
 ];
 /* Katalog: tambah satu blok setiap kali satu website siap. */
 const KATALOG=[
+ {nama:'Padan',jenis:'Streetwear dan kasut',ringkas:'Campur baju, seluar dan kasut.',ayat:'Pelanggan leret baju, seluar dan kasut satu-satu sampai kena. Harga satu set terus berubah di belakang baju, dan semuanya boleh dipusing untuk tengok belakang.',
+  ada:['80 padanan daripada 13 barang','Pusing depan dan belakang','Hantar padanan pada kawan','Saiz, stok dan beg'],
+  komputer:'g/padan-desktop.webp',telefon:'g/padan-telefon.webp',link:'padan/'},
  {nama:'Sidai',jenis:'Butik',ringkas:'Leret rel, baju berpusing masuk.',ayat:'Baju bergantung pada rel macam dalam butik. Pelanggan leret, pusing untuk tengok belakang, tengok model memakainya, kemudian pilih saiz dan masukkan ke beg.',
   ada:['Rel baju yang bergerak ikut jari','Pusing baju depan dan belakang','Tengok baju dipakai model','Saiz, stok dan beg'],
   komputer:'g/sidai-desktop.webp',telefon:'g/sidai-telefon.webp',link:'sidai/'},

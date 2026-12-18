@@ -75,3 +75,5 @@ Muat naik fail bernama `lagu.mp3` ke dalam folder kad itu (contoh `kad/taman/lag
 `wangi/` (Larut) ialah contoh premium. Harga, wangian dan ayat di atas `app.js`. `kain.mp4` filem pembuka (kain songket ditarik), `d/` 121 bingkai kamera masuk dekat yang dikawal skrol, `w/` botol, bahan dan kotak 1152 x 2048. Botol dalam tiga gambar berada pada kedudukan yang sama, jadi ukiran nama kena pada tempatnya.
 
 `sidai/` ialah contoh rel baju. Baju, harga, stok dan warna latar di atas `app.js`. `g/<id>/00-36.webp` pusingan 0 hingga 180 darjah (setiap 5 darjah, lut sinar), `g/<id>.webp` gambar depan, `g/m-<id>.webp` model. Bingkai dibuat dengan `aset/sidai.py` daripada video berlatar hijau.
+
+`padan/` ialah contoh padan baju, seluar dan kasut. Barang, harga, saiz habis dan set pilihan di atas `app.js`. Gambar dibuat dengan `aset/padan.py` (depan `<id>.webp`, belakang `<id>-b.webp`, kedudukan `letak.json`). Pautan `?p=nila.kargo.petak` membuka padanan itu terus.
