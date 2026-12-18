@@ -10,18 +10,22 @@ const diam=matchMedia('(prefers-reduced-motion:reduce)').matches,telefon=/Mobi/.
 // ---- filem: kamera masuk dekat, dikawal skrol
 const N=121,blob=Array(N),bm=new Map(),sib=new Set();let fk=0,kotor=true;
 const gilir=[0,N-1];for(const s of[16,8,4,2,1])for(let i=0;i<N;i+=s)if(!gilir.includes(i))gilir.push(i);
+let LY=null,FL=null;try{if(window.Gerak?.boleh)LY=new Gerak.Layar(document.querySelector('#fl'))}catch{}
+function jatuh(){if(!LY)return;LY=FL=null;const b=fl.cloneNode();fl.replaceWith(b);fl=b;c=b.getContext('2d');kotor=true;muat();muat()}
+if(LY){FL=new Gerak.Filem(LY.gl,'d',{maks:22,poster:[0,'d/000.webp'],sedia:()=>{FL?.gagal?jatuh():kotor=true}});FL.janji.catch(jatuh)}
 async function muat(){while(gilir.length){const i=gilir.shift();try{const r=await fetch(`d/${String(i).padStart(3,'0')}.webp`);if(r.ok){blob[i]=await r.blob();if(Math.abs(i-fk)<10)nyah(i);kotor=true}}catch{}}}
 async function nyah(i){if(!blob[i]||bm.has(i)||sib.has(i))return;sib.add(i);try{bm.set(i,await createImageBitmap(blob[i]));kotor=true}catch{}sib.delete(i)}
 function ambil(f){fk=f;const a=Math.round(f);for(let d=0;d<9;d++){nyah(a+d);nyah(a-d)}for(const[k,b]of bm)if(Math.abs(k-a)>14&&bm.size>1){b.close();bm.delete(k)}let j=null;for(const k of bm.keys())if(j===null||Math.abs(k-f)<Math.abs(j-f))j=k;
  if(j===null||Math.abs(j-a)>2){let n=-1;for(let i=0;i<N;i++)if(blob[i]&&(n<0||Math.abs(i-a)<Math.abs(n-a)))n=i;if(n>=0)nyah(n)}return j===null?null:bm.get(j)}
 
-const mula=$('#mula'),isi=$('#isi'),fl=$('#fl'),c=fl.getContext('2d'),kn=$('#kn'),kt=$$('.kt'),art=$$('#isi article');
+let fl=$('#fl'),c=LY?null:fl.getContext('2d');
+const mula=$('#mula'),isi=$('#isi'),kn=$('#kn'),kt=$$('.kt'),art=$$('#isi article');
 let D=1,W=0,Hh=0,pr=0,ps=0,qs=0,kk=0,lw=innerWidth,kainHabis=false;
-function lukis(p){const A=ambil(ss(0,1,cl((p-.06)/.8))*(N-1));if(!A)return;const l=L()?W*.44:0,w=W-l,S=Math.max(w/A.width,Hh/A.height),dw=A.width*S,dh=A.height*S;c.fillStyle=KAYU;c.fillRect(0,0,W,Hh);c.save();c.beginPath();c.rect(l,0,w,Hh);c.clip();c.drawImage(A,l+(w-dw)/2,(Hh-dh)/2,dw,dh);c.restore()}
-function habisKain(){if(kainHabis)return;kainHabis=true;const s=()=>bm.size?kn.classList.add('hb'):setTimeout(s,60);s()}
+let fp=0;function lukis(p){if(LY){const f=ss(0,1,cl((p-.06)/.8))*(N-1);FL.minta(f,f>=fp?1:-1);fp=f;const t=FL.dapat(f);if(!t)return;const l=L()?W*.44:0,w=W-l,S=Math.max(w/900,Hh/1600),dw=900*S,dh=1600*S;LY.lukis({w:W,h:Hh,t,kotak:[l+(w-dw)/2,(Hh-dh)/2,dw,dh],latar:[.047,.027,.02],kiri:l});return}const A=ambil(ss(0,1,cl((p-.06)/.8))*(N-1));if(!A)return;const l=L()?W*.44:0,w=W-l,S=Math.max(w/A.width,Hh/A.height),dw=A.width*S,dh=A.height*S;c.fillStyle=KAYU;c.fillRect(0,0,W,Hh);c.save();c.beginPath();c.rect(l,0,w,Hh);c.clip();c.drawImage(A,l+(w-dw)/2,(Hh-dh)/2,dw,dh);c.restore()}
+function habisKain(){if(kainHabis)return;kainHabis=true;const s=()=>(bm.size||FL?.tx.size)?kn.classList.add('hb'):setTimeout(s,60);s()}
 kn.addEventListener('ended',habisKain);kn.addEventListener('error',habisKain);
 if(diam||scrollY>60)habisKain();else{const q=kn.play();q&&q.catch(()=>{addEventListener('pointerdown',()=>kn.play().catch(habisKain),{once:true});setTimeout(()=>kn.paused&&habisKain(),2500)})}
-function bahan(p){art.forEach((e,i)=>{const a=i/3,b=(i+1)/3,m=i?ss(a-.05,a+.05,p):1,t=cl((p-a)/(b-a));e.style.opacity=m;e.style.visibility=m>0&&(i===2||p<b+.06)?'visible':'hidden';const im=e.firstElementChild,terang=.42+.66*ss(-.05,.42,t);im.style.filter=`brightness(${terang.toFixed(3)})`;im.style.transform=`scale(${(1.1-.08*t).toFixed(4)})`;const d=e.lastElementChild;d.style.opacity=(i?ss(.14,.34,t):ss(-.1,.16,t))*(i<2?1-ss(.8,.93,t):1)})}
+function bahan(p){art.forEach((e,i)=>{const a=i/3,b=(i+1)/3,m=i?ss(a-.05,a+.05,p):1,t=cl((p-a)/(b-a));e.style.opacity=m;e.style.visibility=m>0&&(i===2||p<b+.06)?'visible':'hidden';const im=e.firstElementChild,terang=.42+.66*ss(-.05,.42,t);im.style.opacity=terang.toFixed(3);im.style.transform=`scale(${(1.1-.08*t).toFixed(4)})`;const d=e.lastElementChild;d.style.opacity=(i?ss(.14,.34,t):ss(-.1,.16,t))*(i<2?1-ss(.8,.93,t):1)})}
 
 // ---- pilihan
 const P={w:'gaharu',nama:'',fon:0,saiz:0,kad:''};let lk=0;
@@ -82,12 +86,12 @@ function denting(f){if(!ac||!on)return;const t=ac.currentTime;for(const[m,v,d]of
 $('#bunyi').addEventListener('click',()=>{if(!ac)siap();on=!on;ac.resume();gm.gain.setTargetAtTime(on?.75:0,ac.currentTime,.5);$('#bunyi').setAttribute('aria-pressed',on);if(on)denting(294)});document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():on&&ac.resume()});
 
 // ---- gelung
-function saiz(){D=Math.min(devicePixelRatio||1,2);const r=$('#mula .pt').getBoundingClientRect();W=fl.width=Math.round(r.width*D);Hh=fl.height=Math.round(r.height*D);kotor=true}
+let MT=1;function saiz(){D=Math.min(devicePixelRatio||1,2);const r=$('#mula .pt').getBoundingClientRect();W=fl.width=Math.round(r.width*D*(LY?MT:1));Hh=fl.height=Math.round(r.height*D*(LY?MT:1));kotor=true}
 new ResizeObserver(()=>{const r=st.getBoundingClientRect(),a=Math.round(r.width*D),b=Math.round(r.height*D);if(a!==pn.width||b!==pn.height){pn.width=a;pn.height=b;kotorP=true;lukisP()}}).observe(st);
 addEventListener('resize',()=>{if(innerWidth!==lw||!telefon){lw=innerWidth;saiz()}});
-let bg=-1;function gelung(){const r=mula.getBoundingClientRect(),q=isi.getBoundingClientRect(),s=st.getBoundingClientRect();pr=cl(-r.top/(r.height-innerHeight));const d=pr-ps;ps=diam||Math.abs(d)<.00005?pr:ps+d*.11;if(pr>.02)habisKain();
+let bg=-1,wk=0;function gelung(t){const dt=Math.min(.05,(t-wk)/1000||.016);wk=t;const r=mula.getBoundingClientRect(),q=isi.getBoundingClientRect(),s=st.getBoundingClientRect();pr=cl(-r.top/(r.height-innerHeight));const d=pr-ps;ps=diam||Math.abs(d)<.00005?pr:ps+d*(1-Math.exp(-dt*9));if(pr>.02)habisKain();
  if(r.bottom>0){const k=ps<.1?0:ps>.62?1:-1;if(k!==kk){kk=k;kt.forEach(e=>{const o=+e.dataset.k===k;e.classList.toggle('on',o);e.inert=!o})}if(kotor||Math.abs(d)>.00005){kotor=false;lukis(ps)}}
- if(q.top<innerHeight&&q.bottom>0){const t=cl(-q.top/(q.height-innerHeight));qs=diam?t:ca(qs,t,.12);if(Math.abs(qs-bg)>.0003){bg=qs;bahan(qs)}}
+ if(q.top<innerHeight&&q.bottom>0){const t=cl(-q.top/(q.height-innerHeight));qs=diam?t:ca(qs,t,1-Math.exp(-dt*9));if(Math.abs(qs-bg)>.0003){bg=qs;bahan(qs)}}
  document.body.classList.toggle('dlm',lk>0&&s.top<80&&s.bottom>120);if(s.top<innerHeight&&s.bottom>0)lukisP();requestAnimationFrame(gelung)}
 try{Object.assign(P,JSON.parse(sessionStorage.larut2||'{}'))}catch{}const qn=new URLSearchParams(location.search).get('nama');if(qn)P.nama=qn.slice(0,12);if(!WANGI[P.w])P.w='gaharu';if(!SAIZ[P.saiz])P.saiz=0;nm.value=P.nama;kd.value=P.kad;
-kt.forEach(e=>e.inert=e.dataset.k!=='0');segar();pergi(0,false);bahan(0);saiz();K={...kamera()};Promise.all(['Cor','Allura','BodoniI'].map(f=>document.fonts.load(`40px ${f}`))).then(()=>kotorP=true);for(let i=0;i<4;i++)muat();requestAnimationFrame(gelung);
+kt.forEach(e=>e.inert=e.dataset.k!=='0');segar();pergi(0,false);bahan(0);saiz();K={...kamera()};Promise.all(['Cor','Allura','BodoniI'].map(f=>document.fonts.load(`40px ${f}`))).then(()=>kotorP=true);if(!LY)for(let i=0;i<4;i++)muat();Gerak.perlahan(()=>{MT=.62;saiz()});requestAnimationFrame(gelung);

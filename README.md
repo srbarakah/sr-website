@@ -74,10 +74,12 @@ Muat naik fail bernama `lagu.mp3` ke dalam folder kad itu (contoh `kad/taman/lag
 
 `wangi/` (Larut) ialah contoh premium. Harga, wangian dan ayat di atas `app.js`. `kain.mp4` filem pembuka (kain songket ditarik), `d/` 121 bingkai kamera masuk dekat yang dikawal skrol, `w/` botol, bahan dan kotak 1152 x 2048. Botol dalam tiga gambar berada pada kedudukan yang sama, jadi ukiran nama kena pada tempatnya.
 
-`sidai/` ialah contoh rel baju. Baju, harga, stok dan warna latar di atas `app.js`. `g/<id>/00-36.webp` pusingan 0 hingga 180 darjah (setiap 5 darjah, lut sinar), `g/<id>.webp` gambar depan, `g/m-<id>.webp` model. Bingkai dibuat dengan `aset/sidai.py` daripada video berlatar hijau.
+`sidai/` ialah contoh rel baju. Baju, harga, stok dan warna latar di atas `app.js`. `g/<id>/00-36.webp` pusingan 0 hingga 180 darjah (setiap 5 darjah, lut sinar), `g/<id>.webp` `g/<id>/h00-h35.webp` bingkai separuh langkah, `g/<id>.webp` gambar depan, `g/m-<id>.webp` model. Bingkai dibuat dengan `aset/sidai.py` daripada video berlatar hijau.
 
 `padan/` ialah contoh padan baju, seluar dan kasut. Barang, harga, saiz habis dan set pilihan di atas `app.js`. Gambar dibuat dengan `aset/padan.py` (depan `<id>.webp`, belakang `<id>-b.webp`, kedudukan `letak.json`). Pautan `?p=nila.kargo.petak` membuka padanan itu terus.
 
 `bumbung/` ialah contoh kamera terbang ikut skrol. Barang, warna, saiz habis dan kedudukan tanda di atas `app.js`. Bingkai `t/` (telefon), `d/` (komputer) dan `w-<warna>.webp` dibuat dengan `aset/bumbung.py` daripada tiga video.
 
 `coklat/` ialah contoh Lemak. Perisa, ayat, harga dan warna di atas `app.js`; warna perisa dibuat oleh shader WebGL daripada satu set bingkai hijau. Bingkai `b/` (tuang), `p/` (patah) dan `g/` dibuat dengan `aset/lemak.py`.
+
+`gerak.js` ialah enjin gerakan untuk `bumbung/`, `coklat/` dan `wangi/`: video (`.bin` dengan `.json`) dibuka oleh cip video telefon dan dua bingkai jiran dicampur ikut skrol. Telefon lama tanpa sokongan guna gambar `.webp` seperti dulu. Fail video dibuat dengan `aset/filem.sh`.
