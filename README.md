@@ -13,6 +13,8 @@
 
 ## Website perniagaan
 
+`restoran/` (Talam) ialah contoh interaktif: meja berpusing. Lauk, harga dan air di atas `app.js`; gambar pinggan 800 x 800 lut sinar, nama fail sama dengan `id`.
+
 - `tetapan.js`: nama jenama, nombor WhatsApp, katalog dan harga. Ubah di sini sahaja.
 - `urus/`: pengurusan tempahan website (buka `/urus/`). `pangkalan-data.sql` untuk versi database.
 - `kereta/`: website pertama dalam katalog (Pandu, versi demo). Gambar Pexels: 14788933, 5365875, 14724241, 9544521, 33145484, 37098546, 18240251.

@@ -25,13 +25,16 @@ const SERVIS=[
 /* Dinding contoh dalam pembuka laman utama: lima lajur, [fail dalam g/dinding (340 x 687), nama, link] */
 const DINDING=[
  [['pantai','Kad Pantai','kad/pantai/'],['sembilan','Website butik','butik/business.html'],['nila','Kad Malam Nila','kad/nila/'],['zaitun','Kad Zaitun','kad/zaitun/']],
- [['baruh','Website homestay','homestay/'],['taman','Kad Taman Diraja','kad/taman/'],['periuk','Website katering','katering/'],['surat','Kad Surat Cinta','kad/surat/']],
+ [['talam','Website restoran','restoran/'],['taman','Kad Taman Diraja','kad/taman/'],['periuk','Website katering','katering/'],['surat','Kad Surat Cinta','kad/surat/']],
  [['sutera','Kad Sutera Songket','kad/sutera/'],['faham','Website tuisyen','tuisyen/business.html'],['raya','Kad Bunga Raya','kad/raya/'],['satin','Kad Satin Lili','kad/satin/']],
  [['kerusi','Website barber','barber/'],['sawah','Kad Sawah Bendang','kad/sawah/'],['porselin','Kad Porselin','kad/porselin/'],['pandu','Website sewa kereta','kereta/']],
- [['kala','Kad Kala Lili','kad/kala/'],['sejuk','Website servis aircond','aircond/'],['emas','Kad Sutera Emas','kad/emas/'],['damask','Kad Damask','kad/damask/']],
+ [['kala','Kad Kala Lili','kad/kala/'],['baruh','Website homestay','homestay/'],['emas','Kad Sutera Emas','kad/emas/'],['damask','Kad Damask','kad/damask/']],
 ];
 /* Katalog: tambah satu blok setiap kali satu website siap. */
 const KATALOG=[
+ {nama:'Talam',jenis:'Restoran',ringkas:'Pusing meja, pilih lauk, terus pesan.',ayat:'Lauk disusun atas meja bulat. Pelanggan leret untuk pusing, tekan untuk tengok dekat, kemudian terus pesan dari meja.',
+  ada:['Meja yang berpusing ikut jari','Tengok setiap lauk dari dekat','Pesan ikut nombor meja atau bungkus','Tempah meja'],
+  komputer:'g/talam-desktop.webp',telefon:'g/talam-telefon.webp',link:'restoran/'},
  {nama:'Faham',jenis:'Pusat tuisyen',ringkas:'Ibu bapa susun jadual anak, yuran terus dikira.',ayat:'Ibu bapa pilih kelas terus dalam jadual mingguan. Yuran dikira serta-merta, kelas yang bertindih atau penuh tertutup sendiri, dan yuran bulanan dibayar di website.',
   ada:['Jadual mingguan yang boleh dipilih','Yuran ikut subjek dan potongan adik','Yuran bulanan dan resit online','Kehadiran, yuran tertunggak dan belanja'],
   komputer:'g/faham-desktop.webp',telefon:'g/faham-telefon.webp',link:'tuisyen/business.html',pakej:3,urus:'tuisyen/urus.html?p=business'},
