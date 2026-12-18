@@ -1,17 +1,38 @@
 <!DOCTYPE html>
-<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Larut, minyak wangi dengan nama kau</title><meta name="description" content="Taip nama, nyalakan lampu, dan tengok botol kau dibuka."><meta name="robots" content="noindex"><meta name="theme-color" content="#050203"><link rel="preload" href="../f/belleza.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="data:,"><link rel="stylesheet" href="gaya.css?v=1"></head><body>
-<header><a class="nm" href="#mula">Larut</a><button id="bunyi" aria-pressed="false">Hidupkan bunyi</button></header>
-<main id="mula"><div class="pt" id="pt">
- <div id="lt" aria-hidden="true"></div>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Larut, minyak wangi gaharu siap ukir nama</title><meta name="description" content="Minyak wangi gaharu dengan nama awak diukir pada botol. Dari RM149, siap dalam 3 hari."><meta name="robots" content="noindex"><meta name="theme-color" content="#050203"><link rel="preload" href="../f/belleza.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="data:,"><link rel="stylesheet" href="gaya.css?v=3"></head><body>
+<a class="langkau" href="#tempah">Terus ke tempahan</a>
+<header id="kp"><a class="nm" href="#mula">Larut</a><button id="bunyi" aria-pressed="false">Bunyi</button><a class="tb" href="#tempah">Tempah</a></header>
+<main>
+<section id="mula" aria-label="Botol Larut"><div class="pt" id="pt">
+ <div class="lt" id="lt" aria-hidden="true"></div>
  <canvas id="fl" role="img" aria-label="Botol minyak wangi kaca dengan penutup kayu gaharu"></canvas>
  <canvas id="hb" aria-hidden="true"></canvas>
  <div class="sn" aria-hidden="true"></div>
- <div class="kt" data-k="0"><form id="bn"><label for="nama">Siapa nama kau?</label><div class="br"><input id="nama" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Taip sini"><button>Nyalakan lampu</button></div></form></div>
- <div class="kt" data-k="1"><h1 id="tj">Ni botol kau.</h1><p>Nama diukir terus pada kaca. Sebiji je ada macam ni.</p></div>
- <div class="kt" data-k="2"><h2>Kami buka sekejap.</h2><p>Dalam ni ada tiga benda je.</p></div>
- <div class="kt" data-k="3"><h2 id="bt">Nak kenal yang mana?</h2><p id="bx" aria-live="polite">Tekan satu. Lampu pun ikut tukar.</p><div class="bu" id="bu"><button data-b="gaharu" aria-pressed="false">Gaharu</button><button data-b="mawar" aria-pressed="false">Mawar</button><button data-b="amber" aria-pressed="false">Amber</button></div></div>
- <div class="kt" data-k="4"><h2 id="sh">Simpan botol kau.</h2><p>Lepas tu hantar pada orang yang patut belikan.</p><div class="br"><button id="sp" type="button">Simpan gambar</button><button id="tk" class="lg" type="button">Tukar nama</button></div></div>
- <div class="sk" id="sk" aria-hidden="true"><i></i></div>
-</div></main>
-<footer><p>Larut ialah jenama rekaan untuk menunjukkan kerja SR Creative.ai. Gambar dan filem dijana.</p><a href="../website/">Kembali ke SR Creative.ai</a></footer>
-<script src="app.js?v=1"></script></body></html>
+ <div class="kt on" data-k="0"><h1>Minyak wangi gaharu, siap ukir nama awak.</h1><p>Dari RM149. Siap dalam 3 hari.</p><div class="br"><a class="ub" href="#tempah">Tempah botol</a><button class="lg" id="dalam" type="button">Tengok isi dalam</button></div></div>
+ <div class="kt" data-k="2"><h2>Penutupnya kayu gaharu betul.</h2><p>Dipotong satu-satu, jadi tak ada dua botol yang sama.</p></div>
+ <div class="kt" data-k="3"><h2 id="bt">Dalam ni ada tiga bau.</h2><p id="bx" aria-live="polite">Tekan satu untuk tengok dekat.</p><div class="bu" id="bu"><button data-b="gaharu" aria-pressed="false">Gaharu</button><button data-b="mawar" aria-pressed="false">Mawar</button><button data-b="amber" aria-pressed="false">Amber</button></div></div>
+</div></section>
+<section id="titik"><div class="pt"><canvas id="ft" role="img" aria-label="Setitik minyak wangi jatuh ke pergelangan tangan"></canvas><div class="sn" aria-hidden="true"></div><div class="tt"><h2>Setitik pun dah cukup.</h2><p>Minyak pati, tak ada alkohol. Letak di pergelangan tangan dan jangan gosok.</p></div></div></section>
+<section id="jam" aria-labelledby="jh"><div class="jl" aria-hidden="true"><i data-n="gaharu"></i><i data-n="amber"></i><i data-n="mawar"></i><b id="pagi"></b></div><div class="jb">
+ <h2 id="jh">Pakai malam ni, esok pagi ada lagi.</h2>
+ <div class="jw"><output id="jt" for="jr">8.00 malam</output><p id="jx"></p></div>
+ <div class="jr"><input id="jr" type="range" min="0" max="720" step="5" value="0" aria-label="Masa selepas pakai"><div class="jk" aria-hidden="true"><span>8 malam</span><span>Tengah malam</span><span>8 pagi</span></div></div>
+</div></section>
+<section id="tempah" aria-labelledby="th"><div class="ps" id="ps"><canvas id="pn" role="img" aria-label="Pratonton botol"></canvas><p class="hg" aria-live="polite"><span id="hs"></span><b id="hh"></b></p></div>
+<form id="bo" class="bo" autocomplete="off"><h2 id="th">Buat botol awak.</h2>
+ <fieldset data-s="botol"><legend>Pilih botol</legend><div class="jn" id="jn"></div></fieldset>
+ <fieldset data-s="botol"><legend>Nama pada kaca</legend><input id="nama" class="tx" maxlength="12" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Contoh: Aisyah" aria-describedby="nn"><p class="nt" id="nn">Paling panjang 12 huruf. Ukir nama percuma.</p><div class="fn" id="fn"></div></fieldset>
+ <fieldset data-s="botol"><legend>Saiz</legend><div class="sz" id="sz"></div></fieldset>
+ <fieldset data-s="kotak"><legend>Nak hadiahkan?</legend><label class="ck"><input type="checkbox" id="ko"><span>Tambah kotak kayu dan kad, RM45</span></label><div id="kd" hidden><label class="lb" for="kad">Tulis pada kad</label><textarea id="kad" class="tx" rows="3" maxlength="90" placeholder="Selamat hari lahir. Maaf lambat sehari."></textarea></div></fieldset>
+ <div class="ak"><button class="ub" id="hantar">Pesan di WhatsApp</button><button class="lg" type="button" id="sp">Simpan gambar</button></div>
+</form></section>
+<section id="soalan"><h2>Sebelum awak pesan</h2>
+ <details><summary>Berapa lama nak siap?</summary><p>Tiga hari bekerja untuk ukir nama, kemudian kami pos. Semenanjung biasanya sampai esok atau lusa.</p></details>
+ <details><summary>Kalau salah eja nama?</summary><p>Kami hantar gambar ukiran dulu sebelum pos. Kalau silap kami, kami ukir botol baru.</p></details>
+ <details><summary>Tahan berapa jam?</summary><p>Lapan hingga dua belas jam pada kulit. Pada baju biasanya lebih lama.</p></details>
+ <details><summary>Boleh cuba bau dulu?</summary><p>Boleh. Botol cuba 2 ml berharga RM15, dan RM15 tu ditolak bila awak beli botol penuh.</p></details>
+</section>
+</main>
+<footer><p>Larut ialah kedai rekaan untuk menunjukkan kerja SR Creative.ai. Gambar dan filem dijana.</p><a href="../website/">Kembali ke SR Creative.ai</a></footer>
+<dialog id="dp" aria-labelledby="dh"><form method="dialog"><h2 id="dh">Pesanan siap ditulis.</h2><p>Dalam kedai sebenar, mesej ni terus masuk WhatsApp penjual. Ini contoh, jadi tak ada apa yang dihantar.</p><pre id="dm"></pre><button class="ub">Tutup</button></form></dialog>
+<script src="app.js?v=3"></script></body></html>
