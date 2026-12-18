@@ -79,3 +79,5 @@ Muat naik fail bernama `lagu.mp3` ke dalam folder kad itu (contoh `kad/taman/lag
 `padan/` ialah contoh padan baju, seluar dan kasut. Barang, harga, saiz habis dan set pilihan di atas `app.js`. Gambar dibuat dengan `aset/padan.py` (depan `<id>.webp`, belakang `<id>-b.webp`, kedudukan `letak.json`). Pautan `?p=nila.kargo.petak` membuka padanan itu terus.
 
 `bumbung/` ialah contoh kamera terbang ikut skrol. Barang, warna, saiz habis dan kedudukan tanda di atas `app.js`. Bingkai `t/` (telefon), `d/` (komputer) dan `w-<warna>.webp` dibuat dengan `aset/bumbung.py` daripada tiga video.
+
+`coklat/` ialah contoh Lemak. Perisa, ayat, harga dan warna di atas `app.js`; warna perisa dibuat oleh shader WebGL daripada satu set bingkai hijau. Bingkai `b/` (tuang), `p/` (patah) dan `g/` dibuat dengan `aset/lemak.py`.

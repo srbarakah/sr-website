@@ -28,10 +28,13 @@ const DINDING=[
  [['talam','Website restoran','restoran/'],['taman','Kad Taman Diraja','kad/taman/'],['periuk','Website katering','katering/'],['surat','Kad Surat Cinta','kad/surat/']],
  [['sutera','Kad Sutera Songket','kad/sutera/'],['padan','Website streetwear','padan/'],['raya','Kad Bunga Raya','kad/raya/'],['satin','Kad Satin Lili','kad/satin/']],
  [['bumbung','Website kasut','bumbung/'],['sawah','Kad Sawah Bendang','kad/sawah/'],['porselin','Kad Porselin','kad/porselin/'],['pandu','Website sewa kereta','kereta/']],
- [['kala','Kad Kala Lili','kad/kala/'],['baruh','Website homestay','homestay/'],['larut','Website minyak wangi','wangi/'],['damask','Kad Damask','kad/damask/']],
+ [['kala','Kad Kala Lili','kad/kala/'],['lemak','Website coklat','coklat/'],['larut','Website minyak wangi','wangi/'],['damask','Kad Damask','kad/damask/']],
 ];
 /* Katalog: tambah satu blok setiap kali satu website siap. */
 const KATALOG=[
+ {nama:'Lemak',jenis:'Coklat dan hamper',ringkas:'Tarik coklat sampai patah.',ayat:'Inti pandan dituang dan ditutup coklat ikut skrol. Pelanggan tukar perisa, patahkan coklat dengan jari, kemudian susun kotak hadiah dengan nama penerima.',
+  ada:['Coklat dituang ikut skrol','Patahkan dengan jari','Lima perisa, warna skrin bertukar','Kotak hadiah dengan nama'],
+  komputer:'g/lemak-desktop.webp',telefon:'g/lemak-telefon.webp',link:'coklat/'},
  {nama:'Bumbung',jenis:'Kasut dan pakaian lelaki',ringkas:'Terbang keliling kasut sebesar rumah.',ayat:'Skrol, dan kamera terbang mengelilingi kasut gergasi di atas bumbung flat. Pelanggan tekan apa yang model pakai untuk beli, dan tukar warna kasut di penghujung.',
   ada:['Kamera terbang ikut skrol','Tekan baju model untuk beli','Tukar empat warna kasut','Saiz, stok dan beg'],
   komputer:'g/bumbung-desktop.webp',telefon:'g/bumbung-telefon.webp',link:'bumbung/'},
