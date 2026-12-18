@@ -24,7 +24,7 @@ const SERVIS=[
 ];
 /* Dinding contoh dalam pembuka laman utama: lima lajur, [fail dalam g/dinding (340 x 687), nama, link] */
 const DINDING=[
- [['pantai','Kad Pantai','kad/pantai/'],['sembilan','Website butik','butik/business.html'],['nila','Kad Malam Nila','kad/nila/'],['zaitun','Kad Zaitun','kad/zaitun/']],
+ [['pantai','Kad Pantai','kad/pantai/'],['sidai','Website pakaian','sidai/'],['nila','Kad Malam Nila','kad/nila/'],['zaitun','Kad Zaitun','kad/zaitun/']],
  [['talam','Website restoran','restoran/'],['taman','Kad Taman Diraja','kad/taman/'],['periuk','Website katering','katering/'],['surat','Kad Surat Cinta','kad/surat/']],
  [['sutera','Kad Sutera Songket','kad/sutera/'],['faham','Website tuisyen','tuisyen/business.html'],['raya','Kad Bunga Raya','kad/raya/'],['satin','Kad Satin Lili','kad/satin/']],
  [['kerusi','Website barber','barber/'],['sawah','Kad Sawah Bendang','kad/sawah/'],['porselin','Kad Porselin','kad/porselin/'],['pandu','Website sewa kereta','kereta/']],
@@ -32,6 +32,9 @@ const DINDING=[
 ];
 /* Katalog: tambah satu blok setiap kali satu website siap. */
 const KATALOG=[
+ {nama:'Sidai',jenis:'Butik',ringkas:'Leret rel, baju berpusing masuk.',ayat:'Baju bergantung pada rel macam dalam butik. Pelanggan leret, pusing untuk tengok belakang, tengok model memakainya, kemudian pilih saiz dan masukkan ke beg.',
+  ada:['Rel baju yang bergerak ikut jari','Pusing baju depan dan belakang','Tengok baju dipakai model','Saiz, stok dan beg'],
+  komputer:'g/sidai-desktop.webp',telefon:'g/sidai-telefon.webp',link:'sidai/'},
  {nama:'Larut',jenis:'Minyak wangi',ringkas:'Kain songket ditarik, botol pun muncul.',ayat:'Pelanggan masuk ke rumah Melayu lama waktu pagi. Dia pilih wangian, ukir nama, tulis kad, dan nampak kotaknya ditutup sebelum menempah.',
   ada:['Filem produk yang dikawal jari','Nama terukir terus pada botol','Kotak kayu ukir dan kad hadiah','Satu langkah pada satu skrin'],
   komputer:'g/larut-desktop.webp?v=2',telefon:'g/larut-telefon.webp?v=2',link:'wangi/'},

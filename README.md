@@ -73,3 +73,5 @@ Gambar kongsi link: `g/kongsi-sr.jpg` dan `g/kongsi-kad.jpg`. Alamat `og:image` 
 Muat naik fail bernama `lagu.mp3` ke dalam folder kad itu (contoh `kad/taman/lagu.mp3`). Kad terus menggunakannya. Kalau tiada, kad guna `kad/enjin/lagu.mp3`. Tetamu tekan Henti lagu pada menu bawah untuk berhenti. Pastikan ada hak untuk lagu yang dijual bersama kad.
 
 `wangi/` (Larut) ialah contoh premium. Harga, wangian dan ayat di atas `app.js`. `kain.mp4` filem pembuka (kain songket ditarik), `d/` 121 bingkai kamera masuk dekat yang dikawal skrol, `w/` botol, bahan dan kotak 1152 x 2048. Botol dalam tiga gambar berada pada kedudukan yang sama, jadi ukiran nama kena pada tempatnya.
+
+`sidai/` ialah contoh rel baju. Baju, harga, stok dan warna latar di atas `app.js`. `g/<id>/00-36.webp` pusingan 0 hingga 180 darjah (setiap 5 darjah, lut sinar), `g/<id>.webp` gambar depan, `g/m-<id>.webp` model. Bingkai dibuat dengan `aset/sidai.py` daripada video berlatar hijau.
