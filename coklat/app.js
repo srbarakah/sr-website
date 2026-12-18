@@ -26,7 +26,7 @@ if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compi
  gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
  gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D t;uniform vec2 R,O;uniform float s,g,dr,ka,kb,mr;uniform vec3 A[4],B[4];
  float ed(float x,float m){return x<0.?min(-x,m):x>1.?1.-min(x-1.,m):x;}
- vec3 am(vec2 p,float dx){vec2 u=(p-O-vec2(dx,0.))/s;vec2 e=vec2(ed(u.x,mix(.004,.15,mr)),ed(u.y,mix(.004,.3,mr)));vec2 o=max(-u,u-1.);float l=max(o.x,o.y);if(l<0.)return texture2D(t,e).rgb;
+ vec3 am(vec2 p,float dx){vec2 u=(p-O-vec2(dx,0.))/s;vec2 e=vec2(ed(u.x,mix(.004,.15,mr)),ed(u.y,u.y>1.?mix(.004,.07,mr):mix(.004,.3,mr)));vec2 o=max(-u,u-1.);float l=max(o.x,o.y);if(l<0.)return texture2D(t,e).rgb;
   vec2 d=o.x>o.y?vec2(0.,1.):vec2(1.,0.);float q=min(l*.5,.05)*(1.-mr)+.0005;vec3 c=vec3(0.);for(int i=0;i<9;i++)c+=texture2D(t,clamp(e+d*q*(float(i)-4.)*.5,.003,.997)).rgb;return c/9.*(1.-mr*smoothstep(.04,.15,o.x));}
  vec3 w4(vec3 a,vec3 b,vec3 c,vec3 d,float l){return l<.25?mix(a,b,clamp((l-.06)/.19,0.,1.)):l<.6?mix(b,c,(l-.25)/.35):mix(c,d,clamp((l-.6)/.35,0.,1.));}
  float mk(vec3 c){float m=max(c.r,max(c.g,c.b))+.02;return smoothstep(-.10,.06,(c.g-c.r)/m)*smoothstep(0.,.06,(c.g-c.b)/m+.02);}
@@ -39,15 +39,17 @@ const hijau=new Float32Array(12),wr=i=>PERISA[i].w?new Float32Array(PERISA[i].w.
 let dp=1,BS,BX,BY,PS,PX,PY;
 function ukur(){const e=$('pt');W=e.clientWidth;H=e.clientHeight;lebar=W>=800;dp=Math.min(devicePixelRatio||1,lebar?1.5:2.5);cv.width=W*dp;cv.height=H*dp;gl?.viewport(0,0,cv.width,cv.height);
  if(lebar){PS=H*1.06;PX=W*.66-PS/2;PY=-H*.02;BS=H*1.12;BX=W*.68-BS*.505;BY=H*.5-BS*.5}
- else{PS=Math.max(H*.84,W*1.45);PX=W*.5-PS*.475;PY=-H*.005;const a=H<640?150:172,z=H<640?158:176,t=(H-a-z)/.83;BS=Math.min(t,W*1.75);BX=W*.5-BS*.505;BY=a+(H-a-z)/2-BS*.5}
+ else{PS=Math.max(H*(gl?.84:1),W*1.45);PX=W*.5-PS*.475;PY=-H*.005;const a=H<640?150:172,z=H<640?158:176,t=(H-a-z)/.83;BS=Math.min(t,W*1.75);BX=W*.5-BS*.505;BY=a+(H-a-z)/2-BS*.5}
  $('tr').style.left=BX+BS*.46+'px';$('tr').style.top=BY+BS*.76+'px';kotor=true}
 
 function lukis(){const bar=f>BAR-.5,pk=bar&&retak;let r=pk?cari('p',Math.round(had(q,0,1)*(NP-1)),NP):cari('b',Math.round(f),NB);if(!r)return;const[n,im]=r;
  const u=ss(48,78,f),S=PS+(BS-PS)*u;let ox=PX+(BX-PX)*u,oy=PY+(BY-PY)*u;if(goyang>0){const a=goyang*BS*.012;ox+=(Math.random()-.5)*a;oy+=(Math.random()-.5)*a+tarik*BS*.012}
- if(!gl){const x=cv.getContext('2d');x.setTransform(dp,0,0,dp,0,0);x.fillStyle='#04140d';x.fillRect(0,0,W,H);x.drawImage(im,ox,oy,S,S);return}
+ if(!gl){const x=cv.getContext('2d');x.setTransform(dp,0,0,dp,0,0);const z=im.width,R=ox+S,B=oy+S;x.fillStyle='#04140d';x.fillRect(0,0,W,H);if(oy>0)x.drawImage(im,0,2,z,1,ox,0,S,oy+1);if(B<H)x.drawImage(im,0,z-3,z,1,ox,B-1,S,H-B+1);if(ox>0)x.drawImage(im,2,0,1,z,0,oy,ox+1,S);if(R<W)x.drawImage(im,z-3,0,1,z,R-1,oy,W-R+1,S);x.drawImage(im,ox,oy,S,S);
+  const w=PERISA[ke];if(w.w&&f>BAR-.5&&GK[w.id]?.ok&&pk&&q>.9){x.drawImage(GK[w.id],ox+.245*S,oy+.07*S,.545*S,.86*S)}return}
  if(n!=kini){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);kini=n}
  const kk=ss(52,74,f);gl.uniform2f(U.R,W,H);gl.uniform2f(U.O,ox,oy);gl.uniform1f(U.s,S);gl.uniform1f(U.g,gs);gl.uniform1f(U.dr,arah);gl.uniform1f(U.mr,1-ss(58,70,f));gl.uniform1f(U.ka,PERISA[dari].w?kk:0);gl.uniform1f(U.kb,PERISA[ke].w?kk:0);gl.uniform3fv(U.A,wr(dari));gl.uniform3fv(U.B,wr(ke));gl.drawArrays(gl.TRIANGLES,0,3)}
 
+const GK={};if(!gl)PERISA.forEach(p=>{if(p.w){const i=GK[p.id]=new Image;i.onload=()=>{i.ok=1;kotor=true};i.src=`g/${p.id}.webp`}});
 /* skrol */
 const JUM=JAL.reduce((a,b)=>a+b),TT=[0,43,86];
 function dr(y){let p=had(y,0,1)*JUM;for(let i=0;i<5;i++){if(p<=JAL[i]||i==4)return i%2?TT[(i-1)/2]+43*had(p/JAL[i],0,1):TT[i/2];p-=JAL[i]}}
