@@ -32,9 +32,9 @@ const DINDING=[
 ];
 /* Katalog: tambah satu blok setiap kali satu website siap. */
 const KATALOG=[
- {nama:'Larut',jenis:'Minyak wangi',ringkas:'Botol terurai bila diskrol, nama terus terukir.',ayat:'Pelanggan skrol dan botol terbuka depan mata. Lepas tu dia taip nama, nampak terus pada kaca, tulis kad hadiah dan pesan.',
-  ada:['Filem produk yang dikawal jari','Nama terukir terus pada botol','Kad dan kotak hadiah','Gambar botol untuk dikongsi'],
-  komputer:'g/larut-desktop.webp',telefon:'g/larut-telefon.webp',link:'wangi/'},
+ {nama:'Larut',jenis:'Minyak wangi',ringkas:'Kain songket ditarik, botol pun muncul.',ayat:'Pelanggan masuk ke rumah Melayu lama waktu pagi. Dia pilih wangian, ukir nama, tulis kad, dan nampak kotaknya ditutup sebelum menempah.',
+  ada:['Filem produk yang dikawal jari','Nama terukir terus pada botol','Kotak kayu ukir dan kad hadiah','Satu langkah pada satu skrin'],
+  komputer:'g/larut-desktop.webp?v=2',telefon:'g/larut-telefon.webp?v=2',link:'wangi/'},
  {nama:'Talam',jenis:'Restoran',ringkas:'Pusing meja, pilih lauk, terus pesan.',ayat:'Lauk disusun atas meja bulat. Pelanggan leret untuk pusing, tekan untuk tengok dekat, kemudian terus pesan dari meja.',
   ada:['Meja yang berpusing ikut jari','Tengok setiap lauk dari dekat','Pesan ikut nombor meja atau bungkus','Tempah meja'],
   komputer:'g/talam-desktop.webp',telefon:'g/talam-telefon.webp',link:'restoran/'},

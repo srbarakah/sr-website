@@ -72,4 +72,4 @@ Gambar kongsi link: `g/kongsi-sr.jpg` dan `g/kongsi-kad.jpg`. Alamat `og:image` 
 ## Lagu latar
 Muat naik fail bernama `lagu.mp3` ke dalam folder kad itu (contoh `kad/taman/lagu.mp3`). Kad terus menggunakannya. Kalau tiada, kad guna `kad/enjin/lagu.mp3`. Tetamu tekan Henti lagu pada menu bawah untuk berhenti. Pastikan ada hak untuk lagu yang dijual bersama kad.
 
-`wangi/` (Larut) ialah contoh filem dikawal skrol. Harga, jenis botol, bau dan ayat di atas `app.js`. `b/` bingkai filem botol (41 gelap ke terang, 144 terurai), `t/` titisan minyak, `g/` botol dan kotak 1152 x 2048 yang sama kedudukan, jadi ukiran nama kena pada tempatnya.
+`wangi/` (Larut) ialah contoh premium. Harga, wangian dan ayat di atas `app.js`. `kain.mp4` filem pembuka (kain songket ditarik), `d/` 121 bingkai kamera masuk dekat yang dikawal skrol, `w/` botol, bahan dan kotak 1152 x 2048. Botol dalam tiga gambar berada pada kedudukan yang sama, jadi ukiran nama kena pada tempatnya.
