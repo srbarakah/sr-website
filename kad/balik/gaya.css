@@ -1,0 +1,17 @@
+/* Balik Kampung. Konsep dalam ../konsep_balik.py */
+@font-face{font-family:Lg;src:url(../../f/league-gothic.woff2) format("woff2");font-display:swap}@font-face{font-family:Yb;src:url(../../f/ysabeau.woff2) format("woff2");font-weight:400 800;font-display:swap}@font-face{font-family:Mn;src:url(../../f/mona-sans.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--fd:Yb,Georgia,sans-serif;--fh:Lg,Impact,sans-serif;--fb:Mn,Fg,system-ui,sans-serif;--kb:#fffdf7;--kf:#1d2a20;--ka:#0f6b3a;--ke:#f2a516;--kl:#566258;--kg:#0f6b3a2e;--bb:#0f6b3a;--bf:#fff;--rr:14px;color-scheme:light}
+html{background:#cfe3f1}body{background:#eef3ea;color:var(--kf)}.jl{background:#0f6b3a;color:#eef7ef}.jl a{color:#ffe08a}
+#muka{background:#cfe3f1}
+.pn{position:absolute;top:0;left:0;height:100%;aspect-ratio:2048/1152;min-width:100vw;will-change:transform}.pn>img{width:100%;height:100%;display:block;max-width:none}
+.pp{position:absolute;left:2.8%;top:55.2%;width:9.4%;height:4.6%;display:flex;align-items:center;justify-content:center;font:700 clamp(9px,1.25svh,14px)/1 var(--fb);color:#fff;letter-spacing:.02em;white-space:nowrap;overflow:hidden}
+.kr{position:absolute;height:14%;aspect-ratio:1987/1033;top:69.5%;left:0;will-change:transform;filter:drop-shadow(0 8px 6px #0004)}.kr>img:first-child{width:100%;height:100%;display:block}
+.rd{position:absolute;width:15.1%;top:70.5%;will-change:transform}.r1{left:12.9%}.r2{left:73.7%}
+.jalan .kr{animation:gegar .35s ease-in-out infinite}@keyframes gegar{50%{translate:0 -1.5px}}
+.ov{top:calc(4vh + 26px);opacity:0;transform:translateY(-12px);transition:opacity .6s,transform .8s}.sampai .ov{opacity:1;transform:none}
+.ov .sk{font:400 clamp(44px,13vw,64px)/.95 var(--fh);color:#fff;letter-spacing:.02em;text-shadow:0 3px 0 #0f6b3a,0 6px 18px #0006}#muka h1{font:800 clamp(20px,5.6vw,28px)/1.15 var(--fd);color:#fff;text-shadow:0 2px 12px #000a}.ov .tk{font:600 13px var(--fb);color:#fff;text-shadow:0 1px 8px #000}
+.ms{position:absolute;z-index:6;left:0;right:0;top:calc(4vh + 36px);text-align:center;padding:0 24px;font:800 clamp(20px,5.6vw,26px)/1.2 var(--fd);color:#fff;text-shadow:0 2px 12px #0009;transition:opacity .4s}.sampai .ms{opacity:0}
+.ar{color:#fff;text-shadow:0 1px 8px #000;font-weight:700}#muka .btn{background:#0f6b3a;color:#fff;box-shadow:0 0 0 3px #fff,0 10px 30px #0006}
+.m1,.m2,.kp{box-shadow:0 14px 34px #1d2a2022;border-left:8px solid #0f6b3a}.m2{--kb:#0f6b3a;--kf:#fff;--ka:#ffe08a;border-left-color:#f2a516}
+.sk{font:400 clamp(28px,8vw,38px)/1 var(--fh);color:#f2a516;letter-spacing:.02em}.m1 h2,.kp h2{font-family:var(--fh);font-size:clamp(34px,9.6vw,46px);letter-spacing:.01em}
+footer{color:var(--kl)}
