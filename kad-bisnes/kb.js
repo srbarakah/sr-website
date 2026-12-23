@@ -1,0 +1,11 @@
+/* Kad bisnes contoh: simpan kenalan (vCard), kongsi, status buka sekarang, dan nota untuk butang yang hanya contoh. */
+(()=>{const K=window.KB,$=s=>document.querySelector(s);
+const nota=t=>{let n=$('#nota');if(!n){n=document.createElement('p');n.id='nota';n.setAttribute('role','status');document.body.append(n)}n.textContent=t;n.classList.add('ada');clearTimeout(nota.t);nota.t=setTimeout(()=>n.classList.remove('ada'),2600)};
+document.querySelectorAll('[data-contoh]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();nota(a.dataset.contoh)}));
+$('#simpan')?.addEventListener('click',()=>{const v=['BEGIN:VCARD','VERSION:3.0',`FN:${K.nama}`,K.org?`ORG:${K.org}`:'',K.jawatan?`TITLE:${K.jawatan}`:'',`TEL;TYPE=CELL:${K.tel}`,K.emel?`EMAIL:${K.emel}`:'',`URL:${location.href.split('?')[0]}`,K.alamat?`ADR;TYPE=WORK:;;${K.alamat};;;;`:'','NOTE:Contoh kad bisnes oleh SR Creative.ai. Nombor dan nama ialah rekaan.','END:VCARD'].filter(Boolean).join('\r\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download=K.fail+'.vcf';document.body.append(a);a.click();a.remove();nota('Kenalan disimpan. Buka fail itu untuk masukkan ke telefon.')});
+$('#kongsi')?.addEventListener('click',async()=>{const d={title:K.nama,text:K.ayat,url:location.href.split('?')[0]};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);nota('Pautan disalin.')}}catch(e){}});
+const st=$('#status');if(st&&K.jam){const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kuala_Lumpur'})),h=n.getDay(),m=n.getHours()*60+n.getMinutes(),j=K.jam[h];const b=j&&m>=j[0]*60&&m<j[1]*60;st.textContent=b?`Buka sekarang, tutup pukul ${j[1]>12?j[1]-12:j[1]} ${j[1]>=19?'malam':'petang'}`:(j?'Tutup sekarang':'Hari ini cuti');st.classList.toggle('tutup',!b)}
+const io=new IntersectionObserver(E=>E.forEach(x=>{if(x.isIntersecting){x.target.classList.add('ada');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.mk').forEach(e=>io.observe(e));
+const lk=$('.lekat'),ak=$('.ak');if(lk&&ak){new IntersectionObserver(([x])=>lk.classList.toggle('ada',!x.isIntersecting&&x.boundingClientRect.top<0)).observe(ak)}
+})();

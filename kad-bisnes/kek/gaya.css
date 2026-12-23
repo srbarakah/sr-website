@@ -1,0 +1,15 @@
+/* Kek Mak Ngah: krim, strawberi dan coklat; mesra dan bulat. */
+@font-face{font-family:Ys;src:url(../../f/young-serif.woff2) format("woff2");font-display:swap}
+body{background:#fff5ef;color:#4a2a22}
+.hero{position:relative;padding:12px 12px 0}.sp{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:28px}
+.lg{position:absolute;left:50%;bottom:-38px;translate:-50% 0;width:84px;height:84px;border-radius:50%;background:#e2557a;color:#fff5ef;display:grid;place-items:center;font:400 30px Ys,serif;box-shadow:0 0 0 6px #fff5ef}
+.id{text-align:center;padding:50px 22px 6px;display:grid;gap:10px}
+h1{font:400 clamp(32px,9vw,40px)/1.05 Ys,serif;color:#4a2a22}.ay{font-size:17px;color:#7a5a50}
+.st{justify-self:center;font-size:14px;font-weight:700;color:#2e8b57;padding:4px 12px;border-radius:99px;background:#2e8b5714}.st.tutup{color:#b5523c;background:#b5523c14}
+.bt{display:grid;gap:10px;margin-top:8px}.bt a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px}
+.b1{background:#e2557a;color:#fff;box-shadow:0 8px 20px #e2557a44}.b2{background:#fff;color:#4a2a22;box-shadow:inset 0 0 0 1.5px #ecd3c8}
+.sos{display:flex;justify-content:center;gap:10px;margin-top:6px}.so{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#e2557a;box-shadow:inset 0 0 0 1.5px #ecd3c8}
+section{padding:26px 18px 0}h2{font:400 26px/1.1 Ys,serif;margin-bottom:6px}.nt{font-size:15px;color:#7a5a50;margin-bottom:14px}
+.mn ul{display:grid;gap:10px}.mn li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:18px;background:#fff}.mn li img{width:64px;height:64px;border-radius:14px;object-fit:cover}.mn b{display:block}.mn span{font-size:14px;color:#7a5a50}.mn em{font-style:normal;font-weight:800;color:#e2557a}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.gg img{aspect-ratio:1;object-fit:cover;border-radius:18px}
+.jm p{color:#7a5a50}.kk .bk{background:#4a2a22;color:#fff5ef}

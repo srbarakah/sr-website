@@ -90,3 +90,8 @@ Website bergerak dijual sebagai pakej sendiri: `HARGA_GERAK` dalam `tetapan.js` 
 
 ## Kad raya
 Kad boleh jadi jenis majlis lain: `jenis='raya'` dalam `K` (lihat `RAYA` dalam `kad/bina.py`). Enjin tukar tajuk, ayat ucapan, kalendar, tarikh contoh (Sabtu selepas 7 Syawal) dan ucapan contoh. Rekaan pertama: `pelita` (`konsep_pelita.py`, `kad/pelita/`). Gambar gelap dan terang mesti sejajar; kedudukan api dalam `API` di atas `pelita.js`. Rekaan raya lain: `balang` (Meja Raya, tudung balang dipotong daripada gambar dan dibuka satu-satu) dan `sampul` (Sampul Raya, kad ditarik keluar di antara `buka.webp` dan `depan.webp`).
+
+## Kad bisnes (kad-bisnes/)
+- Contoh: kad-bisnes/{kek,hartanah,bengkel}/ dibina oleh `python3 kad-bisnes/bina.py` (QR dijana masa bina, perlu `pip install qrcode`).
+- Halaman servis kad-bisnes/index.html dibina oleh `python3 kad-bisnes/laman.py` daripada kad-raya/index.html; guna kad/kad.js mod `data-majlis="bisnes"` dan HARGA_BISNES dalam tetapan.js.
+- Gambar galeri: g/bisnes/<slug>-a/b.webp. Kad raya baru guna kad/raya-asas.css dan raya-asas.js (RAYA2 dalam kad/bina.py).

@@ -1,0 +1,14 @@
+/* Ahmad Faiz: biru malam dan emas; tenang dan profesional. */
+@font-face{font-family:Cm;src:url(../../f/cormorant-700.woff2) format("woff2");font-display:swap}@font-face{font-family:Cm5;src:url(../../f/cormorant-500.woff2) format("woff2");font-display:swap}
+body{background:#0d1b2e;color:#eef1f6}
+.hero{text-align:center;padding:40px 22px 24px;display:grid;gap:8px;justify-items:center;background:radial-gradient(120% 70% at 50% 0,#1c3150,#0d1b2e 70%)}
+.fr{width:148px;height:148px;border-radius:50%;padding:4px;background:conic-gradient(#c9a86a,#f3e1b0,#c9a86a,#8a6d33,#c9a86a)}.fr img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid #0d1b2e}
+h1{font:700 clamp(34px,9vw,42px)/1 Cm,serif;margin-top:10px;letter-spacing:.01em}.jw{color:#c9a86a;font-weight:600;letter-spacing:.04em;font-size:14px}.ay{color:#b8c2d3;max-width:34ch}
+.sv{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:linear-gradient(#e6c987,#c9a86a);color:#1a1404;font-weight:800;margin-top:10px}
+.ro{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;margin-top:14px}.ro a{display:grid;justify-items:center;gap:6px;padding:12px 4px;border-radius:14px;background:#ffffff0c;box-shadow:inset 0 0 0 1px #c9a86a33;text-decoration:none;font-size:13px}.ro .ik{color:#c9a86a}
+section{padding:28px 18px 0}h2{font:700 28px/1.1 Cm,serif}
+.tj{display:flex;justify-content:space-between;align-items:baseline}.tj p{font-size:13px;color:#8d99ad}
+.lr{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -18px 0;padding:0 18px 8px;scrollbar-width:none}.ls{flex:0 0 78%;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:#13243c;box-shadow:inset 0 0 0 1px #c9a86a22}.ls img{aspect-ratio:4/3;object-fit:cover;width:100%}.ls div{padding:12px 14px;display:grid;gap:2px}.ls span,.ls em{font-size:14px;color:#a5b0c2;font-style:normal}.ls em{color:#c9a86a}
+.ky ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.ky li{padding:14px 8px;border-radius:14px;text-align:center;background:#ffffff08}.ky b{display:block;font:700 26px/1 Cm,serif;color:#e6c987}.ky span{font-size:13px;color:#a5b0c2}
+.kw p{color:#b8c2d3;margin:8px 0 12px}.sos{display:flex;gap:10px}.so{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #c9a86a66;color:#c9a86a}
+.kk .bk{box-shadow:inset 0 0 0 1.5px #c9a86a;color:#e6c987}.kk .sr{color:#a5b0c2}
