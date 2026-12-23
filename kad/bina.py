@@ -167,7 +167,7 @@ UJI=('pelita','balang','sampul')  # rekaan raya lama, diganti  # kad raya: belum
 JENIS={'Raya':'pelita balang sampul bungaapi ketupat popup'+BARU,'Taman':'taman kebun embun rumahkaca zaitun damask','Malam':'raya nila kala bulan satin','Klasik':'porselin sutera mohor emas surat','Kampung dan pantai':'kampung sawah pantai kemboja'}
 JN={s:j for j,x in JENIS.items() for s in x.split()}
 # susunan dalam galeri
-SUSUN='taman raya porselin embun sawah kala emas rumahkaca nila kampung mohor kebun pantai satin sutera zaitun bulan damask surat kemboja pelita balang sampul bungaapi ketupat popup'.split()+BARU.split()
+SUSUN='taman raya porselin embun sawah kala emas rumahkaca nila kampung mohor kebun pantai satin sutera zaitun bulan damask surat kemboja pelita balang sampul bungaapi pintu kompang ketupat anakbulan popup rendang gores wau balik'.split()
 assert set(SUSUN)==set(R) and set(JN)==set(R)
 SIAP=[s for s in SUSUN if R[s].get('konsep') or all(os.path.exists(f'{s}/{f}.webp') for f in(('taman',) if s=='taman' else('pintu','luar','dalam','gerbang','pas','papan','a0')))]
 for s in SIAP:laman(s,K[s])
