@@ -1,0 +1,44 @@
+/* Bunga Api: malam raya di kampung, bunga api membentuk ucapan. Konsep dalam ../konsep_bungaapi.py */
+@font-face{font-family:Pn;src:url(../../f/pinyon.woff2) format("woff2");font-display:swap}@font-face{font-family:Gd;src:url(../../f/gilda.woff2) format("woff2");font-display:swap}@font-face{font-family:Fg;src:url(../../f/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--bg:#070d22;--fg:#f6ecd4;--ak:#e9c46a;--em:#e9c46a;--kl:#b9b6c9;--gr:#e9c46a33;--pn:#0b1430;--pf:#f6ecd4;--pk:#e9c46a;--pkf:#1a1204;--md:#e9c46a;--mf:#1a1204;--fd:Gd,Georgia,serif;--fb:Fg,system-ui,sans-serif;--j:12px;color-scheme:dark}
+html{background:#070d22;scroll-behavior:smooth}body{background:#070d22;color:var(--fg);overflow-x:clip}#bar,#utk{display:none!important}.jl{position:relative;z-index:30;background:#0b1430;color:#d8d3e6}.jl a{color:var(--ak)}
+/* latar malam tetap dan kanvas bunga api */
+#lt{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}#lt img{position:absolute;left:50%;top:50%;width:max(100%,calc(100svh*.5625));height:max(100svh,calc(100vw*1.7778));translate:-50% -50%;object-fit:cover;transition:filter 1.4s}
+#lt::after{content:"";position:absolute;inset:0;background:linear-gradient(#070d2200 40%,#070d22cc);opacity:0;transition:opacity 1.2s}.selepas #lt::after{opacity:1}.selepas #lt img{filter:brightness(.62) saturate(1.1)}
+#api{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#muka,#isi,footer{position:relative;z-index:2}
+/* pembuka */
+#muka{height:100svh;min-height:560px;max-height:none;overflow:hidden;background:none;padding:0;color:var(--fg)}
+.kl0{position:absolute;inset:0;pointer-events:none}.kti{position:absolute;top:0;width:24%;transform-origin:50% 0;animation:ayun 4.6s ease-in-out infinite;filter:drop-shadow(0 0 18px #ffcf6a55)}
+.kti.a{left:2%;top:-6%;width:27%}.kti.b{left:19%;top:-17%;width:17%;animation-duration:5.4s;animation-delay:-1.8s;opacity:.92}.kti.c{right:1%;top:-13%;width:22%;animation-duration:5s;animation-delay:-3s}
+@keyframes ayun{0%,100%{transform:rotate(3.5deg)}50%{transform:rotate(-3.5deg)}}
+.ov{position:absolute;left:0;right:0;top:27%;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 20px;transition:opacity .8s,transform 1s}
+.sk{font:400 clamp(36px,10vw,54px)/1.05 Pn,cursive;color:var(--ak);text-shadow:0 0 22px #e9c46a55}
+#muka h1{position:static;font:400 clamp(24px,6.6vw,34px)/1.15 var(--fd);color:#fff8e8;margin:4px 0 0;text-shadow:0 2px 18px #000a}
+.ov .tk{font:500 14px/1.4 var(--fb);color:#e6dcc0;letter-spacing:.02em}
+.ar{position:absolute;left:0;right:0;bottom:calc(4vh + 92px);text-align:center;font:500 14px var(--fb);color:#e6dcc0cc;transition:opacity .5s}
+#muka .bw{position:absolute;left:0;right:0;bottom:calc(4vh + 20px);display:grid;justify-items:center;transition:opacity .5s}
+#muka .btn{min-height:56px;min-width:230px;border-radius:999px;background:linear-gradient(#f3d58a,#c99a3a);color:#2a1a02;font-weight:700;box-shadow:0 0 0 1px #fff3,0 10px 30px #e9c46a55;animation:denyut 2.4s ease-in-out infinite}
+@keyframes denyut{50%{box-shadow:0 0 0 1px #fff3,0 10px 44px #e9c46a99}}
+.lancar .ov{opacity:0;transform:translateY(-30px)}.lancar .ar,.lancar .bw{opacity:0;pointer-events:none}.lancar .kti{animation-duration:2.2s}
+/* isi */
+#isi{display:grid;gap:26px;justify-items:center;padding:30px 16px 70px}
+.m1,.m2,.kp{background:linear-gradient(#0d1838f0,#0a1230f2);border-radius:18px;box-shadow:inset 0 0 0 1px #e9c46a66,inset 0 0 0 6px #0c1634,inset 0 0 0 7px #e9c46a33,0 20px 50px #0008}
+.m1,.m2{width:min(100%,440px);text-align:center;display:grid;gap:12px;padding:52px 26px}
+.m1 h2{font:400 clamp(28px,7.6vw,38px)/1.15 var(--fd);color:#fff6df}.m2 .dq{font:400 23px/1.35 var(--fd)}.m2 .bt{justify-self:center;margin-top:8px}
+.tn{font:400 22px/1.25 var(--fd);color:var(--ak)}.tp{font-weight:600}.nt{color:var(--kl);font-size:16px}
+.sc{width:min(100%,440px)}.kp{padding:32px 22px;text-align:center;display:grid;gap:12px;justify-items:center}
+.kp>.kt{width:30px;color:var(--ak)}.kp h2{font:400 clamp(34px,9vw,44px)/1 Pn,cursive;color:var(--ak)}.kp>*{width:100%}.kp>.kt{width:30px}
+#tr{display:grid;gap:2px}#tr b{font:400 52px/1 var(--fd);color:#fff6df}#kira{color:var(--ak);font-weight:700}
+#at{display:grid;gap:10px;text-align:left}#at li{display:grid;grid-template-columns:90px 1fr;gap:10px;padding-bottom:10px;border-bottom:1px solid #e9c46a33}#at time{font-weight:700;color:var(--ak)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;background:linear-gradient(#f3d58a,#c99a3a);color:#2a1a02;font-weight:700;text-decoration:none;width:auto!important;border:0;font-size:16px}.bt.g{background:none;color:var(--ak);box-shadow:inset 0 0 0 1.5px var(--ak)}.kk{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tl{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e9c46a33;text-align:left}.tl a{color:var(--ak);font-weight:700;text-decoration:none}
+#rs form{display:grid;gap:14px;text-align:left}#rs label{display:grid;gap:6px;font-weight:600}#rs input:not([type=radio]),#rs select,#rs textarea{width:100%;min-height:48px;border-radius:10px;border:1.5px solid #e9c46a55;background:#060c22;color:var(--fg);padding:10px 12px}
+#rs legend{font-weight:600;margin-bottom:8px}.pd{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pd label{position:relative}.pd input{position:absolute;opacity:0;inset:0}.pd span{display:flex;justify-content:center;align-items:center;min-height:48px;border-radius:10px;box-shadow:inset 0 0 0 1.5px #e9c46a55;font-weight:600}.pd input:checked+span{background:var(--ak);color:#1a1204;box-shadow:none}.pd input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.bl{display:grid;grid-template-columns:1fr 46px 32px 46px;align-items:center;gap:6px}.bl button{height:46px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #e9c46a55;font-size:22px;color:var(--fg)}.bl button:disabled{opacity:.35}.bl output{text-align:center;font-weight:700}
+#rs .btn{background:linear-gradient(#f3d58a,#c99a3a);color:#2a1a02;border-radius:999px}#rs .rl{color:#ff9d8a}#tk{display:grid;gap:10px}.kc{font-size:15px;color:var(--kl)}
+#uc{display:grid;gap:10px;text-align:left}#uc li{padding:12px 14px;border-radius:12px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #e9c46a22}#uc li b{display:block;margin-top:4px;color:var(--ak);font-size:15px}.tx{color:var(--ak)}
+.sc,.m1,.m2{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}.sc.ada,.m1.ada,.m2.ada{opacity:1;transform:none}
+footer{text-align:center;padding:20px 20px 120px;color:var(--kl);font-size:15px}footer a{color:var(--ak)}
+@media(min-width:700px){.kti.a{width:18%}.kti.b{width:12%}.kti.c{width:16%}}
+@media(prefers-reduced-motion:reduce){.kti,#muka .btn{animation:none}.sc,.m1,.m2{opacity:1;transform:none;transition:none}}
