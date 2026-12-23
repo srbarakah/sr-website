@@ -77,7 +77,8 @@ def RAYA2(slug,nama,cara,btn,mod,js,data):
     R[slug]=dict(nama=nama,cara=cara,tema='#222',fon='courgette',btn=btn,amp='',kelopak=None,g=[],konsep=mod,tanpabar=1,asas=1,susun='mj sl masa lokasi hadir ucapan kaut',menu=[['Mula','#mula','mula'],['Tarikh','#masa','tarikh'],['Atur cara','#aturan','jam'],['Lokasi','#lokasi','lokasi'],['Datang','#rsv','rsvp'],['Ucapan','#ucapan','ucapan'],['Hubungi','#hub','telefon']],js=f'../{slug}/{js}')
     K2[slug]=data
 K2={}
-import konsep_pintu
+import konsep_pintu,konsep_gores
+RAYA2('gores','Gores','Kad krim atas songket. Tarikh rumah terbuka disorok bawah kerajang emas, dan tetamu gores dengan jari untuk tahu.','Gorekan untuk saya',konsep_gores,'gores.js',dict(p='Keluarga Dato Haris',bapa='Haris bin Kamal',ibu='Suraya binti Latif',tempat='Kediaman Keluarga Dato Haris',alamat='No. 5, Jalan Tunku, Bukit Tunku, 50480 Kuala Lumpur',peta='Bukit Tunku, Kuala Lumpur',nota='Pintu pagar hitam. Ada valet di depan rumah.'))
 RAYA2('pintu','Ketuk Pintu','Pintu kayu rumah kampung. Tetamu ketuk tiga kali, tuan rumah menjawab salam, pintu terbuka dan kita masuk ke ruang tamu.','Ketuk pintu',konsep_pintu,'pintu.js',dict(p='Keluarga Hajah Kalsom',bapa='Ismail bin Yusof',ibu='Kalsom binti Ahmad',tempat='Rumah Hajah Kalsom',alamat='Kampung Sungai Duri, 34300 Bagan Serai, Perak',peta='Kampung Sungai Duri, Bagan Serai',nota='Rumah kayu bercat coklat sebelah kedai runcit. Parkir di halaman.'))
 RAYA=dict(jenis='raya',slot=['11 pagi hingga 1 tengah hari','1 hingga 3 petang','3 hingga 5 petang'],atur=[['11 pagi','Rumah dibuka, jemput makan'],['1 petang','Rehat untuk solat Zohor'],['3 petang','Duit raya untuk budak-budak'],['5 petang','Rumah ditutup']],jam='11 pagi hingga 5 petang',mula=11,tamat=17,salam='Assalamualaikum dan salam Aidilfitri',buka='',jemput='Jemput datang beraya ke rumah kami, makan rendang dan lemang, jumpa saudara-mara dan kawan lama.',pp='',lp='',l='')
 K={

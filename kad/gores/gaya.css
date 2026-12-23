@@ -1,0 +1,16 @@
+/* Gores. Konsep dalam ../konsep_gores.py */
+@font-face{font-family:Pf;src:url(../../f/playfair-i.woff2) format("woff2");font-display:swap}@font-face{font-family:Gv;src:url(../../f/great-vibes.woff2) format("woff2");font-display:swap}@font-face{font-family:Cm;src:url(../../f/cormorant-500.woff2) format("woff2");font-display:swap}
+:root{--fd:Cm,Georgia,serif;--fh:Pf,Georgia,serif;--kb:#fbf6ea;--kf:#1f2a1f;--ka:#14532d;--ke:#b8892c;--kl:#5f665a;--kg:#b8892c44;--bb:#14532d;--bf:#fff;color-scheme:light}
+html{background:#0e3a22}body{background:#0e3a22 radial-gradient(#d4af3722 1.5px,transparent 2px) 0 0/22px 22px;color:var(--kf)}.jl{background:#0b2e1b;color:#efe3c2}.jl a{color:#e8c66a}
+#muka{background:#0e3a22}
+.kd{position:absolute;left:13.5%;width:72.6%;top:22.3%;height:53.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vh;text-align:center;padding:6% 9%;color:var(--kf)}
+.kd .sk{font:400 clamp(30px,8.6vw,44px)/1 Gv,cursive;color:var(--ke)}.kd .ov{position:static;padding:0;display:block}#muka h1{font:600 clamp(22px,6vw,30px)/1.15 var(--fd);color:var(--ka)}
+.ay{font:500 clamp(12px,3.3vw,14px)/1.4 var(--fb);color:var(--kl)}.ky{font:italic 400 clamp(14px,3.8vw,17px) var(--fh);color:var(--kl)}
+.gr{position:relative;width:100%;aspect-ratio:2/1;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px #b8892c66}
+.rh{position:absolute;inset:0;display:grid;place-content:center;gap:4px;background:#fffaf0}.rh b{font:600 clamp(26px,7vw,36px)/1.05 var(--fd);color:var(--ka)}.rh span{font:600 clamp(12px,3.2vw,14px) var(--fb);color:var(--ke)}
+#kj{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .8s}.siap #kj{opacity:0;pointer-events:none}
+.siap .gr{animation:sinar 1.2s}@keyframes sinar{30%{box-shadow:0 0 0 3px #e8c66a,0 0 40px #e8c66a}}
+.ar{color:#f3e7c6;text-shadow:0 1px 8px #000}#muka .btn{background:#14532d;color:#fff;box-shadow:inset 0 0 0 2px #e8c66a,0 10px 30px #0009}
+.m1,.m2,.kp{box-shadow:inset 0 0 0 1px #b8892c66,inset 0 0 0 7px var(--kb),inset 0 0 0 8px #b8892c55,0 18px 40px #0005}
+.m2{--kb:#14532d;--kf:#f3e7c6;--ka:#e8c66a}.sk{font:400 clamp(26px,7vw,34px)/1 Gv,cursive;color:var(--ke)}.kp h2,.m1 h2{font-style:italic}
+footer{color:#cfc4a5}
