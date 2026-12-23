@@ -32,22 +32,22 @@ const DINDING=[
 ];
 /* Katalog: tambah satu blok setiap kali satu website siap. */
 const KATALOG=[
- {nama:'Lemak',jenis:'Coklat dan hamper',ringkas:'Tarik coklat sampai patah.',ayat:'Inti pandan dituang dan ditutup coklat ikut skrol. Pelanggan tukar perisa, patahkan coklat dengan jari, kemudian susun kotak hadiah dengan nama penerima.',
+ {nama:'Lemak',gerak:1,jenis:'Coklat dan hamper',ringkas:'Tarik coklat sampai patah.',ayat:'Inti pandan dituang dan ditutup coklat ikut skrol. Pelanggan tukar perisa, patahkan coklat dengan jari, kemudian susun kotak hadiah dengan nama penerima.',
   ada:['Coklat dituang ikut skrol','Patahkan dengan jari','Lima perisa, warna skrin bertukar','Kotak hadiah dengan nama'],
   komputer:'g/lemak-desktop.webp',telefon:'g/lemak-telefon.webp',link:'coklat/'},
- {nama:'Bumbung',jenis:'Kasut dan pakaian lelaki',ringkas:'Terbang keliling kasut sebesar rumah.',ayat:'Skrol, dan kamera terbang mengelilingi kasut gergasi di atas bumbung flat. Pelanggan tekan apa yang model pakai untuk beli, dan tukar warna kasut di penghujung.',
+ {nama:'Bumbung',gerak:1,jenis:'Kasut dan pakaian lelaki',ringkas:'Terbang keliling kasut sebesar rumah.',ayat:'Skrol, dan kamera terbang mengelilingi kasut gergasi di atas bumbung flat. Pelanggan tekan apa yang model pakai untuk beli, dan tukar warna kasut di penghujung.',
   ada:['Kamera terbang ikut skrol','Tekan baju model untuk beli','Tukar empat warna kasut','Saiz, stok dan beg'],
   komputer:'g/bumbung-desktop.webp',telefon:'g/bumbung-telefon.webp',link:'bumbung/'},
- {nama:'Padan',jenis:'Streetwear dan kasut',ringkas:'Campur baju, seluar dan kasut.',ayat:'Pelanggan leret baju, seluar dan kasut satu-satu sampai kena. Harga satu set terus berubah di belakang baju, dan semuanya boleh dipusing untuk tengok belakang.',
+ {nama:'Padan',gerak:0,jenis:'Streetwear dan kasut',ringkas:'Campur baju, seluar dan kasut.',ayat:'Pelanggan leret baju, seluar dan kasut satu-satu sampai kena. Harga satu set terus berubah di belakang baju, dan semuanya boleh dipusing untuk tengok belakang.',
   ada:['80 padanan daripada 13 barang','Pusing depan dan belakang','Hantar padanan pada kawan','Saiz, stok dan beg'],
   komputer:'g/padan-desktop.webp',telefon:'g/padan-telefon.webp',link:'padan/'},
- {nama:'Sidai',jenis:'Butik',ringkas:'Leret rel, baju berpusing masuk.',ayat:'Baju bergantung pada rel macam dalam butik. Pelanggan leret, pusing untuk tengok belakang, tengok model memakainya, kemudian pilih saiz dan masukkan ke beg.',
+ {nama:'Sidai',gerak:0,jenis:'Butik',ringkas:'Leret rel, baju berpusing masuk.',ayat:'Baju bergantung pada rel macam dalam butik. Pelanggan leret, pusing untuk tengok belakang, tengok model memakainya, kemudian pilih saiz dan masukkan ke beg.',
   ada:['Rel baju yang bergerak ikut jari','Pusing baju depan dan belakang','Tengok baju dipakai model','Saiz, stok dan beg'],
   komputer:'g/sidai-desktop.webp',telefon:'g/sidai-telefon.webp',link:'sidai/'},
- {nama:'Larut',jenis:'Minyak wangi',ringkas:'Kain songket ditarik, botol pun muncul.',ayat:'Pelanggan masuk ke rumah Melayu lama waktu pagi. Dia pilih wangian, ukir nama, tulis kad, dan nampak kotaknya ditutup sebelum menempah.',
+ {nama:'Larut',gerak:1,jenis:'Minyak wangi',ringkas:'Kain songket ditarik, botol pun muncul.',ayat:'Pelanggan masuk ke rumah Melayu lama waktu pagi. Dia pilih wangian, ukir nama, tulis kad, dan nampak kotaknya ditutup sebelum menempah.',
   ada:['Filem produk yang dikawal jari','Nama terukir terus pada botol','Kotak kayu ukir dan kad hadiah','Satu langkah pada satu skrin'],
   komputer:'g/larut-desktop.webp?v=2',telefon:'g/larut-telefon.webp?v=2',link:'wangi/'},
- {nama:'Talam',jenis:'Restoran',ringkas:'Pusing meja, pilih lauk, terus pesan.',ayat:'Lauk disusun atas meja bulat. Pelanggan leret untuk pusing, tekan untuk tengok dekat, kemudian terus pesan dari meja.',
+ {nama:'Talam',gerak:0,jenis:'Restoran',ringkas:'Pusing meja, pilih lauk, terus pesan.',ayat:'Lauk disusun atas meja bulat. Pelanggan leret untuk pusing, tekan untuk tengok dekat, kemudian terus pesan dari meja.',
   ada:['Meja yang berpusing ikut jari','Tengok setiap lauk dari dekat','Pesan ikut nombor meja atau bungkus','Tempah meja'],
   komputer:'g/talam-desktop.webp',telefon:'g/talam-telefon.webp',link:'restoran/'},
  {nama:'Faham',jenis:'Pusat tuisyen',ringkas:'Ibu bapa susun jadual anak, yuran terus dikira.',ayat:'Ibu bapa pilih kelas terus dalam jadual mingguan. Yuran dikira serta-merta, kelas yang bertindih atau penuh tertutup sendiri, dan yuran bulanan dibayar di website.',
@@ -86,7 +86,12 @@ const HARGA_KAD=[
  {nama:'Kad Plus',rm:99,hari:3,untuk:'Untuk majlis besar, supaya anda tahu siapa datang dan pukul berapa.',isi:['Semua dalam Kad','Nama tetamu tertulis pada setiap kad','Senarai siapa yang belum jawab','Bilangan tetamu ikut masa, untuk katering','Gambar tambahan dan QR salam kaut pada menu bawah'],urus:'pengantin.html?r=taman'},
  {nama:'Kad Khas',rm:349,dari:1,hari:10,untuk:'Direka dari kosong ikut tema majlis, dan tak ada orang lain yang sama.',isi:['Semua dalam Kad Plus','Pembuka dan susunan yang direka khas','Dua majlis dalam satu kad, kalau perlu','2 pusingan pembetulan']},
 ];
-const SEMUA_HARGA=[...HARGA,...HARGA_KAD];
+/* Website bergerak: pakej sendiri. contoh = [fail dalam g/dinding, nama, link] */
+const HARGA_GERAK=[
+ {nama:'Interaktif',rm:3900,hari:21,untuk:'Pelanggan main dengan produk anda sebelum beli.',isi:['Satu cara interaktif direka khas untuk produk anda','Gambar produk dijana dan dipotong untuk animasi','Saiz, stok dan beg','Diuji pada telefon murah dan mahal'],contoh:[['sidai','Sidai','sidai/'],['padan','Padan','padan/'],['talam','Talam','restoran/']]},
+ {nama:'Signature',rm:6900,dari:1,hari:35,untuk:'Produk anda dalam filem yang bergerak ikut jari pelanggan.',isi:['Filem produk khas, 3 atau 4 klip video','Gerakan ikut skrol yang lancar di telefon','Satu aksi utama, contohnya patahkan coklat atau tukar warna','Semua dalam Interaktif','Kos jana gambar dan video termasuk'],contoh:[['bumbung','Bumbung','bumbung/'],['lemak','Lemak','coklat/'],['larut','Larut','wangi/']]},
+];
+const SEMUA_HARGA=[...HARGA,...HARGA_GERAK,...HARGA_KAD];
 /* ya/tidak ikut susunan pakej, atau teks */
 const BEZA=[
  ['Harga (RM)',...HARGA_PAKEJ.map((n,i)=>(i===3?'dari ':'')+n.toLocaleString('en-MY'))],
