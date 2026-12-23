@@ -1,0 +1,9 @@
+/* Ruang Lensa: editorial hitam putih, gambar besar dulu. */
+@font-face{font-family:Bd;src:url(../../f/bodoni-i.woff2) format("woff2");font-display:swap}@font-face{font-family:Jo;src:url(../../f/jost.woff2) format("woff2");font-weight:300 700;font-display:swap}
+body{background:#f4f2ee;color:#111;font-family:Jo,Fg,sans-serif}
+.hero{padding:34px 22px 22px}.nm{font-weight:600;letter-spacing:.3em;font-size:12px}h1{font:400 clamp(30px,8.6vw,40px)/1.1 Bd,serif;margin-top:14px}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:4px}.pf img{width:100%;height:100%;object-fit:cover;aspect-ratio:1}.pf .t{grid-column:span 2;aspect-ratio:4/5}.pf .l{grid-column:span 2;aspect-ratio:16/10;filter:grayscale(1) contrast(1.05)}
+.ak{display:grid;gap:8px;padding:18px 18px 0}.ak a,.ak button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;font-weight:600;text-decoration:none;letter-spacing:.04em}.b1{background:#111;color:#f4f2ee}.b2{box-shadow:inset 0 0 0 1px #111}
+section{padding:30px 22px 0}h2{font:400 34px Bd,serif;margin-bottom:12px}
+.pkj ul{display:grid}.pkj li{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid #111}.pkj li:last-child{border-bottom:1px solid #111}.pkj b{font-weight:600;font-size:18px}.pkj span{display:block;color:#666;font-size:14px}.pkj em{font:400 22px Bd,serif}.nt{color:#666;font-size:14px;margin-top:12px}
+.kw p{color:#444}.sos{display:flex;gap:10px;margin-top:12px}.so{width:46px;height:46px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #111}.kk .bk{background:#111;color:#f4f2ee;border-radius:0}.qr{border-radius:0;box-shadow:0 0 0 1px #111}

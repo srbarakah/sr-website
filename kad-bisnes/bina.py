@@ -92,7 +92,10 @@ KAD = [
       servis=[('Tukar minyak hitam', 'RM25'), ('Servis penuh', 'RM60'), ('Tukar tayar (upah)', 'RM10'), ('Tukar pad brek', 'RM35'), ('Cuci karburator', 'RM40'), ('Semak elektrik', 'RM20')]),
 ]
 
-for k in KAD:
+if __name__ == '__main__':
+  from bina2 import KAD2
+  KAD += KAD2
+  for k in KAD:
     os.makedirs(k['slug'], exist_ok=True)
     open(f'{k["slug"]}/index.html', 'w').write(k['bina'](k))
-print('siap', [k['slug'] for k in KAD])
+  print('siap', [k['slug'] for k in KAD])

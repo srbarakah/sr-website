@@ -1,0 +1,10 @@
+/* Teduh Tudung: kain linen, mocha dan katalog dua lajur. */
+@font-face{font-family:It;src:url(../../f/italiana.woff2) format("woff2");font-display:swap}@font-face{font-family:Ys;src:url(../../f/ysabeau.woff2) format("woff2");font-weight:400 800;font-display:swap}
+body{background:#f2ebe1;color:#3d2e25;font-family:Ys,Fg,sans-serif}
+.hero{text-align:center;padding:40px 22px 20px;display:grid;gap:10px;justify-items:center}.th{letter-spacing:.32em;font-size:12px;font-weight:700;color:#9b7b62}h1{font:400 clamp(44px,13vw,60px)/1 It,serif;color:#3d2e25}.ay{max-width:30ch;color:#6e5a4c}
+.cp{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px}.cp span{font-size:13px;padding:5px 11px;border-radius:99px;background:#fff9f2;box-shadow:inset 0 0 0 1px #d9c8b5}
+.kt{padding:10px 14px 0}.tj{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 10px}.tj h2{font:400 30px It,serif}.tj p{font-size:13px;color:#9b7b62}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pr{background:#fff9f2;border-radius:6px;overflow:hidden}.pr img{aspect-ratio:4/5;object-fit:cover;width:100%}.pr div{padding:10px 12px 12px;display:grid;gap:2px}.pr b{font-size:16px}.pr span{font-size:12px;color:#9b7b62}.pr em{font-style:normal;font-weight:800}
+.pr a{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-radius:4px;background:#3d2e25;color:#f2ebe1;font-size:14px;font-weight:700;text-decoration:none}.pr .ik{width:18px;height:18px}
+.ak{display:grid;gap:8px;padding:22px 14px 0}.ak a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:4px;font-weight:700;text-decoration:none}.b1{background:#3d2e25;color:#f2ebe1}.b2{box-shadow:inset 0 0 0 1.5px #3d2e25}
+.sos{display:flex;justify-content:center;gap:8px;margin-top:8px}.so{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #3d2e2555}.kk .bk{background:#3d2e25;color:#f2ebe1}

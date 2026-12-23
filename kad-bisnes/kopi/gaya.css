@@ -1,0 +1,12 @@
+/* Kopitiam: hijau botol, krim dan papan kapur. */
+@font-face{font-family:Ch;src:url(../../f/chonburi.woff2) format("woff2");font-display:swap}@font-face{font-family:Rs;src:url(../../f/rosarivo.woff2) format("woff2");font-display:swap}
+body{background:#f3ead6;color:#1d2a22}
+.hero{position:relative}.hero>img{width:100%;aspect-ratio:1;object-fit:cover}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0f3d2e00 40%,#0f3d2eee)}
+.pp{position:absolute;z-index:2;left:0;right:0;bottom:18px;text-align:center;color:#f3ead6;display:grid;gap:6px;justify-items:center}.th{font:italic 400 16px Rs,serif;color:#e6c27a}h1{font:400 clamp(30px,8.6vw,40px)/1.05 Ch,serif}
+.st{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:#e6c27a;color:#0f3d2e}.st.tutup{background:#f3ead6}
+.hi{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;margin:16px;padding:12px;background:#fff8e9;border:2px dashed #0f3d2e55;border-radius:14px}.hi img{width:96px;height:96px;object-fit:cover;border-radius:10px}.lb{font:400 13px Ch,serif;color:#b33a2a}.hi b{display:block;font:400 19px/1.2 Rs,serif}.hi span{color:#56645b;font-size:14px}
+.pk{margin:0 16px;padding:22px 20px;border-radius:14px;background:#1f2a22;color:#efeadb;box-shadow:inset 0 0 0 8px #5a3d24,inset 0 0 0 10px #3b2817;background-image:radial-gradient(#ffffff08 1px,transparent 1.5px);background-size:6px 6px}.pk h2{font:400 26px Ch,serif;color:#e6c27a;margin-bottom:12px;text-align:center}
+.pk ul{display:grid;gap:10px}.pk li{display:flex;align-items:baseline;gap:8px;font:400 18px Rs,serif}.pk i{flex:1;border-bottom:2px dotted #efeadb55}.pk b{font-family:Ch,serif;font-weight:400;color:#e6c27a}
+.ak{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px}.ak .b1{grid-column:span 2}.ak a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:12px;font-weight:800;text-decoration:none}.b1{background:#0f3d2e;color:#f3ead6}.b2{background:#fff8e9;box-shadow:inset 0 0 0 1.5px #0f3d2e44;color:#0f3d2e}
+.gl{padding:0 16px;display:grid;gap:8px;color:#56645b}.gg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.gg img{aspect-ratio:1;object-fit:cover;border-radius:12px}
+.sos{display:flex;gap:8px;margin-top:6px}.so{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#0f3d2e;color:#f3ead6}.kk .bk{background:#0f3d2e;color:#f3ead6}

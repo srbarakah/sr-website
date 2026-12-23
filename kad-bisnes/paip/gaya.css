@@ -1,0 +1,14 @@
+/* Pakar Paip Kajang: biru kerja, putih bersih, borang sebut harga. */
+@font-face{font-family:Hk;src:url(../../f/hanken.woff2) format("woff2");font-weight:400 900;font-display:swap}
+body{background:#eef3f9;color:#0c2340;font-family:Hk,Fg,sans-serif}
+.hero{position:relative}.hero>img{width:100%;aspect-ratio:5/4;object-fit:cover}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b4f9c00 30%,#0b3f7ef2)}
+.tx{position:absolute;z-index:2;left:18px;right:18px;bottom:16px;color:#fff;display:grid;gap:6px}.bd{justify-self:start;font-size:13px;font-weight:800;padding:4px 10px;border-radius:6px;background:#ff5a36}h1{font-weight:900;font-size:clamp(30px,8.6vw,40px);line-height:1.05}.tx p:last-child{color:#d6e4f7}
+.ak{display:grid;grid-template-columns:3fr 2fr;gap:8px;padding:14px 16px 0}.ak a,.ak button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:12px;font-weight:800;text-decoration:none}
+.b1{background:#0b4f9c;color:#fff}.b2{background:#fff;box-shadow:inset 0 0 0 1.5px #c9d8ec;color:#0b4f9c}
+section{padding:24px 16px 0}h2{font-weight:900;font-size:24px}.nt{color:#52657e;font-size:15px;margin:4px 0 12px}
+.sh form{display:grid;gap:14px;padding:16px;border-radius:16px;background:#fff;box-shadow:0 8px 24px #0b4f9c14}fieldset{border:0;padding:0;margin:0}legend{font-weight:800;margin-bottom:8px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch label{position:relative}.ch input{position:absolute;opacity:0;inset:0}.ch span{display:inline-flex;min-height:42px;align-items:center;padding:0 14px;border-radius:99px;box-shadow:inset 0 0 0 1.5px #c9d8ec;font-weight:600;font-size:15px}.ch input:checked+span{background:#0b4f9c;color:#fff;box-shadow:none}.ch input:focus-visible+span{outline:3px solid #ff5a36;outline-offset:2px}
+.kw{display:grid;gap:6px;font-weight:800}.kw select{min-height:48px;border-radius:10px;border:1.5px solid #c9d8ec;padding:0 12px;font:inherit;background:#fff}
+.sh .b1{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:12px;font-weight:800;text-decoration:none}
+.ky ul{display:grid;gap:8px}.ky li{padding:14px 16px;border-radius:12px;background:#fff;border-left:5px solid #0b4f9c}.ky b{display:block}.ky span{color:#52657e;font-size:14px}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gg img{aspect-ratio:1;object-fit:cover;border-radius:12px}.kk .bk{background:#0b4f9c;color:#fff}

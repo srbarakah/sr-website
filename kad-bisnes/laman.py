@@ -19,7 +19,7 @@ R('<a href="../kad/">Kad kahwin</a>', '<a href="#guna">Cara guna</a>')
 R('</head>', '<style>.gn{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.gn>div{padding:22px;border-radius:20px;background:#fff;box-shadow:0 1px 0 #0001}.gn b{display:block;font-size:18px;margin-bottom:6px}@media(max-width:760px){.gn{grid-template-columns:1fr}}</style></head>')
 S('atas', '''<section id="atas"><div class="in"><div><h1>Satu link, pelanggan terus jumpa anda</h1><p>Kad bisnes digital dengan WhatsApp, telefon, Waze, menu dan QR. Letak di bio, status WhatsApp dan kaunter kedai.</p><div class="t2"><a class="btn l" href="#rekaan">Tengok contoh</a><a class="btn g" href="#harga">Lihat harga</a></div><div class="pl" id="pl" role="group" aria-label="Cuba contoh dalam telefon"></div></div><div class="tfn" id="tf"><a href="kek/" aria-label="Buka contoh kad bisnes Kek Mak Ngah"><img src="../g/bisnes/kek-a.webp" width="624" height="1152" alt="Kad bisnes kedai kek dengan butang WhatsApp untuk tempah"></a></div></div></section>''')
 R('<h2>Setiap rekaan dibuka dengan cara sendiri</h2>', '<h2>Setiap bisnes, rupa sendiri</h2>')
-h = re.sub(r'<p class="ket">Lancar bunga api.*?</p>', '<p class="ket">Kedai makan, ejen dan bengkel. Pilih yang paling dekat, kami tukar warna dan isi ikut bisnes anda.</p>', h, 1)
+h = re.sub(r'<p class="ket">Lancar bunga api.*?</p>', '<p class="ket">Sepuluh contoh, dari kedai kopi sampai jurulatih. Pilih yang paling dekat, kami tukar warna dan isi ikut bisnes anda.</p>', h, 1)
 S('pengantin', '''<section id="guna" class="ruang terang"><div class="in"><div class="kepala2"><h2>Satu link, letak di mana-mana</h2><p class="ket">Bila maklumat berubah, kami tukar pada kad. Link dan QR kekal sama, jadi tak perlu cetak semula.</p></div><div class="gn"><div><b>Bio Instagram dan TikTok</b><p>Pelanggan tekan sekali, terus nampak menu dan butang WhatsApp.</p></div><div><b>QR di kaunter dan pelekat</b><p>Pelanggan imbas, dan nombor anda terus masuk ke telefon mereka.</p></div><div><b>Status dan group WhatsApp</b><p>Hantar satu link, bukan lima keping gambar menu.</p></div></div></div></section>''')
 R('<h2>Bayar sekali untuk satu majlis</h2>', '<h2>Bayar sekali, tiada yuran tahunan</h2>')
 h = re.sub(r'(<p[^>]*>)Kad kekal dibuka sehingga tiga bulan selepas rumah terbuka\.</p>', r'\1Kad kekal dibuka selagi bisnes anda guna. Tiada yuran bulanan atau tahunan.</p>', h)
@@ -35,7 +35,14 @@ h = h.replace('<span>Gambar dilukis khas untuk setiap rekaan.</span>', '<span>Ga
 h = h.replace('Servis lain: <a href="../kad/">Kad kahwin</a>, <a href="../website/">Website perniagaan</a>', 'Servis lain: <a href="../kad/">Kad kahwin</a>, <a href="../kad-raya/">Kad raya</a>, <a href="../website/">Website perniagaan</a>')
 REK = [dict(r='kek', nama='Kedai Kek', cara='Krim dan merah jambu. WhatsApp untuk tempah, menu dengan harga dan waktu ambil.', jenis='Makanan', majlis='bisnes'),
        dict(r='hartanah', nama='Ejen Hartanah', cara='Biru malam dan emas. Simpan kenalan, senarai rumah dijual dan kawasan.', jenis='Profesional', majlis='bisnes'),
-       dict(r='bengkel', nama='Bengkel Motor', cara='Hitam dan kuning. Harga servis, status buka sekarang dan butang telefon yang sentiasa ada.', jenis='Servis', majlis='bisnes')]
+       dict(r='bengkel', nama='Bengkel Motor', cara='Hitam dan kuning. Harga servis, status buka sekarang dan butang telefon yang sentiasa ada.', jenis='Servis', majlis='bisnes'),
+       dict(r='kopi', nama='Kopitiam', cara='Hijau botol dan papan kapur. Menu harian, menu istimewa dan pesan bungkus.', jenis='Makanan', majlis='bisnes'),
+       dict(r='bunga', nama='Kedai Bunga', cara='Putih dan hijau daun. Katalog jambak dan kira detik untuk hantar hari sama.', jenis='Kedai', majlis='bisnes'),
+       dict(r='tudung', nama='Butik Tudung', cara='Linen dan mocha. Katalog warna, setiap satu ada butang tempah sendiri.', jenis='Kedai', majlis='bisnes'),
+       dict(r='andam', nama='Mak Andam', cara='Blush dan emas. Tiga pakej dalam tab, galeri solekan dan pelamin.', jenis='Servis', majlis='bisnes'),
+       dict(r='gambar', nama='Jurugambar', cara='Hitam putih ala majalah. Portfolio besar dulu, kemudian pakej dan semak tarikh.', jenis='Profesional', majlis='bisnes'),
+       dict(r='paip', nama='Kontraktor Paip', cara='Biru kerja. Pelanggan tanda kerja yang perlu dan hantar minta sebut harga.', jenis='Servis', majlis='bisnes'),
+       dict(r='jurulatih', nama='Jurulatih Peribadi', cara='Hitam dan hijau neon. Harga sesi dan jadual slot yang masih kosong.', jenis='Profesional', majlis='bisnes')]
 h, n = re.subn(r'<script src="../kad/senarai.js\?v=\d+"></script>', '<script>const REKAAN=' + json.dumps(REK, ensure_ascii=False) + '</script>', h)
 assert n == 1
 open('kad-bisnes/index.html', 'w').write(h)

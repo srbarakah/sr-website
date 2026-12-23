@@ -1,0 +1,13 @@
+/* Seri Andaman: blush, emas dan skrip halus. */
+@font-face{font-family:Pa;src:url(../../f/parisienne.woff2) format("woff2");font-display:swap}@font-face{font-family:Gl;src:url(../../f/gloock.woff2) format("woff2");font-display:swap}
+body{background:#f8e9ea;color:#4b2a33}
+.hero{position:relative;padding:14px}.hero>img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 16px 16px}
+.tx{text-align:center;padding:18px 8px 4px;display:grid;gap:4px}.sk{font:400 30px/1 Pa,cursive;color:#b98a4a}h1{font:400 clamp(30px,8.4vw,38px)/1.05 Gl,serif}.tx p:last-child{color:#7d5a63}
+section{padding:24px 16px 0}h2{font:400 28px Gl,serif;text-align:center;margin-bottom:12px}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:99px;background:#fff}.tl button{min-height:44px;border-radius:99px;font-weight:700;font-size:14px}.tl [aria-selected=true]{background:#4b2a33;color:#f8e9ea}
+.pn{margin-top:14px;padding:20px;border-radius:18px;background:#fff;text-align:center;display:grid;gap:12px}.rm{font:400 40px Gl,serif;color:#b98a4a}.pn ul{display:grid;gap:8px;text-align:left}.pn li{padding-left:22px;position:relative}.pn li::before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;background:#e7b6bd}
+.b1{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:99px;background:#4b2a33;color:#f8e9ea;font-weight:700;text-decoration:none;padding:0 16px}
+.gg{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:8px}.gg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}.gg img:first-child{grid-column:span 2;aspect-ratio:16/10}
+.ak{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ak .b2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;border-radius:16px;background:#fff;font-size:13px;font-weight:700;text-decoration:none;color:#4b2a33}.ak .ik{color:#b98a4a}
+.sos{grid-column:span 3;display:flex;justify-content:center;gap:8px;margin-top:6px}.so{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#b98a4a}.kk .bk{background:#4b2a33;color:#f8e9ea}
+.pn[hidden]{display:none}
