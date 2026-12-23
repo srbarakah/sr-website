@@ -1,7 +1,7 @@
 # Menjana semua kad contoh dan senarai.js. Jalankan dalam folder kad: python3 bina.py
 # Kad pelanggan: tambah satu masukan dalam PELANGGAN (lihat README), guna mana-mana rekaan.
-import json,html,os,konsep_meja,konsep_kotak,konsep_gulung,konsep_tab,konsep_piring,konsep_surat,konsep_kenang,konsep_studio,konsep_vila,konsep_panel,konsep_lipat,konsep_kamera,konsep_jalan,konsep_cat,konsep_halaman,konsep_satin,konsep_tenun,konsep_pantai,konsep_sawah
-V=40
+import json,html,os,konsep_meja,konsep_kotak,konsep_gulung,konsep_tab,konsep_piring,konsep_surat,konsep_kenang,konsep_studio,konsep_vila,konsep_panel,konsep_lipat,konsep_kamera,konsep_jalan,konsep_cat,konsep_halaman,konsep_satin,konsep_tenun,konsep_pantai,konsep_sawah,konsep_pelita
+V=43
 P=lambda i,w=1200:f'https://images.pexels.com/photos/{i}/pexels-photo-{i}.jpeg?auto=compress&amp;cs=tinysrgb&amp;w={w}'
 SLOT=['11 pagi hingga 12:30','12:30 hingga 2 petang','2 hingga 4 petang'];ATUR=[['11 pagi','Jamuan bermula'],['12:30 tengah hari','Ketibaan pengantin'],['1 petang','Makan beradab'],['4 petang','Majlis bersurai']]
 MALAM=dict(slot=['7 hingga 8 malam','8 hingga 9 malam','9 hingga 10 malam'],atur=[['7 malam','Ketibaan tetamu'],['8 malam','Pengantin masuk'],['8:30 malam','Makan malam'],['10 malam','Majlis bersurai']],jam='7 hingga 10 malam',mula=19,tamat=22)
@@ -67,7 +67,10 @@ R['satin']=dict(nama='Satin Lili',cara='Ikatan mutiara putus, kain satin diselak
 R['sutera']=dict(nama='Sutera Songket',cara='Gulungan songket terbentang, torak menenun nama dengan benang emas, dan kain terus ditenun bila tetamu skrol.',tema='#07281d',fon='elsie-900',btn='Bentang kain',amp='&amp;',kelopak=None,g=[],konsep=konsep_tenun,tanpabar=1,susun='mj sl masa lokasi hadir ucapan kaut',menu=[['Mula','#mula','mula'],['Jemputan','#jemput1','surat'],['Tarikh','#masa','tarikh'],['Atur cara','#aturan','jam'],['Lokasi','#lokasi','lokasi'],['Gambar','#gambar','gambar'],['RSVP','#rsv','rsvp'],['Ucapan','#ucapan','ucapan'],['Salam kaut','#kaut','kaut','sk'],['Hubungi','#hub','telefon'],['Doa','#doa1','surat']],js='../sutera/sutera.js')
 R['pantai']=dict(nama='Pantai',cara='Pantai dilihat dari atas. Ombak naik menutup pasir, dan bila surut, nama pengantin dah terukir.',tema='#e6d3b3',fon='courgette',btn='Panggil ombak',amp='&amp;',kelopak=None,g=[],konsep=konsep_pantai,tanpabar=1,susun='mj sl masa lokasi hadir ucapan kaut',menu=[['Mula','#mula','mula'],['Jemputan','#jemput1','surat'],['Tarikh','#masa','tarikh'],['Atur cara','#aturan','jam'],['Lokasi','#lokasi','lokasi'],['Gambar','#gambar','gambar'],['RSVP','#rsv','rsvp'],['Ucapan','#ucapan','ucapan'],['Salam kaut','#kaut','kaut','sk'],['Hubungi','#hub','telefon'],['Doa','#doa1','surat']],js='../pantai/pantai.js')
 R['sawah']=dict(nama='Sawah Bendang',cara='Satu pemandangan sawah yang bertukar dari subuh ke malam bila tetamu skrol. Tulisan naik dari balik padi.',tema='#1d3f7d',fon='chonburi',btn='Naikkan matahari',amp='&amp;',kelopak=None,g=[],konsep=konsep_sawah,tanpabar=1,susun='mj sl masa lokasi hadir ucapan kaut',menu=[['Mula','#mula','mula'],['Jemputan','#jemput1','surat'],['Tarikh','#masa','tarikh'],['Atur cara','#aturan','jam'],['Lokasi','#lokasi','lokasi'],['Gambar','#gambar','gambar'],['RSVP','#rsv','rsvp'],['Ucapan','#ucapan','ucapan'],['Salam kaut','#kaut','kaut','sk'],['Hubungi','#hub','telefon'],['Doa','#doa1','surat']],js='../sawah/sawah.js')
+R['pelita']=dict(nama='Pelita',cara='Rumah terbuka raya. Tetamu nyalakan pelita satu-satu, kemudian berjalan naik ke rumah dan masuk ke ruang tamu.',tema='#0b1430',fon='fraunces-i',btn='Nyalakan pelita',amp='',kelopak=None,g=[],konsep=konsep_pelita,tanpabar=1,susun='mj sl masa lokasi hadir ucapan kaut',menu=[['Mula','#mula','mula'],['Jemputan','#jemput','surat'],['Bila','#masa','tarikh'],['Sepanjang hari','#aturan','jam'],['Lokasi','#lokasi','lokasi'],['Datang','#rsv','rsvp'],['Ucapan','#ucapan','ucapan'],['Hubungi','#hub','telefon']],js='../pelita/pelita.js')
+RAYA=dict(jenis='raya',slot=['11 pagi hingga 1 tengah hari','1 hingga 3 petang','3 hingga 5 petang'],atur=[['11 pagi','Rumah dibuka, jemput makan'],['1 petang','Rehat untuk solat Zohor'],['3 petang','Duit raya untuk budak-budak'],['5 petang','Rumah ditutup']],jam='11 pagi hingga 5 petang',mula=11,tamat=17,salam='Assalamualaikum dan salam Aidilfitri',buka='',jemput='Jemput datang beraya ke rumah kami, makan rendang dan lemang, jumpa saudara-mara dan kawan lama.',pp='',lp='',l='')
 K={
+'pelita':A(dict(p='Keluarga Pak Hamid',bapa='Hamid bin Osman',ibu='Som binti Ali',tempat='Rumah Pak Hamid',alamat='Kampung Ayer Molek, 75460 Melaka',peta='Ayer Molek, Melaka',nota='Parkir di tepi padang surau. Jalan masuk kecil, sila datang dengan satu kereta kalau boleh.'),**RAYA),
 'taman':A(dict(p='Aisyah',l='Danial',pp='Nur Aisyah',lp='Danial Hakimi',bapa='Ismail bin Yahaya',ibu='Rosnah binti Bakar',tempat='Balai Taman Kemboja',alamat='Jalan Istana, 33000 Kuala Kangsar, Perak',peta='Kuala Kangsar, Perak',nota='Parkir di perkarangan sebelah kiri.')),
 'sutera':A(dict(p='Sofia',l='Haziq',pp='Puteri Sofia',lp='Muhammad Haziq',bapa='Azman bin Jamil',ibu='Noraini binti Saleh',tempat='Dewan Seri Songket',alamat='Jalan Sultan Mahmud, 20400 Kuala Terengganu, Terengganu',peta='Jalan Sultan Mahmud, Kuala Terengganu',nota='Tema pakaian hijau zamrud dan emas.',warna=[('#0d4733','Zamrud'),('#d9b04c','Emas')]),**MALAM),
 'porselin':A(dict(p='Alya',l='Harith',pp='Alya Maisarah',lp='Harith Iskandar',bapa='Johari bin Salim',ibu='Hayati binti Nor',tempat='Rumah Tepi Sungai',alamat='Lorong Hang Jebat, 75200 Melaka',peta='Lorong Hang Jebat, Melaka',nota='Datang lima minit awal untuk naik bot.')),
@@ -95,7 +98,7 @@ TEL=lambda k:f'<a href="tel:0115550188">{NM(k["bapa"],k.get("umum"))}, 011-555 0
 BAR='''<nav id="bar" aria-label="Kad"><a href="#masa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Masa</a><a href="#lokasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 00-14 0c0 4.800 7 11 7 11zM12 8a2 2 0 100 4 2 2 0 000-4"/></svg>Lokasi</a><a href="#hadir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 12l3 3 5-6"/></svg>RSVP</a><button id="kt" class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM3 6.500h18V10H3zM12 6.500V20M12 6.500S7.500 6.500 7.500 4.200C7.500 2 11 2.500 12 6.500c1-4 4.500-4.500 4.500-2.300C16.500 6.500 12 6.500 12 6.500z"/></svg>Salam kaut</button><button id="mz" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span>Lagu</span></button></nav>'''
 MZ='''<button id="mz" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span>Lagu</span></button>'''
 def laman(slug,k,kod='',tarikh='',fail='index.html',asas=0,tel=''):
-    r=R[slug];e=html.escape
+    r=R[slug];e=html.escape;RY=k.get('jenis')=='raya';TJ=k['p'] if RY else f"{k['p']} dan {k['l']}";MJ='Rumah terbuka Aidilfitri' if RY else 'Majlis perkahwinan'
     S=dict(
      sl=f'<section class="sl">{r.get("awal","")}<p class="sm">{e(k["salam"])}</p>{"<p>"+e(k["buka"])+"</p>" if k["buka"] else ""}<p class="or">{e(k["bapa"])}<br>dan {e(k["ibu"])}</p><p>{e(k["jemput"])}</p><h2>{e(k["pp"])} <i>dan</i> {e(k["lp"])}</h2></section>',
      masa='<section id="masa"><p id="tr"></p><p id="kira"></p>'+('<div id="jam4"></div></section><section id="aturan"><h2>Atur cara</h2>' if r.get('filem') else '')+'<ul id="at"></ul><a class="btn g" id="kal" target="_blank" rel="noopener">Simpan dalam kalendar</a></section>'+''.join(f'<figure class="plus"><img src="{P(i)}" alt="{a}" loading="lazy"></figure>' for i,a in r['g']),
@@ -104,6 +107,7 @@ def laman(slug,k,kod='',tarikh='',fail='index.html',asas=0,tel=''):
      ucapan='<section id="ucapan"><h2>Ucapan tetamu</h2><ul id="uc"></ul><button class="tx" id="ul"></button></section>',
      kaut='<section id="kaut"><h2>Salam kaut</h2><p>Kehadiran anda sudah cukup. Kalau tetap nak menghulur, boleh guna QR pengantin.</p><button class="btn g" id="sk">Tunjuk QR</button></section>')
     J={x:k[x] for x in('p','l','alamat','peta','slot','atur','jam','mula','tamat')};J['r']=slug
+    if RY:J['jenis']='raya'
     for x in('umum',):
         if k.get(x):J[x]=1
     if r.get('tahan'):J['tahan']=1
@@ -112,7 +116,7 @@ def laman(slug,k,kod='',tarikh='',fail='index.html',asas=0,tel=''):
     if hasattr(r.get('konsep'),'atas'):pentas=r['konsep'].atas(k,e)
     if r.get('konsep'):S=r['konsep'].bahagian(k,e,tel or TEL(k),S)
     muka=r['konsep'].muka(k,e) if r.get('konsep') else r['muka']
-    for a,b in(('{P}',k['p']),('{L}',k['l']),('{IP}',k['p'][0]),('{IL}',k['l'][0])):muka=muka.replace(a,e(b))
+    for a,b in(('{P}',k['p']),('{L}',k['l']),('{IP}',k['p'][0]),('{IL}',k['l'][:1])):muka=muka.replace(a,e(b))
     if r.get('filem'):
         pentas=r['pentas']
         for a,b in(('{PP}',k['pp']),('{LP}',k['lp']),('{P}',k['p']),('{L}',k['l']),('{B}',k['bapa']),('{I}',k['ibu']),('{IP}',k['p'][0]),('{IL}',k['l'][0]),('{J}',k['jam']),('{T}',k['tempat'])):pentas=pentas.replace(a,e(b))
@@ -123,27 +127,27 @@ def laman(slug,k,kod='',tarikh='',fail='index.html',asas=0,tel=''):
     if asas:J['asas']=1
     css='../enjin/asas.css?v=%d"><link rel="stylesheet" href="%s'%(V,'../enjin/tema.css' if r.get('generik') else f'../{slug}/gaya.css')
     h=f'''<!DOCTYPE html>
-<html lang="ms" data-r="{slug}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(k["p"])} dan {e(k["l"])}</title><meta name="description" content="Jemputan majlis perkahwinan {e(k["p"])} dan {e(k["l"])}{"" if kod else " (kad contoh)"}."><meta name="robots" content="noindex"><meta name="theme-color" content="{r["tema"]}"><link rel="preconnect" href="https://images.pexels.com"><link rel="preload" href="../../f/{r["fon"]}.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{css}?v={V}">{f'<link rel="stylesheet" href="../enjin/filem.css?v={V}">' if r.get('filem') else ''}{f'<link rel="stylesheet" href="../enjin/menu.css?v={V}">' if r.get('menu') else ''}{r.get('gaya','')}</head><body>
+<html lang="ms" data-r="{slug}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(TJ)}</title><meta name="description" content="Jemputan {MJ.lower()} {e(TJ)}{"" if kod else " (kad contoh)"}."><meta name="robots" content="noindex"><meta name="theme-color" content="{r["tema"]}"><link rel="preconnect" href="https://images.pexels.com"><link rel="preload" href="../../f/{r["fon"]}.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{css}?v={V}">{f'<link rel="stylesheet" href="../enjin/filem.css?v={V}">' if r.get('filem') else ''}{f'<link rel="stylesheet" href="../enjin/menu.css?v={V}">' if r.get('menu') else ''}{r.get('gaya','')}</head><body>
 {"" if kod else f'<p class="jl">Rekaan {r["nama"]}<span id="jp"></span>. <a href="../#rekaan">Tengok rekaan lain</a></p>'}
-{pentas}{'<div id="sd" aria-hidden="true"></div>' if r.get('konsep') else ''}<section id="muka"{" data-m" if r.get("mohor") else ""}>{muka}<h1>{e(k["p"])} <i>{r["amp"]}</i> {e(k["l"])}</h1><div class="bw"><p id="utk">Majlis perkahwinan</p><button class="btn" id="bk">{r["btn"]}</button></div></section>{'<div id="trek"></div>' if r.get('filem') else ''}
+{pentas}{'<div id="sd" aria-hidden="true"></div>' if r.get('konsep') else ''}<section id="muka"{" data-m" if r.get("mohor") else ""}>{muka}<h1>{e(k["p"]) if RY else e(k["p"])+' <i>'+r["amp"]+'</i> '+e(k["l"])}</h1><div class="bw"><p id="utk">{MJ}</p><button class="btn" id="bk">{r["btn"]}</button></div></section>{'<div id="trek"></div>' if r.get('filem') else ''}
 <main id="isi">{chr(10).join(S[x] for x in r.get("susun","sl masa lokasi hadir ucapan kaut").split())}
 <dialog id="dk" aria-labelledby="dkt"><h3 id="dkt">Salam kaut</h3><img id="qr" src="{k.get("qr") or "../enjin/qr-contoh.svg"}" alt="Kod QR {"bank pengantin" if kod else "contoh"}" width="232" height="232"><p>{e(k["bank"]) if k.get("bank") else ("Imbas dengan aplikasi bank atau e-wallet." if kod else "QR contoh. Dalam kad sebenar, ini QR bank pengantin dan duit masuk terus ke akaun mereka.")}</p><div class="dkb"><a class="btn" href="{k.get("qr") or "../enjin/qr-contoh.svg"}" download>Simpan QR</a><button class="btn g" data-tt>Tutup</button></div></dialog>
-<footer><p>Kad oleh <a href="../">SR Creative.ai</a></p>{"" if kod else '<p>Nama dan tempat ialah rekaan untuk contoh. '+('Gambar dilukis khas untuk rekaan ini.' if r.get('filem') or r.get('konsep') else 'Gambar dari Pexels.')+' <a data-urus href="#">Halaman pengantin</a></p>'}</footer></main>
+<footer><p>Kad oleh <a href="../">SR Creative.ai</a></p>{"" if kod else '<p>Nama dan tempat ialah rekaan untuk contoh. '+('Gambar dilukis khas untuk rekaan ini.' if r.get('filem') or r.get('konsep') else 'Gambar dari Pexels.')+' <a data-urus href="#">'+('Halaman tuan rumah' if RY else 'Halaman pengantin')+'</a></p>'}</footer></main>
 {BAR if not r.get('tanpabar') else '<div id="bar">'+MZ+'</div>'}
-<script>window.KAD={json.dumps(J,ensure_ascii=False).replace("</","<"+chr(92)+"/")}</script>{'<script src="../../pakej.js?v=6"></script><script src="../../tetapan.js?v=34"></script>' if kod else ''}<script src="../enjin/data.js?v={V}"></script><script src="../enjin/enjin.js?v={V}"></script>{f'<script src="../enjin/filem.js?v={V}"></script>' if r.get('filem') else ''}{f'<script src="{r["js"]}?v={V}"></script>' if r.get('js') else ''}{f'<script src="../enjin/menu.js?v={V}"></script>' if r.get('menu') else ''}</body></html>
+<script>window.KAD={json.dumps(J,ensure_ascii=False).replace("</","<"+chr(92)+"/")}</script>{'<script src="../../pakej.js?v=6"></script><script src="../../tetapan.js?v=35"></script>' if kod else ''}<script src="../enjin/data.js?v={V}"></script><script src="../enjin/enjin.js?v={V}"></script>{f'<script src="../enjin/filem.js?v={V}"></script>' if r.get('filem') else ''}{f'<script src="{r["js"]}?v={V}"></script>' if r.get('js') else ''}{f'<script src="../enjin/menu.js?v={V}"></script>' if r.get('menu') else ''}</body></html>
 '''
     d=kod or slug;os.makedirs(d,exist_ok=True)
     open(f'{d}/{fail}','w').write(h)
 # rekaan yang boleh dibuka melalui link tetapi belum dipaparkan dalam galeri
 UJI=()
-JENIS={'Taman':'taman kebun embun rumahkaca zaitun damask','Malam':'raya nila kala bulan satin','Klasik':'porselin sutera mohor emas surat','Kampung dan pantai':'kampung sawah pantai kemboja'}
+JENIS={'Raya':'pelita','Taman':'taman kebun embun rumahkaca zaitun damask','Malam':'raya nila kala bulan satin','Klasik':'porselin sutera mohor emas surat','Kampung dan pantai':'kampung sawah pantai kemboja'}
 JN={s:j for j,x in JENIS.items() for s in x.split()}
 # susunan dalam galeri
-SUSUN='taman raya porselin embun sawah kala emas rumahkaca nila kampung mohor kebun pantai satin sutera zaitun bulan damask surat kemboja'.split()
+SUSUN='pelita taman raya porselin embun sawah kala emas rumahkaca nila kampung mohor kebun pantai satin sutera zaitun bulan damask surat kemboja'.split()
 assert set(SUSUN)==set(R) and set(JN)==set(R)
 SIAP=[s for s in SUSUN if R[s].get('konsep') or all(os.path.exists(f'{s}/{f}.webp') for f in(('taman',) if s=='taman' else('pintu','luar','dalam','gerbang','pas','papan','a0')))]
 for s in SIAP:laman(s,K[s])
 laman('taman',K['taman'],fail='asas.html',asas=1)
 PELANGGAN=[('ujian-sr','taman',K['taman'],'2027-02-20','')]  # contoh: ('kod-kad','taman',A(dict(p=...)),'2027-02-20','<a href="tel:...">...</a>')
 for kod,s,k,t,tel in PELANGGAN:laman(s,k,kod,t,tel=tel)
-open('senarai.js','w').write('/* dijana oleh bina.py */\nconst REKAAN='+json.dumps([dict(r=s,nama=R[s]['nama'],cara=R[s]['cara'],jenis=JN[s],p=K[s]['p'],l=K[s]['l'],alamat=K[s]['alamat'],slot=K[s]['slot'],umum=K[s].get('umum',0),**({'uji':1} if s in UJI else {})) for s in SIAP],ensure_ascii=False)+';\n')
+open('senarai.js','w').write('/* dijana oleh bina.py */\nconst REKAAN='+json.dumps([dict(r=s,nama=R[s]['nama'],cara=R[s]['cara'],jenis=JN[s],majlis=K[s].get('jenis','kahwin'),p=K[s]['p'],l=K[s]['l'],alamat=K[s]['alamat'],slot=K[s]['slot'],umum=K[s].get('umum',0),**({'uji':1} if s in UJI else {})) for s in SIAP],ensure_ascii=False)+';\n')

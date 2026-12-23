@@ -20,7 +20,7 @@ const VIDEO={lebar:'v/kafe.mp4',telefon:'v/kafe-telefon.mp4'};
    warna: [latar, tulisan]. gambar: satu skrin telefon dalam g/dinding. pendek: nama dalam borang. */
 const SERVIS=[
  {nama:'Website perniagaan',pendek:'Website',link:'website/',ayat:'Pelanggan tengok harga dan tempah sendiri.',warna:['#0d1b1e','#ffffff'],gambar:'g/dinding/sembilan.webp',harga:()=>HARGA},
- {nama:'Kad jemputan',pendek:'Kad',link:'kad/',ayat:'Ada lagu, peta dan RSVP. Pilih dari 20 design.',warna:['#5a1228','#fff3e2'],gambar:'g/dinding/porselin.webp',harga:()=>HARGA_KAD},
+ {nama:'Kad jemputan',pendek:'Kad',link:'kad/',ayat:'Kahwin dan rumah terbuka raya. Ada lagu, peta dan RSVP.',warna:['#5a1228','#fff3e2'],gambar:'g/dinding/porselin.webp',harga:()=>HARGA_KAD},
 ];
 /* Dinding contoh dalam pembuka laman utama: lima lajur, [fail dalam g/dinding (340 x 687), nama, link] */
 const DINDING=[
@@ -82,7 +82,7 @@ const HARGA=[
 ];
 /* Kad jemputan: harga dan pakej tersendiri */
 const HARGA_KAD=[
- {nama:'Kad',rm:59,hari:2,untuk:'Reka bentuk siap, ditukar kepada nama, tarikh dan gambar anda.',isi:['Pilih satu daripada 20 rekaan','Gambar anda dan lagu pilihan sendiri','Atur cara, kalendar, Waze dan Google Maps','Tetamu sahkan kehadiran dan tulis ucapan','Jumlah tetamu dikira sendiri','Tukar maklumat percuma sampai hari majlis'],urus:'pengantin.html?r=taman&p=asas'},
+ {nama:'Kad',rm:59,hari:2,untuk:'Reka bentuk siap, ditukar kepada nama, tarikh dan gambar anda.',isi:['Pilih satu rekaan dari galeri','Gambar anda dan lagu pilihan sendiri','Atur cara, kalendar, Waze dan Google Maps','Tetamu sahkan kehadiran dan tulis ucapan','Jumlah tetamu dikira sendiri','Tukar maklumat percuma sampai hari majlis'],urus:'pengantin.html?r=taman&p=asas'},
  {nama:'Kad Plus',rm:99,hari:3,untuk:'Untuk majlis besar, supaya anda tahu siapa datang dan pukul berapa.',isi:['Semua dalam Kad','Nama tetamu tertulis pada setiap kad','Senarai siapa yang belum jawab','Bilangan tetamu ikut masa, untuk katering','Gambar tambahan dan QR salam kaut pada menu bawah'],urus:'pengantin.html?r=taman'},
  {nama:'Kad Khas',rm:349,dari:1,hari:10,untuk:'Direka dari kosong ikut tema majlis, dan tak ada orang lain yang sama.',isi:['Semua dalam Kad Plus','Pembuka dan susunan yang direka khas','Dua majlis dalam satu kad, kalau perlu','2 pusingan pembetulan']},
 ];

@@ -87,3 +87,6 @@ Muat naik fail bernama `lagu.mp3` ke dalam folder kad itu (contoh `kad/taman/lag
 `cuba.js`: bakal pelanggan taip nama kedai (dan pilih warna) di `website/`, kemudian setiap contoh guna nama itu. Tambah contoh baru: satu baris dalam `T` di atas `cuba.js` dan `<script src="../cuba.js?v=1"></script>` sebelum script lain. Pautan terus: `bumbung/?kedai=Kedai%20Ali&warna=250`.
 
 Website bergerak dijual sebagai pakej sendiri: `HARGA_GERAK` dalam `tetapan.js` (Interaktif RM3,900, Signature dari RM6,900). Contoh dalam `KATALOG` ditanda dengan `gerak:0` atau `gerak:1`. Bahagian `#bergerak` di `website/`.
+
+## Kad raya
+Kad boleh jadi jenis majlis lain: `jenis='raya'` dalam `K` (lihat `RAYA` dalam `kad/bina.py`). Enjin tukar tajuk, ayat ucapan, kalendar, tarikh contoh (Sabtu selepas 7 Syawal) dan ucapan contoh. Rekaan pertama: `pelita` (`konsep_pelita.py`, `kad/pelita/`). Gambar gelap dan terang mesti sejajar; kedudukan api dalam `API` di atas `pelita.js`.
