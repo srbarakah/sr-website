@@ -1,0 +1,19 @@
+/* Anak Bulan. Konsep dalam ../konsep_anakbulan.py */
+@font-face{font-family:Ib;src:url(../../f/ibarra.woff2) format("woff2");font-display:swap}@font-face{font-family:Ws;src:url(../../f/windsong.woff2) format("woff2");font-display:swap}
+:root{--fd:Ib,Georgia,serif;--fh:Ib,Georgia,serif;--kb:#141a3a;--kf:#f2e9dc;--ka:#ffc98a;--ke:#ff9f6b;--kl:#b9b4c8;--kg:#ffc98a33;--bb:#ffb168;--bf:#22113a;--rr:16px;color-scheme:dark}
+html{background:#0b0f26}body{background:linear-gradient(#0b0f26,#1d1a44 40%,#3a2140);background-attachment:fixed;color:var(--kf)}.jl{background:#0b0f26;color:#d9d3e6}.jl a{color:#ffc98a}
+#muka{background:#0b0f26;touch-action:pan-y;user-select:none}
+.pn{position:absolute;top:0;left:0;height:100%;width:max(100vw,calc(100svh*1.7778));will-change:transform;cursor:grab}.pn img{width:100%;height:100%;object-fit:cover;max-width:none;display:block}
+.tp0{position:absolute;inset:0;pointer-events:none;--r:min(30vw,190px);background:radial-gradient(circle at 50% 60%,#0000 calc(var(--r) - 1px),#05071acc calc(var(--r) + 1px));transition:--r 0s}
+.cn{position:absolute;left:50%;top:60%;width:calc(min(30vw,190px)*2);aspect-ratio:1;translate:-50% -50%;border-radius:50%;box-shadow:0 0 0 3px #d9c7a0,0 0 0 9px #0b0f26aa,0 0 0 10px #d9c7a066;pointer-events:none;transition:box-shadow .5s,opacity .8s}
+.cn::before,.cn::after{content:"";position:absolute;background:#d9c7a055}.cn::before{left:50%;top:8%;bottom:8%;width:1px}.cn::after{top:50%;left:8%;right:8%;height:1px}
+.jumpa .cn{box-shadow:0 0 0 3px #ffd88a,0 0 40px 10px #ffd88a88,0 0 0 10px #ffd88a44}
+.luas .tp0{background:radial-gradient(circle at 50% 60%,#0000 70%,#05071a66);transition:background 1.2s}.luas .cn{opacity:0}
+.ms{position:absolute;z-index:6;left:0;right:0;top:calc(4vh + 60px);text-align:center;padding:0 30px;font:500 15px/1.45 var(--fb);color:#efe6f7;text-shadow:0 1px 8px #000;transition:opacity .5s}.jumpa .ms{opacity:0}
+.ov{opacity:0;transform:translateY(16px);pointer-events:none}.luas .ov{opacity:1;transform:none}
+.ov .sk{font:400 clamp(40px,11vw,58px)/1 Ws,cursive;color:#ffd88a;text-shadow:0 0 20px #ff9f6b88}#muka h1{font:500 clamp(24px,6.6vw,32px)/1.15 var(--fd);color:#fff;text-shadow:0 2px 14px #000}.ov .tk{font:600 13px var(--fb);color:#f2e6d6;text-shadow:0 1px 8px #000}.ey{font:italic 400 17px/1.4 var(--fd);color:#f6dcc4;text-shadow:0 1px 8px #000}
+.ar{color:#efe6f7;text-shadow:0 1px 8px #000}#muka .btn{background:linear-gradient(#ffc98a,#ff9f6b);color:#22113a;font-weight:800;box-shadow:0 10px 30px #ff9f6b55}
+.jumpa .ar,.jumpa .bw{opacity:0;pointer-events:none}
+.m1,.m2,.kp{background:linear-gradient(#1b2048f2,#161a3cf2);box-shadow:inset 0 0 0 1px #ffc98a44,0 20px 50px #0007}.m2{background:linear-gradient(#ff9f6b,#e2687a);--kf:#22113a;--ka:#22113a}
+.sk{font:italic 400 clamp(18px,5vw,22px)/1.2 var(--fd);color:var(--ka)}
+footer{color:var(--kl)}
