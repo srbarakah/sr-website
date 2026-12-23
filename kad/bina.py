@@ -73,6 +73,12 @@ R['sampul']=dict(nama='Sampul Raya',cara='Sampul duit raya hijau emas. Penutup d
 R['bungaapi']=dict(nama='Bunga Api',cara='Malam raya di kampung tepi sungai. Tetamu lancarkan bunga api, dan percikannya membentuk ucapan raya di langit.',tema='#0a1430',fon='pinyon',btn='Lancar bunga api',amp='',kelopak=None,g=[],konsep=konsep_bungaapi,tanpabar=1,susun='mj sl masa lokasi hadir ucapan kaut',menu=[['Mula','#mula','mula'],['Tarikh','#masa','tarikh'],['Atur cara','#aturan','jam'],['Lokasi','#lokasi','lokasi'],['Datang','#rsv','rsvp'],['Ucapan','#ucapan','ucapan'],['Hubungi','#hub','telefon']],js='../bungaapi/api.js')
 R['ketupat']=dict(nama='Ketupat',cara='Ketupat besar di atas meja kuih. Tetamu leraikan anyaman jalur demi jalur, dan jemputan naik dari dalamnya.',tema='#1e4a2c',fon='prata',btn='Leraikan ketupat',amp='',kelopak=None,g=[],konsep=konsep_ketupat,tanpabar=1,susun='mj sl masa lokasi hadir ucapan kaut',menu=[['Mula','#mula','mula'],['Tarikh','#masa','tarikh'],['Atur cara','#aturan','jam'],['Lokasi','#lokasi','lokasi'],['Datang','#rsv','rsvp'],['Ucapan','#ucapan','ucapan'],['Hubungi','#hub','telefon']],js='../ketupat/ketupat.js')
 R['popup']=dict(nama='Pop-up',cara='Buku pop-up kertas. Tetamu buka kulitnya, dan rumah kampung, pokok kelapa dan budak main bunga api berdiri dari halaman.',tema='#c2185b',fon='shrikhand',btn='Buka buku',amp='',kelopak=None,g=[],konsep=konsep_popup,tanpabar=1,susun='mj sl masa lokasi hadir ucapan kaut',menu=[['Mula','#mula','mula'],['Tarikh','#masa','tarikh'],['Atur cara','#aturan','jam'],['Lokasi','#lokasi','lokasi'],['Datang','#rsv','rsvp'],['Ucapan','#ucapan','ucapan'],['Hubungi','#hub','telefon']],js='../popup/popup.js')
+def RAYA2(slug,nama,cara,btn,mod,js,data):
+    R[slug]=dict(nama=nama,cara=cara,tema='#222',fon='courgette',btn=btn,amp='',kelopak=None,g=[],konsep=mod,tanpabar=1,asas=1,susun='mj sl masa lokasi hadir ucapan kaut',menu=[['Mula','#mula','mula'],['Tarikh','#masa','tarikh'],['Atur cara','#aturan','jam'],['Lokasi','#lokasi','lokasi'],['Datang','#rsv','rsvp'],['Ucapan','#ucapan','ucapan'],['Hubungi','#hub','telefon']],js=f'../{slug}/{js}')
+    K2[slug]=data
+K2={}
+import konsep_pintu
+RAYA2('pintu','Ketuk Pintu','Pintu kayu rumah kampung. Tetamu ketuk tiga kali, tuan rumah menjawab salam, pintu terbuka dan kita masuk ke ruang tamu.','Ketuk pintu',konsep_pintu,'pintu.js',dict(p='Keluarga Hajah Kalsom',bapa='Ismail bin Yusof',ibu='Kalsom binti Ahmad',tempat='Rumah Hajah Kalsom',alamat='Kampung Sungai Duri, 34300 Bagan Serai, Perak',peta='Kampung Sungai Duri, Bagan Serai',nota='Rumah kayu bercat coklat sebelah kedai runcit. Parkir di halaman.'))
 RAYA=dict(jenis='raya',slot=['11 pagi hingga 1 tengah hari','1 hingga 3 petang','3 hingga 5 petang'],atur=[['11 pagi','Rumah dibuka, jemput makan'],['1 petang','Rehat untuk solat Zohor'],['3 petang','Duit raya untuk budak-budak'],['5 petang','Rumah ditutup']],jam='11 pagi hingga 5 petang',mula=11,tamat=17,salam='Assalamualaikum dan salam Aidilfitri',buka='',jemput='Jemput datang beraya ke rumah kami, makan rendang dan lemang, jumpa saudara-mara dan kawan lama.',pp='',lp='',l='')
 K={
 'bungaapi':A(dict(p='Keluarga Haji Rosli',bapa='Rosli bin Ahmad',ibu='Zainab binti Omar',tempat='Rumah Keluarga Haji Rosli',alamat='Lot 214, Kampung Morten, 75300 Melaka',peta='Kampung Morten, Melaka',nota='Rumah kayu tepi sungai, depan jeti. Parkir di tepi jalan masuk kampung.'),**RAYA),
@@ -135,7 +141,7 @@ def laman(slug,k,kod='',tarikh='',fail='index.html',asas=0,tel=''):
     if r.get('fx'):J['f']=r['fx']
     if kod:J.update(kod=kod,tarikh=tarikh)
     if asas:J['asas']=1
-    css='../enjin/asas.css?v=%d"><link rel="stylesheet" href="%s'%(V,'../enjin/tema.css' if r.get('generik') else f'../{slug}/gaya.css')
+    css='../enjin/asas.css?v=%d"><link rel="stylesheet" href="%s'%(V,'../enjin/tema.css' if r.get('generik') else (f'../raya-asas.css?v={V}"><link rel="stylesheet" href="' if r.get('asas') else '')+f'../{slug}/gaya.css')
     h=f'''<!DOCTYPE html>
 <html lang="ms" data-r="{slug}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(TJ)}</title><meta name="description" content="Jemputan {MJ.lower()} {e(TJ)}{"" if kod else " (kad contoh)"}."><meta name="robots" content="noindex"><meta name="theme-color" content="{r["tema"]}"><link rel="preconnect" href="https://images.pexels.com"><link rel="preload" href="../../f/{r["fon"]}.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{css}?v={V}">{f'<link rel="stylesheet" href="../enjin/filem.css?v={V}">' if r.get('filem') else ''}{f'<link rel="stylesheet" href="../enjin/menu.css?v={V}">' if r.get('menu') else ''}{r.get('gaya','')}</head><body>
 {"" if kod else f'<p class="jl">Rekaan {r["nama"]}<span id="jp"></span>. <a href="{'../../kad-raya/' if k.get('jenis')=='raya' else '../'}#rekaan">Tengok rekaan lain</a></p>'}
@@ -144,16 +150,18 @@ def laman(slug,k,kod='',tarikh='',fail='index.html',asas=0,tel=''):
 <dialog id="dk" aria-labelledby="dkt"><h3 id="dkt">Salam kaut</h3><img id="qr" src="{k.get("qr") or "../enjin/qr-contoh.svg"}" alt="Kod QR {"bank pengantin" if kod else "contoh"}" width="232" height="232"><p>{e(k["bank"]) if k.get("bank") else ("Imbas dengan aplikasi bank atau e-wallet." if kod else "QR contoh. Dalam kad sebenar, ini QR bank pengantin dan duit masuk terus ke akaun mereka.")}</p><div class="dkb"><a class="btn" href="{k.get("qr") or "../enjin/qr-contoh.svg"}" download>Simpan QR</a><button class="btn g" data-tt>Tutup</button></div></dialog>
 <footer><p>Kad oleh <a href="../">SR Creative.ai</a></p>{"" if kod else '<p>Nama dan tempat ialah rekaan untuk contoh. '+('Gambar dilukis khas untuk rekaan ini.' if r.get('filem') or r.get('konsep') else 'Gambar dari Pexels.')+' <a data-urus href="#">'+('Halaman tuan rumah' if RY else 'Halaman pengantin')+'</a></p>'}</footer></main>
 {BAR if not r.get('tanpabar') else '<div id="bar">'+MZ+'</div>'}
-<script>window.KAD={json.dumps(J,ensure_ascii=False).replace("</","<"+chr(92)+"/")}</script>{'<script src="../../pakej.js?v=6"></script><script src="../../tetapan.js?v=38"></script>' if kod else ''}<script src="../enjin/data.js?v={V}"></script><script src="../enjin/enjin.js?v={V}"></script>{f'<script src="../enjin/filem.js?v={V}"></script>' if r.get('filem') else ''}{f'<script src="{r["js"]}?v={V}"></script>' if r.get('js') else ''}{f'<script src="../enjin/menu.js?v={V}"></script>' if r.get('menu') else ''}</body></html>
+<script>window.KAD={json.dumps(J,ensure_ascii=False).replace("</","<"+chr(92)+"/")}</script>{'<script src="../../pakej.js?v=6"></script><script src="../../tetapan.js?v=38"></script>' if kod else ''}<script src="../enjin/data.js?v={V}"></script><script src="../enjin/enjin.js?v={V}"></script>{f'<script src="../enjin/filem.js?v={V}"></script>' if r.get('filem') else ''}{f'<script src="../raya-asas.js?v={V}"></script>' if r.get('asas') else ''}{f'<script src="{r["js"]}?v={V}"></script>' if r.get('js') else ''}{f'<script src="../enjin/menu.js?v={V}"></script>' if r.get('menu') else ''}</body></html>
 '''
     d=kod or slug;os.makedirs(d,exist_ok=True)
     open(f'{d}/{fail}','w').write(h)
 # rekaan yang boleh dibuka melalui link tetapi belum dipaparkan dalam galeri
+for _s,_d in K2.items():K[_s]=A(_d,**RAYA)
+BARU=''.join(' '+x for x in K2)
 UJI=('pelita','balang','sampul')  # rekaan raya lama, diganti  # kad raya: belum dipapar, hanya dibuka melalui link
-JENIS={'Raya':'pelita balang sampul bungaapi ketupat popup','Taman':'taman kebun embun rumahkaca zaitun damask','Malam':'raya nila kala bulan satin','Klasik':'porselin sutera mohor emas surat','Kampung dan pantai':'kampung sawah pantai kemboja'}
+JENIS={'Raya':'pelita balang sampul bungaapi ketupat popup'+BARU,'Taman':'taman kebun embun rumahkaca zaitun damask','Malam':'raya nila kala bulan satin','Klasik':'porselin sutera mohor emas surat','Kampung dan pantai':'kampung sawah pantai kemboja'}
 JN={s:j for j,x in JENIS.items() for s in x.split()}
 # susunan dalam galeri
-SUSUN='taman raya porselin embun sawah kala emas rumahkaca nila kampung mohor kebun pantai satin sutera zaitun bulan damask surat kemboja pelita balang sampul bungaapi ketupat popup'.split()
+SUSUN='taman raya porselin embun sawah kala emas rumahkaca nila kampung mohor kebun pantai satin sutera zaitun bulan damask surat kemboja pelita balang sampul bungaapi ketupat popup'.split()+BARU.split()
 assert set(SUSUN)==set(R) and set(JN)==set(R)
 SIAP=[s for s in SUSUN if R[s].get('konsep') or all(os.path.exists(f'{s}/{f}.webp') for f in(('taman',) if s=='taman' else('pintu','luar','dalam','gerbang','pas','papan','a0')))]
 for s in SIAP:laman(s,K[s])
