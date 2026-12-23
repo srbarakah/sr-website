@@ -95,3 +95,8 @@ Kad boleh jadi jenis majlis lain: `jenis='raya'` dalam `K` (lihat `RAYA` dalam `
 - Contoh: kad-bisnes/{kek,hartanah,bengkel}/ dibina oleh `python3 kad-bisnes/bina.py` (QR dijana masa bina, perlu `pip install qrcode`).
 - Halaman servis kad-bisnes/index.html dibina oleh `python3 kad-bisnes/laman.py` daripada kad-raya/index.html; guna kad/kad.js mod `data-majlis="bisnes"` dan HARGA_BISNES dalam tetapan.js.
 - Gambar galeri: g/bisnes/<slug>-a/b.webp. Kad raya baru guna kad/raya-asas.css dan raya-asas.js (RAYA2 dalam kad/bina.py).
+
+## Menu digital (menu/)
+- Contoh menu/{warung,ramen,kafe}/ dibina oleh `python3 menu/bina.py`; enjin menu.js (kategori, carian, troli ikut ?meja=N, pesanan ke WhatsApp).
+- Halaman servis menu/index.html dibina oleh `python3 menu/laman.py`; kad.js mod `data-majlis="menu"`, harga HARGA_MENU.
+- Pakej Plus (tuan kedai tukar harga sendiri) belum dibina, jadi belum dipapar.

@@ -1,0 +1,13 @@
+/* Kafe Senja: peach dan lilac, grid dua lajur, serif lembut. */
+@font-face{font-family:Pf;src:url(../../f/playfair-i.woff2) format("woff2");font-display:swap}@font-face{font-family:Gd;src:url(../../f/gilda.woff2) format("woff2");font-display:swap}
+body{background:#fbefe7;color:#3b2c3f}
+.kp{position:relative;padding:30px 18px 12px}.kp h1{font:400 clamp(40px,12vw,52px)/1 Gd,serif}.sp{font:italic 400 15px Pf,serif;color:#8f6f95;margin-top:4px}
+.mj{position:absolute;top:24px;right:16px;padding:6px 12px;border-radius:99px;background:#8f6f95;color:#fff;font-weight:700;font-size:13px}
+.cr{padding:6px 14px 0}.cr input{width:100%;min-height:48px;border-radius:99px;border:0;background:#fff;padding:0 18px;font:inherit;box-shadow:0 4px 14px #8f6f9522}
+#tb{background:#fbefe7}#tb a{background:#f1dfe6;color:#6b4f70}#tb a[aria-current]{background:#8f6f95;color:#fff}
+.kt h2{font:400 26px Gd,serif}.gr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.it{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 6px 18px #8f6f9518}.it img{aspect-ratio:1;object-fit:cover;width:100%}
+.tx{display:flex;flex-direction:column;flex:1;padding:10px 12px 12px}.tx h3{font-size:15px;font-weight:700}.tx p{font-size:12px;color:#8f7a8f}
+.pl button{background:#f6eaf0;color:#6b4f70;font-size:11px}.pl [aria-pressed=true]{background:#8f6f95;color:#fff}
+.hb b{color:#6b4f70}.qt button{width:34px;height:34px;background:#8f6f95;color:#fff}.qt .kr{background:#f1dfe6;color:#6b4f70}.hbs .hs{position:absolute;top:10px;right:10px;background:#e2557a;color:#fff}.hs{background:#e2557a;color:#fff}
+#br{background:#3b2c3f;color:#fff}dialog{background:#fffaf7;color:#3b2c3f}#hp{background:#8f6f95;color:#fff}#tt{background:#f1dfe6}#ts .qt button{background:#8f6f95;color:#fff}

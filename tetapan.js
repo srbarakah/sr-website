@@ -23,6 +23,7 @@ const SERVIS=[
  {nama:'Kad kahwin',pendek:'Kad kahwin',link:'kad/',ayat:'Kad kahwin dengan lagu, peta dan RSVP.',warna:['#5a1228','#fff3e2'],gambar:'g/dinding/porselin.webp',harga:()=>HARGA_KAD},
  {nama:'Kad raya',pendek:'Kad raya',link:'kad-raya/',ayat:'Rumah terbuka raya. 10 rekaan, dari bunga api sampai balik kampung.',warna:['#0a1430','#f3d58a'],gambar:'g/dinding/rayaapi.webp',harga:()=>HARGA_KAD},
  {nama:'Kad bisnes',pendek:'Kad bisnes',link:'kad-bisnes/',ayat:'Satu link dengan WhatsApp, menu, Waze dan QR.',warna:['#fff5ef','#e2557a'],gambar:'g/dinding/bisnes.webp',harga:()=>HARGA_BISNES},
+ {nama:'Menu digital',pendek:'Menu digital',link:'menu/',ayat:'Menu bergambar dengan QR meja. Pelanggan pesan terus dari meja.',warna:['#2f5d34','#f6f1e4'],gambar:'g/dinding/menu.webp',harga:()=>HARGA_MENU},
 ];
 /* Dinding contoh dalam pembuka laman utama: lima lajur, [fail dalam g/dinding (340 x 687), nama, link] */
 const DINDING=[
@@ -82,6 +83,10 @@ const HARGA=[
  {nama:PAKEJ_NAMA[2],rm:HARGA_PAKEJ[2],hari:21,untuk:'Supaya bisnes diurus dari satu tempat.',isi:['Semua dalam Plus','Sistem pengurusan sendiri','Tempahan masuk terus ke sistem','Rekod bayaran, belanja dan resit']},
  {nama:PAKEJ_NAMA[3],rm:HARGA_PAKEJ[3],dari:1,hari:35,untuk:'Supaya pelanggan terus bayar, siang atau malam.',isi:['Semua dalam Pro','Bayar dengan e-wallet, kad atau FPX','Akaun pelanggan dan kod promo','Login staf dan laporan bulanan']},
 ];
+/* Menu digital: menu bergambar, pesan dari meja */
+const HARGA_MENU=[
+ {nama:'Menu Digital',rm:199,hari:3,untuk:'Menu bergambar untuk kedai makan. Pelanggan pesan terus dari meja.',isi:['Pilih satu rupa dari contoh, warna ikut kedai anda','Sampai 40 item dengan gambar dan harga','Kategori, carian dan tanda habis','QR berasingan untuk setiap meja','Pesanan terus ke WhatsApp kedai, dengan nombor meja dan jumlah','Tukar harga dan menu 3 kali setahun, percuma']},
+];
 /* Kad bisnes digital: satu halaman, satu link, satu QR */
 const HARGA_BISNES=[
  {nama:'Kad Bisnes',rm:49,hari:2,untuk:'Satu link untuk semua cara pelanggan hubungi anda.',isi:['Pilih satu rupa dari contoh, warna ikut bisnes anda','WhatsApp, telefon, Waze dan media sosial','Butang simpan kenalan terus ke telefon','Kod QR untuk dicetak','Tukar maklumat 2 kali setahun, percuma']},
@@ -98,7 +103,7 @@ const HARGA_GERAK=[
  {nama:'Interaktif',rm:3900,hari:21,untuk:'Pelanggan main dengan produk anda sebelum beli.',isi:['Satu cara interaktif direka khas untuk produk anda','Gambar produk dijana dan dipotong untuk animasi','Saiz, stok dan beg','Diuji pada telefon murah dan mahal'],contoh:[['sidai','Sidai','sidai/'],['padan','Padan','padan/'],['talam','Talam','restoran/']]},
  {nama:'Signature',rm:6900,dari:1,hari:35,untuk:'Produk anda dalam filem yang bergerak ikut jari pelanggan.',isi:['Filem produk khas, 3 atau 4 klip video','Gerakan ikut skrol yang lancar di telefon','Satu aksi utama, contohnya patahkan coklat atau tukar warna','Semua dalam Interaktif','Kos jana gambar dan video termasuk'],contoh:[['bumbung','Bumbung','bumbung/'],['lemak','Lemak','coklat/'],['larut','Larut','wangi/']]},
 ];
-const SEMUA_HARGA=[...HARGA,...HARGA_GERAK,...HARGA_KAD,...HARGA_BISNES];
+const SEMUA_HARGA=[...HARGA,...HARGA_GERAK,...HARGA_KAD,...HARGA_BISNES,...HARGA_MENU];
 /* ya/tidak ikut susunan pakej, atau teks */
 const BEZA=[
  ['Harga (RM)',...HARGA_PAKEJ.map((n,i)=>(i===3?'dari ':'')+n.toLocaleString('en-MY'))],
