@@ -1,0 +1,17 @@
+/* Wau. Konsep dalam ../konsep_wau.py */
+@font-face{font-family:El;src:url(../../f/elsie-900.woff2) format("woff2");font-display:swap}@font-face{font-family:Ph;src:url(../../f/philosopher-700.woff2) format("woff2");font-display:swap}@font-face{font-family:Ph4;src:url(../../f/philosopher-400.woff2) format("woff2");font-display:swap}
+:root{--fd:Ph4,Georgia,serif;--fh:Ph,Georgia,serif;--kb:#fffdf6;--kf:#12304a;--ka:#c0272d;--ke:#1d6fb8;--kl:#4f6475;--kg:#1d6fb833;--bb:#c0272d;--bf:#fff;--rr:18px;color-scheme:light}
+html{background:#6fb3ea}body{background:linear-gradient(#8cc6f2,#e9f4fb 40%,#f6f0d6);color:var(--kf)}.jl{background:#12304a;color:#e9f4fb}.jl a{color:#ffd36b}
+#muka{background:#8cc6f2;touch-action:none}
+.pt img{transition:transform 3s cubic-bezier(.4,0,.2,1)}.naik .pt img{transform:translateY(2.5%) scale(1.08)}
+.tl0{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.wu{position:absolute;left:0;top:0;width:min(40vw,240px);z-index:4;will-change:transform;cursor:grab;touch-action:none}.wu>img{width:100%;display:block;filter:drop-shadow(0 12px 14px #12304a44);pointer-events:none;user-select:none}
+.rb{position:absolute;left:50%;top:96%;width:min(78vw,330px);translate:-50% 0;transform-origin:50% 0;transform:scaleY(0);opacity:0;padding:16px 16px 22px;background:linear-gradient(#fffdf6,#fff3d8);border-radius:4px 4px 0 0;clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);box-shadow:0 10px 30px #12304a33;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;transition:transform 1.1s cubic-bezier(.3,1.3,.5,1) .2s,opacity .3s .2s}
+.rb::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,#c0272d 0 14px,#f2b632 14px 28px,#1d6fb8 28px 42px,#2e8b57 42px 56px)}
+.urai .rb{transform:scaleY(1);opacity:1}
+.rb .sk{font:400 clamp(24px,6.6vw,32px)/1 El,serif;color:#c0272d;margin-top:6px}#muka .rb h1{font:700 clamp(20px,5.4vw,26px)/1.15 var(--fh);color:#12304a}.rb .tk{font:600 12px/1.4 var(--fb);color:#4f6475}
+.ov{position:absolute;top:96%;left:50%;right:auto}
+.ar{top:calc(4vh + 36px);bottom:auto;color:#12304a;font-weight:700;text-shadow:0 1px 8px #fff}#muka .btn{background:#c0272d;color:#fff;box-shadow:0 0 0 3px #fff,0 10px 30px #12304a44}
+.m1,.m2,.kp{box-shadow:0 14px 34px #12304a1f;border-top:8px solid;border-image:repeating-linear-gradient(90deg,#c0272d 0 14px,#f2b632 14px 28px,#1d6fb8 28px 42px,#2e8b57 42px 56px) 8}
+.m2{--kb:#1d6fb8;--kf:#fff;--ka:#ffd36b}.sk{font:400 clamp(22px,6vw,28px)/1.1 El,serif;color:#c0272d}.m1 h2,.kp h2{font-family:var(--fh);font-weight:700}
+footer{color:#4f6475}
