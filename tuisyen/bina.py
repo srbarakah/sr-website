@@ -17,6 +17,6 @@ for m,(n,f) in T.items():
 </main>
 <footer><div class="in"><p>Faham ialah pusat tuisyen rekaan untuk menunjukkan kerja SR Creative.ai. Gambar dari Pexels.</p><div class="ln"><a href="../website/#banding">Kembali ke SR Creative.ai</a>{'' if m in('starter','plus') else '<a href="urus.html">Buka pengurusan</a>'}</div></div></footer>
 {'' if A else '<div id="bar" hidden><span></span><a class="btn" href="#kd">Teruskan</a></div>'}
-<script src="../pakej.js?v=6" data-bisnes="tuisyen"></script>{'<script src="../bayar.js?v=2"></script><script src="../niaga.js?v=3" data-bisnes="tuisyen"></script>' if B else ''}<script src="data.js?v={V}"></script><script src="app.js?v={V}"></script></body></html>
+<script src="../cuba.js?v=1"></script><script src="../pakej.js?v=6" data-bisnes="tuisyen"></script>{'<script src="../bayar.js?v=2"></script><script src="../niaga.js?v=3" data-bisnes="tuisyen"></script>' if B else ''}<script src="data.js?v={V}"></script><script src="app.js?v={V}"></script></body></html>
 '''
     open(f,'w').write(h)

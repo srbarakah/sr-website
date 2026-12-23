@@ -49,3 +49,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-p]');if(a)
 let dah='';$('ht').onclick=e=>{pautan();if(!$('fm').reportValidity()){e.preventDefault();return}if(!DB_URL||dah===$('ht').href)return;dah=$('ht').href;const s=$('st');s.hidden=false;s.textContent='Menghantar tempahan...';
  fetch(DB_URL+'/rest/v1/rpc/hantar_pesanan',{method:'POST',keepalive:true,headers:{apikey:DB_KEY,'content-type':'application/json'},body:JSON.stringify({p:{nama:$('na').value,tel:$('te').value,bisnes:$('nb').value.trim()||$('jb').value,jenis:$('jb').value,pakej:$('pj').value,perlu:perlu(),idea:$('nt').value}})}).then(r=>{if(!r.ok)throw 0;s.textContent='Tempahan diterima. Hantar mesej WhatsApp supaya kami boleh terus membalas.'}).catch(()=>{dah='';s.textContent='Tempahan belum masuk sistem. Hantar mesej WhatsApp dan kami balas di situ.'})};
 }
+
+/* cuba dengan nama kedai sendiri: disimpan untuk cuba.js dalam setiap website contoh */
+{const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';'),f=$('cuba');if(f){const n=$('cn'),cs=$('cs'),ambil=()=>{try{return JSON.parse(localStorage.getItem('sr-cuba'))}catch{return null}};
+ const papar=d=>{cs.innerHTML=d?`Website contoh kini guna nama <b>${esc(d.n)}</b>. Buka mana-mana satu di bawah.<button type="button" id="cx">Guna nama asal</button>`:'';const x=$('cx');if(x)x.onclick=()=>{try{localStorage.removeItem('sr-cuba')}catch{}n.value='';papar(null);n.focus()}};
+ const d0=ambil();if(d0){n.value=d0.n;const r=f.querySelector(`input[name=cw][value="${d0.h??''}"]`);if(r)r.checked=true;papar(d0)}
+ const simpan=()=>{const v=n.value.trim().slice(0,28),h=f.querySelector('input[name=cw]:checked')?.value;if(!v){cs.textContent='Taip nama kedai dulu.';n.focus();return}const d={n:v,h:h===''||h==null?null:+h};try{localStorage.setItem('sr-cuba',JSON.stringify(d))}catch{}papar(d)};
+ f.onsubmit=e=>{e.preventDefault();simpan();n.blur()};f.querySelectorAll('input[name=cw]').forEach(r=>r.onchange=()=>{if(n.value.trim())simpan()})}}

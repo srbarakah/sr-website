@@ -83,3 +83,5 @@ Muat naik fail bernama `lagu.mp3` ke dalam folder kad itu (contoh `kad/taman/lag
 `coklat/` ialah contoh Lemak. Perisa, ayat, harga dan warna di atas `app.js`; warna perisa dibuat oleh shader WebGL daripada satu set bingkai hijau. Bingkai `b/` (tuang), `p/` (patah) dan `g/` dibuat dengan `aset/lemak.py`.
 
 `gerak.js` ialah enjin gerakan untuk `bumbung/`, `coklat/` dan `wangi/`: video (`.bin` dengan `.json`) dibuka oleh cip video telefon dan dua bingkai jiran dicampur ikut skrol. Telefon lama tanpa sokongan guna gambar `.webp` seperti dulu. Fail video dibuat dengan `aset/filem.sh`. `*-r.bin` ialah filem ringan yang dimuat dahulu. `sidai/g/ringan.bin` dibina dengan `aset/sidai_ringan.py`; jalankan semula kalau bingkai baju ditukar.
+
+`cuba.js`: bakal pelanggan taip nama kedai (dan pilih warna) di `website/`, kemudian setiap contoh guna nama itu. Tambah contoh baru: satu baris dalam `T` di atas `cuba.js` dan `<script src="../cuba.js?v=1"></script>` sebelum script lain. Pautan terus: `bumbung/?kedai=Kedai%20Ali&warna=250`.
