@@ -1,0 +1,13 @@
+/* Kompang: tiga pukulan. Bunyi dibuat dengan Web Audio, tiada fail bunyi. */
+(()=>{const {$,mk,diam,pergi}=RAYA({jam:1});let ac,n=0,habis=0;const kl=$('kl'),gl=kl.querySelector('.gl'),dots=kl.querySelectorAll('.dt i');
+const bunyi=(kuat=1)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;
+const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(90,t+.18);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.8*kuat,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.32);
+const b=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),h=ac.createGain();f.type='bandpass';f.frequency.value=1800;f.Q.value=.9;h.gain.value=.6*kuat;s.buffer=b;s.connect(f).connect(h).connect(ac.destination);s.start(t)}catch(e){}};
+const pukul=()=>{if(habis)return;n++;mk.classList.add('mula');bunyi(n===3?1.3:1);kl.classList.remove('dg');gl.classList.remove('g');void kl.offsetWidth;kl.classList.add('dg');gl.classList.add('g');dots[n-1]?.classList.add('ya');kl.querySelector('.w'+n)?.classList.add('ada');
+navigator.vibrate?.(n===3?[30,40,60]:25);
+if(n===3){habis=1;$('bk').closest('.bw').style.opacity=0;letup();pergi(3200)}};
+kl.addEventListener('click',pukul);$('bk').addEventListener('click',()=>{if(diam){[1,2,3].forEach(i=>kl.querySelector('.w'+i).classList.add('ada'));habis=1;pergi();return}if(n===0){pukul();setTimeout(pukul,520);setTimeout(pukul,1040)}else pukul()});
+const letup=()=>{if(diam)return;const k=document.createElement('canvas'),x=k.getContext('2d');k.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.append(k);const W=k.width=innerWidth,H=k.height=innerHeight,r=kl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,P=[];
+for(let i=0;i<120;i++){const a=Math.random()*6.283,s=4+Math.random()*9;P.push({x:cx+Math.cos(a)*r.width*.42,y:cy+Math.sin(a)*r.width*.42,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,z:4+Math.random()*7,a:Math.random()*6,va:(Math.random()-.5)*.25,k:['#f0c46a','#e45b7a','#fff3c4','#6aa84f','#f5a3b8'][i%5],b:i%3})}
+let f=0;const go=()=>{x.clearRect(0,0,W,H);P.forEach(p=>{p.vx*=.97;p.vy=p.vy*.97+.22;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.k;x.beginPath();p.b?x.ellipse(0,0,p.z,p.z*.55,0,0,6.283):x.rect(-p.z/2,-p.z/4,p.z,p.z/2);x.fill();x.restore()});if(++f<160)requestAnimationFrame(go);else k.remove()};go()};
+})();

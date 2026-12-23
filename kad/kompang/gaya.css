@@ -1,0 +1,17 @@
+/* Kompang. Konsep dalam ../konsep_kompang.py */
+@font-face{font-family:Rc;src:url(../../f/rochester.woff2) format("woff2");font-display:swap}@font-face{font-family:Ch;src:url(../../f/chonburi.woff2) format("woff2");font-display:swap}@font-face{font-family:Lt;src:url(../../f/literata.woff2) format("woff2");font-display:swap}
+:root{--fd:Lt,Georgia,serif;--fh:Ch,Georgia,serif;--kb:#fdf6e6;--kf:#3b2414;--ka:#5b2e12;--ke:#b8862b;--kl:#6d5a48;--kg:#b8862b44;--bb:#5b2e12;--bf:#fff;--rr:50% 50% 14px 14px/34px 34px 14px 14px;color-scheme:light}
+html{background:#cdb07c}body{background:#e8d6ad repeating-linear-gradient(45deg,#0000 0 10px,#b8862b14 10px 11px),#e8d6ad;color:var(--kf)}.jl{background:#3b2414;color:#f4e6c6}.jl a{color:#f0c46a}
+#muka{background:#cdb07c}
+.kl{position:absolute;left:11.8%;width:76.4%;aspect-ratio:1;top:28.8%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kl::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(#0000 55%,#3b241410);pointer-events:none}
+.kl.dg{animation:getar .38s cubic-bezier(.3,1.8,.5,1)}@keyframes getar{0%{transform:scale(1)}20%{transform:scale(.975)}60%{transform:scale(1.012)}}
+.gl{position:absolute;inset:0;border-radius:50%;pointer-events:none}.gl.g{animation:gelombang .9s ease-out}@keyframes gelombang{0%{box-shadow:0 0 0 0 #f6d98ccc,inset 0 0 60px #fff8}100%{box-shadow:0 0 0 46px #f6d98c00,inset 0 0 0 #fff0}}
+.w{opacity:0;transform:scale(1.5);filter:blur(6px);transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1),filter .35s;color:#3b2414;mix-blend-mode:multiply}.w.ada{opacity:1;transform:none;filter:none}
+.w1{font:400 clamp(36px,10vw,52px)/1 Rc,cursive;color:#8a3b12}.w2{font:400 clamp(30px,8.5vw,44px)/1 var(--fh);color:#5b2e12;letter-spacing:.02em}
+.kl .ov{position:static;padding:0;gap:2px;margin-top:6px}.w3 .sk{font:400 clamp(22px,6vw,30px)/1 Rc,cursive;color:#8a3b12}#muka h1{font:600 clamp(17px,4.6vw,22px)/1.2 var(--fd);color:#3b2414}.w3 .tk{font:600 clamp(10px,2.8vw,12px)/1.4 var(--fb);color:#6d5a48}
+.dt{position:absolute;bottom:13%;display:flex;gap:8px}.dt i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #8a3b12}.dt i.ya{background:#8a3b12}
+.ar{left:50%;right:auto;translate:-50% 0;width:max-content;max-width:90%;padding:6px 14px;border-radius:99px;background:#fdf6e6e6;color:#3b2414;font-weight:700}#muka .btn{background:#5b2e12;color:#fff;box-shadow:inset 0 0 0 2px #f0c46a,0 10px 30px #3b241455}.mula .ar{opacity:1}
+.sk{font:400 clamp(26px,7vw,34px)/1 Rc,cursive;color:#8a3b12}.m1 h2,.kp h2{font-family:var(--fh);font-size:clamp(24px,6.6vw,32px)}
+.m1,.m2,.kp{box-shadow:0 0 0 5px #5b2e12,0 0 0 7px #b8862b,0 18px 40px #3b241433}.m2{--kb:#5b2e12;--kf:#f8ecd2;--ka:#f0c46a}
+footer{color:#5b4632}
