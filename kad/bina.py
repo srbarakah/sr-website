@@ -144,12 +144,12 @@ def laman(slug,k,kod='',tarikh='',fail='index.html',asas=0,tel=''):
 <dialog id="dk" aria-labelledby="dkt"><h3 id="dkt">Salam kaut</h3><img id="qr" src="{k.get("qr") or "../enjin/qr-contoh.svg"}" alt="Kod QR {"bank pengantin" if kod else "contoh"}" width="232" height="232"><p>{e(k["bank"]) if k.get("bank") else ("Imbas dengan aplikasi bank atau e-wallet." if kod else "QR contoh. Dalam kad sebenar, ini QR bank pengantin dan duit masuk terus ke akaun mereka.")}</p><div class="dkb"><a class="btn" href="{k.get("qr") or "../enjin/qr-contoh.svg"}" download>Simpan QR</a><button class="btn g" data-tt>Tutup</button></div></dialog>
 <footer><p>Kad oleh <a href="../">SR Creative.ai</a></p>{"" if kod else '<p>Nama dan tempat ialah rekaan untuk contoh. '+('Gambar dilukis khas untuk rekaan ini.' if r.get('filem') or r.get('konsep') else 'Gambar dari Pexels.')+' <a data-urus href="#">'+('Halaman tuan rumah' if RY else 'Halaman pengantin')+'</a></p>'}</footer></main>
 {BAR if not r.get('tanpabar') else '<div id="bar">'+MZ+'</div>'}
-<script>window.KAD={json.dumps(J,ensure_ascii=False).replace("</","<"+chr(92)+"/")}</script>{'<script src="../../pakej.js?v=6"></script><script src="../../tetapan.js?v=36"></script>' if kod else ''}<script src="../enjin/data.js?v={V}"></script><script src="../enjin/enjin.js?v={V}"></script>{f'<script src="../enjin/filem.js?v={V}"></script>' if r.get('filem') else ''}{f'<script src="{r["js"]}?v={V}"></script>' if r.get('js') else ''}{f'<script src="../enjin/menu.js?v={V}"></script>' if r.get('menu') else ''}</body></html>
+<script>window.KAD={json.dumps(J,ensure_ascii=False).replace("</","<"+chr(92)+"/")}</script>{'<script src="../../pakej.js?v=6"></script><script src="../../tetapan.js?v=37"></script>' if kod else ''}<script src="../enjin/data.js?v={V}"></script><script src="../enjin/enjin.js?v={V}"></script>{f'<script src="../enjin/filem.js?v={V}"></script>' if r.get('filem') else ''}{f'<script src="{r["js"]}?v={V}"></script>' if r.get('js') else ''}{f'<script src="../enjin/menu.js?v={V}"></script>' if r.get('menu') else ''}</body></html>
 '''
     d=kod or slug;os.makedirs(d,exist_ok=True)
     open(f'{d}/{fail}','w').write(h)
 # rekaan yang boleh dibuka melalui link tetapi belum dipaparkan dalam galeri
-UJI=('pelita','balang','sampul','bungaapi','ketupat','popup')  # kad raya: belum dipapar, hanya dibuka melalui link
+UJI=('pelita','balang','sampul')  # rekaan raya lama, diganti  # kad raya: belum dipapar, hanya dibuka melalui link
 JENIS={'Raya':'pelita balang sampul bungaapi ketupat popup','Taman':'taman kebun embun rumahkaca zaitun damask','Malam':'raya nila kala bulan satin','Klasik':'porselin sutera mohor emas surat','Kampung dan pantai':'kampung sawah pantai kemboja'}
 JN={s:j for j,x in JENIS.items() for s in x.split()}
 # susunan dalam galeri

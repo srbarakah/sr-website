@@ -20,7 +20,8 @@ const VIDEO={lebar:'v/kafe.mp4',telefon:'v/kafe-telefon.mp4'};
    warna: [latar, tulisan]. gambar: satu skrin telefon dalam g/dinding. pendek: nama dalam borang. */
 const SERVIS=[
  {nama:'Website perniagaan',pendek:'Website',link:'website/',ayat:'Pelanggan tengok harga dan tempah sendiri.',warna:['#0d1b1e','#ffffff'],gambar:'g/dinding/sembilan.webp',harga:()=>HARGA},
- {nama:'Kad jemputan',pendek:'Kad',link:'kad/',ayat:'Kad kahwin dengan lagu, peta dan RSVP.',warna:['#5a1228','#fff3e2'],gambar:'g/dinding/porselin.webp',harga:()=>HARGA_KAD},
+ {nama:'Kad kahwin',pendek:'Kad kahwin',link:'kad/',ayat:'Kad kahwin dengan lagu, peta dan RSVP.',warna:['#5a1228','#fff3e2'],gambar:'g/dinding/porselin.webp',harga:()=>HARGA_KAD},
+ {nama:'Kad raya',pendek:'Kad raya',link:'kad-raya/',ayat:'Rumah terbuka raya. Bunga api, ketupat dan buku pop-up.',warna:['#0a1430','#f3d58a'],gambar:'g/dinding/raya.webp',harga:()=>HARGA_KAD},
 ];
 /* Dinding contoh dalam pembuka laman utama: lima lajur, [fail dalam g/dinding (340 x 687), nama, link] */
 const DINDING=[
