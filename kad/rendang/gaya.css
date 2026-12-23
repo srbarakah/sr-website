@@ -1,0 +1,14 @@
+/* Rendang. Konsep dalam ../konsep_rendang.py */
+@font-face{font-family:Bt;src:url(../../f/bitter-700.woff2) format("woff2");font-display:swap}@font-face{font-family:Bt5;src:url(../../f/bitter-500.woff2) format("woff2");font-display:swap}@font-face{font-family:Nc;src:url(../../f/niconne.woff2) format("woff2");font-display:swap}
+:root{--fd:Bt5,Georgia,serif;--fh:Bt,Georgia,serif;--kb:#fff6ea;--kf:#2e1a10;--ka:#8a2a12;--ke:#d0782a;--kl:#6e5848;--kg:#d0782a44;--bb:#8a2a12;--bf:#fff;--rr:6px;color-scheme:light}
+html{background:#1a0e08}body{background:#2a160c radial-gradient(#ff8a3a18 1px,transparent 1.5px) 0 0/18px 18px;color:var(--kf)}.jl{background:#1a0e08;color:#f2dcc4}.jl a{color:#ffb36b}
+#muka{background:#1a0e08}
+.tt0{transition:opacity .35s .15s}.tdg{transition:transform 1.5s cubic-bezier(.4,0,.2,1),opacity .6s 1s;transform-origin:50% 47%}
+.mula .tt0{opacity:0}.mula .tdg{transform:translate(38%,-34%) rotate(24deg);opacity:0}
+#wp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.ov{opacity:0;top:auto;bottom:calc(4vh + 26px);transition:opacity 1s}.siap .ov{opacity:1}
+.ov .sk{font:400 clamp(30px,8vw,40px)/1 Nc,cursive;color:#ffcf8a;text-shadow:0 2px 12px #000}#muka h1{font:700 clamp(22px,6vw,30px)/1.15 var(--fh);color:#fff3e2;text-shadow:0 2px 14px #000}.ov .tk{font:600 13px var(--fb);color:#f2dcc4;text-shadow:0 1px 8px #000}
+.ar{top:calc(4vh + 40px);bottom:auto;color:#f6e3cc;text-shadow:0 1px 8px #000}#muka .btn{background:#8a2a12;color:#fff;box-shadow:inset 0 0 0 2px #ffb36b,0 10px 30px #0009}
+.m1,.m2,.kp{box-shadow:0 18px 40px #0006;border-top:6px solid #8a2a12}.m2{--kb:#8a2a12;--kf:#fff3e2;--ka:#ffcf8a;border-top-color:#d0782a}
+.sk{font:400 clamp(26px,7vw,34px)/1 Nc,cursive;color:var(--ke)}.m1 h2,.kp h2{font-family:var(--fh);font-weight:700;font-size:clamp(24px,6.6vw,32px)}
+footer{color:#cbb49c}
